@@ -179,22 +179,9 @@
         function getYoutubeThumbnail(url) {
             const fallback = "https://placehold.co";
             if (!url) return fallback;
-            let videoId = "";
-            try {
-                if (url.includes("youtu.be/")) {
-                    videoId = url.split("youtu.be/").split(/[?&#]/);
-                } else if (url.includes("watch?v=")) {
-                    videoId = url.split("watch?v=").split(/[?&#]/);
-                } else if (url.includes("/shorts/")) {
-                    videoId = url.split("/shorts/").split(/[?&#]/);
-                } else if (url.includes("/embed/")) {
-                    videoId = url.split("/embed/").split(/[?&#]/);
-                }
-            } catch (e) {
-                return fallback;
-            }
-            if (!videoId) return fallback;
-            return `https://youtube.com{videoId}/maxresdefault.jpg`;
+            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+            if (!match) return fallback;
+            return "https://youtube.com" + match.at(1) + "/maxresdefault.jpg";
         }
 
         function getMedalBadge(rank) {
@@ -209,17 +196,17 @@
         function renderLevels(levels) {
             const container = document.getElementById("listContainer");
             if (levels.length === 0) {
-                container.innerHTML = `<div class="loading">일치하는 맵이 없습니다.</div>`;
+                container.innerHTML = '<div class="loading">일치하는 맵이 없습니다.</div>';
                 return;
             }
 
             container.innerHTML = levels.map(item => {
                 const medal = getMedalBadge(item.rank);
-                const tag = item.tag ? ` ${item.tag}` : "";
+                const tag = item.tag ? " " + item.tag : "";
                 const thumbUrl = getYoutubeThumbnail(item.video);
                 const linkAttrs = item.video
-                    ? `href="${item.video}" target="_blank" rel="noopener noreferrer"`
-                    : `href="javascript:void(0)"`;
+                    ? 'href="' + item.video + '" target="_blank" rel="noopener noreferrer"'
+                    : 'href="javascript:void(0)"';
 
                 return `
                     <div class="level-card">
@@ -231,3 +218,11 @@
                             <div class="level-meta">
                                 <div class="meta-item">
                                     <span class="meta-label">Published by:</span>
+                                    <span class="meta-value">${item.publisher}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Verified by:</span>
+                                    <span class="meta-value">${item.verifier}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">1st victor:</span>
