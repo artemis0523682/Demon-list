@@ -6,7 +6,7 @@
 <title>KRKOREA Demon List</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#111;padding-bottom:60px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#111;padding-bottom:64px}
 
 /* 상단 포인터크레이트 스타일 네비게이션 */
 .top-nav{background:#fff;border-bottom:1px solid #d0d7de;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.04)}
@@ -18,6 +18,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .tab-btn{appearance:none;border:none;background:transparent;padding:16px 14px;font-size:15px;font-weight:700;color:#4b5563;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s}
 .tab-btn:hover{color:#111;background:#f9fafb}
 .tab-btn.active{color:#0284c7;border-bottom-color:#0284c7}
+.nav-meta{font-size:13px;font-weight:600;color:#64748b}
 
 /* 메인 래퍼 */
 .page-wrap{max-width:960px;margin:28px auto 0;padding:0 16px}
@@ -98,6 +99,7 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
         <button id="tabBtnUser" class="tab-btn" onclick="switchTab('user')">User Viewer</button>
       </div>
     </div>
+    <div id="navStatsMeta" class="nav-meta"></div>
   </div>
 </nav>
 
@@ -222,6 +224,7 @@ const USER_PROFILES = {
 const container = document.getElementById("listContainer");
 const noResultsEl = document.getElementById("noResults");
 const profilePanel = document.getElementById("profilePanel");
+const navStatsMeta = document.getElementById("navStatsMeta");
 const cachedCards = [];
 
 const YT_WATCH_PREFIX = "https://www.youtube.com/watch?v=";
@@ -256,6 +259,8 @@ function createMetaBlock(labelText, valueText) {
   return itemDiv;
 }
 
+let thumbLinkedCount = 0;
+
 LEVELS.forEach(function(item, index) {
   const rank = index + 1;
   const name = item[0];
@@ -281,6 +286,7 @@ LEVELS.forEach(function(item, index) {
   bodyEl.className = "level-body";
 
   if (videoId) {
+    thumbLinkedCount++;
     const encodedId = encodeURIComponent(videoId);
     const maxResUrl = YT_IMG_PREFIX + encodedId + "/maxresdefault.jpg";
     const mqUrl = YT_IMG_PREFIX + encodedId + "/mqdefault.jpg";
@@ -313,6 +319,7 @@ LEVELS.forEach(function(item, index) {
     linkEl.appendChild(imgEl);
     bodyEl.appendChild(linkEl);
   } else if (imageUrl) {
+    thumbLinkedCount++;
     const boxEl = document.createElement("div");
     boxEl.className = "thumbnail-box";
 
@@ -345,7 +352,6 @@ LEVELS.forEach(function(item, index) {
   card.appendChild(bodyEl);
   container.appendChild(card);
 
-  // "Amethyst (18.4)"에서 "amethyst" 베이스 이름도 검색/매칭에 포함
   const baseName = name.replace(/\s*\([^)]*\)\s*$/, "");
 
   cachedCards.push({
@@ -355,6 +361,8 @@ LEVELS.forEach(function(item, index) {
     searchText: (fullTitle + " " + publisher + " " + verifier + " " + firstVictor).toLowerCase()
   });
 });
+
+navStatsMeta.textContent = "Ranked: " + LEVELS.length + " · Thumbnails: " + thumbLinkedCount + "/" + LEVELS.length;
 
 function findMatchingCard(levelLabel) {
   const target = normalizeName(levelLabel);
@@ -455,21 +463,18 @@ function selectUser(side) {
   topDiv.appendChild(statsGrid);
   profilePanel.appendChild(topDiv);
 
-  // <completed>
   const compBlock = document.createElement("div");
   compBlock.className = "records-block";
   compBlock.innerHTML = '<div class="records-heading"><completed> <span class="hint">파란색 맵을 누르면 리스트로 이동</span></div>';
   compBlock.appendChild(renderLevelLinks(profile.completed));
   profilePanel.appendChild(compBlock);
 
-  // <verified>
   const verBlock = document.createElement("div");
   verBlock.className = "records-block";
   verBlock.innerHTML = '<div class="records-heading"><verified></div>';
   verBlock.appendChild(renderLevelLinks(profile.verified));
   profilePanel.appendChild(verBlock);
 
-  // <progress on>
   if (profile.progressOn && profile.progressOn.length > 0) {
     const progBlock = document.createElement("div");
     progBlock.className = "records-block";
@@ -495,6 +500,9 @@ function switchTab(tabName) {
   document.getElementById("sectionUser").classList.toggle("active", !isList);
   document.getElementById("tabBtnList").classList.toggle("active", isList);
   document.getElementById("tabBtnUser").classList.toggle("active", !isList);
+  if (location.hash !== "#" + tabName) {
+    history.replaceState(null, "", "#" + tabName);
+  }
 }
 
 function filterCards() {
@@ -510,7 +518,9 @@ function filterCards() {
   noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
 }
 
-// 초기 유저 프로필 렌더링
+if (location.hash === "#user") {
+  switchTab("user");
+}
 selectUser("left");
 </script>
 </body>
