@@ -44,7 +44,7 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 .meta-label,.meta-value{font-weight:700;display:block;word-break:break-word}
 .no-results{display:none;text-align:center;padding:48px 20px;font-size:18px;color:#555;background:#fff;border:1px solid #d0d7de;border-radius:6px}
 
-/* 유저 뷰어 (깔끔한 포인터크레이트 스타일) */
+/* 유저 뷰어 */
 .user-switcher{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:22px}
 .user-card-btn{background:#fff;border:2px solid #d0d7de;border-radius:8px;padding:16px 20px;text-align:center;font-size:20px;font-weight:800;color:#111;cursor:pointer;transition:all .15s}
 .user-card-btn:hover{border-color:#9ca3af}
@@ -96,7 +96,6 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 </nav>
 
 <main class="page-wrap">
-  <!-- 1. 데몬리스트 섹션 -->
   <section id="sectionList" class="page-section active">
     <div class="header">
       <h1>KRKOREA Demon List</h1>
@@ -108,7 +107,6 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
     </div>
   </section>
 
-  <!-- 2. 유저 뷰어 섹션 -->
   <section id="sectionUser" class="page-section">
     <div class="header">
       <h1>User Viewer</h1>
@@ -124,39 +122,68 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 </main>
 
 <script>
-// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리), 외부이미지URL]
+// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리), 테마키]
 const LEVELS = [
-["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "2Z7NGo83ZnU", ""],
-["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JWCmBDbrED8", ""],
-["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "EqIfJVeonZE", ""],
-["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "frjtBcNI6dI", ""],
-["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "oh0FyZHZST8", ""],
-["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", ""],
-["Future City (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
-["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "LpS4JREhW98", ""],
-["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
-["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "4VQzSID55lY", ""],
-["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "6s-NBTRzspE", ""],
-["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug", ""],
-["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", ""],
-["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", "bbRoRi4LtTg", ""],
-["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "FGBTfKUnafo", ""],
-["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "XbbVDhn5XYM", ""],
-["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "uTGkcFknD7g", ""],
-["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
-["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "g8eKMNvec0k", ""],
-["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
-["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JTTKvJustyQ", ""],
-["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "1jviCnyewOE", ""],
-["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
-["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "9mgPRS8JjrA", ""],
-["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", ""]
+  // #1 ~ #25
+  ["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "2Z7NGo83ZnU", "amethyst"],
+  ["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JWCmBDbrED8", "neon"],
+  ["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "EqIfJVeonZE", "fire"],
+  ["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "frjtBcNI6dI", "water"],
+  ["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "oh0FyZHZST8", "fire"],
+  ["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", "space"],
+  ["Future City (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "neon"],
+  ["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "LpS4JREhW98", "fire"],
+  ["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "space"],
+  ["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "4VQzSID55lY", "fire"],
+  ["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "6s-NBTRzspE", "neon"],
+  ["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug", "neon"],
+  ["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", "crystal"],
+  ["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", "bbRoRi4LtTg", "amethyst"],
+  ["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "FGBTfKUnafo", "amethyst"],
+  ["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "XbbVDhn5XYM", "fire"],
+  ["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "uTGkcFknD7g", "fire"],
+  ["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "space"],
+  ["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "g8eKMNvec0k", "neon"],
+  ["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "water"],
+  ["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JTTKvJustyQ", "neon"],
+  ["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "1jviCnyewOE", "fire"],
+  ["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "neon"],
+  ["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "9mgPRS8JjrA", "space"],
+  ["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", "fire"],
+
+  // #26 ~ #51 (Zafari ~ Every Madness)
+  ["Zafari (4.7)", "", "Rustam", "?", "?", "", "fire"],
+  ["Deadlocked (4.6)", "", "Robtop", "Robtop", "?", "", "amethyst"],
+  ["Slaughterhouse (4.55)", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
+  ["Quartz Easy (4.5)", "", "Krkorea", "Krkorea", "Krkorea", "", "quartz"],
+  ["K Thyst (4.3)", "", "KakoreaKrkorea", "Krkorea", "Krkorea", "", "amethyst"],
+  ["Theory of Everything 2 (3.9)", "", "Robtop", "Robtop", "?", "", "fire"],
+  ["Retro Circles (3.1)", "", "Nacho21", "?", "?", "", "neon"],
+  ["Clubstep (2.8)", "", "Robtop", "Robtop", "?", "", "fire"],
+  ["Avernus Final Remake", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
+  ["Never Be Alone", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
+  ["Fire in the hole", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
+  ["ORBIT", "", "Krkorea", "Krkorea", "Krkorea", "", "neon"],
+  ["Electroman adven v2 (2.05)", "", "lllNePtunElll", "?", "?", "", "neon"],
+  ["AVER", "", "KakoreaKrkorea", "Krkorea", "Krkorea", "", "neon"],
+  ["Hardest Wave Slow", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
+  ["Solar Flare", "", "Krkorea", "Kakorea", "Krkorea", "", "fire"],
+  ["River flows in u", "", "Krkorea", "Krkorea", "Krkorea", "", "water"],
+  ["Summer Vacation", "", "Krkorea", "Krkorea", "Kakorea", "", "water"],
+  ["The Tower II", "", "Krkorea", "Krkorea", "Krkorea", "", "amethyst"],
+  ["YU BEAN TROLLED", "", "Krkorea", "Krkorea", "Kakorea", "", "troll"],
+  ["The ATLANTIS", "", "Krkorea", "Krkorea", "Kakorea", "", "water"],
+  ["A star", "", "Kakorea", "Kakorea", "Krkorea", "", "neon"],
+  ["Unity2", "", "Kakorea", "Kakorea", "Krkorea", "", "amethyst"],
+  ["Silent cycles", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
+  ["Jumper", "[register reference]", "Kakorea", "Krkorea", "kakorea", "", "neon"],
+  ["Every Madness", "", "Krkorea", "Krkorea", "Kakorea", "", "neon"]
 ];
 
 const USER_PROFILES = {
   left: {
     name: "KRKOREA",
-    hardest: "Amethyst (18.4)",
+    hardest: "Amethyst (16.5)",
     completed: [
       "Every Madness", "Speed Of Light", "Final Fantasy", "Slaughterhouse", "Never Be Alone",
       "Thinking Space", "Solar Flare V", "Unity2", "The Tower II", "AVER",
@@ -210,16 +237,86 @@ const cachedCards = [];
 const YT_WATCH_PREFIX = "https://www.youtube.com/watch?v=";
 const YT_IMG_PREFIX = "https://i.ytimg.com/vi/";
 
+function escapeXml(text) {
+  return String(text || "")
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """);
+}
+
+function buildThemedThumbnailDataUrl(titleText, themeKey) {
+  const safeTitle = escapeXml(titleText.replace(/\s*\([^)]*\)\s*$/, ""));
+
+  if (themeKey === "quartz") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <defs>
+        <linearGradient id="bgQ" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+        <linearGradient id="qFacet1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#e2e8f0"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </linearGradient>
+        <linearGradient id="qFacet2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f8fafc"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#bgQ)"/>
+      <circle cx="320" cy="168" r="115" fill="#e0f2fe" opacity="0.12"/>
+      <polygon points="225,270 250,125 275,100 300,125 285,270" fill="url(#qFacet2)" stroke="#475569" stroke-width="2"/>
+      <polygon points="250,125 275,100 275,270 250,270" fill="url(#qFacet1)" opacity="0.85"/>
+      <polygon points="285,280 302,92 325,62 348,92 365,280" fill="url(#qFacet2)" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="325,62 348,92 365,280 325,280" fill="#cbd5e1" opacity="0.75"/>
+      <polygon points="302,92 325,62 325,280 302,280" fill="#ffffff" opacity="0.9"/>
+      <polygon points="355,270 370,132 392,108 414,132 425,270" fill="url(#qFacet2)" stroke="#475569" stroke-width="2"/>
+      <rect x="205" y="268" width="230" height="18" rx="6" fill="#64748b" opacity="0.55"/>
+      <text x="320" y="328" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800" letter-spacing="1">${safeTitle}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  const palettes = {
+    amethyst: ["#1e1035", "#6d28d9", "#d8b4fe"],
+    fire: ["#2b0907", "#dc2626", "#fde047"],
+    water: ["#082032", "#0284c7", "#bae6fd"],
+    space: ["#090d1f", "#3730a3", "#c7d2fe"],
+    crystal: ["#111827", "#0d9488", "#99f6e4"],
+    troll: ["#18181b", "#4b5563", "#f3f4f6"],
+    neon: ["#0f172a", "#2563eb", "#38bdf8"]
+  };
+  const [c1, c2, accent] = palettes[themeKey] || palettes.neon;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+    <defs>
+      <linearGradient id="gTheme" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="640" height="360" fill="url(#gTheme)"/>
+    <polygon points="90,290 165,110 240,290" fill="${accent}" opacity="0.14"/>
+    <polygon points="400,290 480,95 560,290" fill="${accent}" opacity="0.14"/>
+    <rect x="70" y="128" width="500" height="104" rx="12" fill="#090d16" opacity="0.48"/>
+    <text x="320" y="192" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">${safeTitle}</text>
+    <text x="320" y="220" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2">KRKOREA DEMON LIST</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
 function normalizeName(str) {
   return (str || "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
-function renderPlaceholder(boxEl) {
+function renderFallbackThumbnail(boxEl, name, themeKey) {
   boxEl.innerHTML = "";
-  const placeholderEl = document.createElement("div");
-  placeholderEl.className = "thumb-placeholder";
-  placeholderEl.textContent = "Thumbnail Preview";
-  boxEl.appendChild(placeholderEl);
+  const imgEl = document.createElement("img");
+  imgEl.alt = name;
+  imgEl.src = buildThemedThumbnailDataUrl(name, themeKey);
+  boxEl.appendChild(imgEl);
 }
 
 function createMetaBlock(labelText, valueText) {
@@ -239,8 +336,6 @@ function createMetaBlock(labelText, valueText) {
   return itemDiv;
 }
 
-let thumbLinkedCount = 0;
-
 LEVELS.forEach(function(item, index) {
   const rank = index + 1;
   const name = item[0];
@@ -249,7 +344,7 @@ LEVELS.forEach(function(item, index) {
   const verifier = item[3];
   const firstVictor = verifier.trim().toUpperCase() === "KRKOREA" ? "?" : item[4];
   const videoId = (item[5] || "").trim();
-  const imageUrl = (item[6] || "").trim();
+  const themeKey = (item[6] || "neon").trim();
 
   const medal = rank === 1 ? "   [ 🥇 ]" : rank === 2 ? "   [ 🥈 ]" : rank === 3 ? "   [ 🥉 ]" : "";
   const fullTitle = "#" + rank + " – " + name + medal + (tag ? " " + tag : "");
@@ -265,7 +360,6 @@ LEVELS.forEach(function(item, index) {
   bodyEl.className = "level-body";
 
   if (videoId) {
-    thumbLinkedCount++;
     const encodedId = encodeURIComponent(videoId);
     const maxResUrl = YT_IMG_PREFIX + encodedId + "/maxresdefault.jpg";
     const mqUrl = YT_IMG_PREFIX + encodedId + "/mqdefault.jpg";
@@ -291,32 +385,16 @@ LEVELS.forEach(function(item, index) {
       if (this.src.indexOf("maxresdefault.jpg") > -1) {
         this.src = mqUrl;
       } else {
-        renderPlaceholder(linkEl);
+        renderFallbackThumbnail(linkEl, name, themeKey);
       }
     };
 
     linkEl.appendChild(imgEl);
     bodyEl.appendChild(linkEl);
-  } else if (imageUrl) {
-    thumbLinkedCount++;
-    const boxEl = document.createElement("div");
-    boxEl.className = "thumbnail-box";
-
-    const imgEl = document.createElement("img");
-    imgEl.alt = name;
-    imgEl.loading = "lazy";
-    imgEl.src = imageUrl;
-
-    imgEl.onerror = function() {
-      renderPlaceholder(boxEl);
-    };
-
-    boxEl.appendChild(imgEl);
-    bodyEl.appendChild(boxEl);
   } else {
     const boxEl = document.createElement("div");
     boxEl.className = "thumbnail-box";
-    renderPlaceholder(boxEl);
+    renderFallbackThumbnail(boxEl, name, themeKey);
     bodyEl.appendChild(boxEl);
   }
 
@@ -341,15 +419,26 @@ LEVELS.forEach(function(item, index) {
   });
 });
 
-navStatsMeta.textContent = "Ranked: " + LEVELS.length + " · Thumbnails: " + thumbLinkedCount + "/" + LEVELS.length;
+navStatsMeta.textContent = "Ranked: " + LEVELS.length;
 
 function getLevelRank(levelLabel) {
   const target = normalizeName(levelLabel);
+
+  // 1단계: 정확히 일치하는 맵 이름 우선 매칭 ("Solar Flare" vs "Solar Flare V" 오인 방지)
   for (let i = 0; i < cachedCards.length; i++) {
-    if (cachedCards[i].baseNameNorm === target || cachedCards[i].baseNameNorm.indexOf(target) > -1) {
+    if (cachedCards[i].baseNameNorm === target) {
       return cachedCards[i].rank;
     }
   }
+
+  // 2단계: 공백 제거 후 정확 일치
+  const compactTarget = target.replace(/\s+/g, "");
+  for (let i = 0; i < cachedCards.length; i++) {
+    if (cachedCards[i].baseNameNorm.replace(/\s+/g, "") === compactTarget) {
+      return cachedCards[i].rank;
+    }
+  }
+
   return null;
 }
 
