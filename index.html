@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#111;padding-bottom:64px}
 
-/* 상단 포인터크레이트 스타일 네비게이션 */
+/* 상단 네비게이션 */
 .top-nav{background:#fff;border-bottom:1px solid #d0d7de;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .nav-inner{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:58px}
 .brand-area{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -32,8 +32,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 
 /* 데몬리스트 카드 */
 .list-container{display:flex;flex-direction:column;gap:24px}
-.level-card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:28px 32px;box-shadow:0 2px 6px rgba(0,0,0,.04);scroll-margin-top:80px;transition:box-shadow .2s,border-color .2s}
-.level-card.highlight{border-color:#0284c7;box-shadow:0 0 0 3px rgba(2,132,199,.18)}
+.level-card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:28px 32px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .level-title{font-size:32px;font-weight:500;color:#000;margin-bottom:22px;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .level-body{display:flex;gap:28px;align-items:stretch}
 .thumbnail-box{flex:0 0 64%;max-width:64%;display:block;position:relative;background:#18181b;border-radius:2px;overflow:hidden;aspect-ratio:16/9;text-decoration:none}
@@ -45,35 +44,28 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 .meta-label,.meta-value{font-weight:700;display:block;word-break:break-word}
 .no-results{display:none;text-align:center;padding:48px 20px;font-size:18px;color:#555;background:#fff;border:1px solid #d0d7de;border-radius:6px}
 
-/* 유저 리뷰어 / 플레이어 프로필 영역 */
+/* 유저 뷰어 (깔끔한 포인터크레이트 스타일) */
 .user-switcher{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:22px}
-.user-card-btn{background:#fff;border:2px solid #d0d7de;border-radius:8px;padding:16px 20px;text-align:left;cursor:pointer;transition:all .15s}
+.user-card-btn{background:#fff;border:2px solid #d0d7de;border-radius:8px;padding:16px 20px;text-align:center;font-size:20px;font-weight:800;color:#111;cursor:pointer;transition:all .15s}
 .user-card-btn:hover{border-color:#9ca3af}
-.user-card-btn.active{border-color:#0284c7;background:#f0f9ff}
-.user-slot-tag{font-size:12px;font-weight:700;color:#0284c7;margin-bottom:4px;display:block}
-.user-card-name{font-size:21px;font-weight:800;color:#111}
-.user-card-sub{font-size:13px;color:#555;margin-top:4px}
+.user-card-btn.active{border-color:#0284c7;background:#f0f9ff;color:#0369a1}
 
 .profile-panel{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .profile-top{text-align:center;padding-bottom:24px;border-bottom:1px solid #e5e7eb;margin-bottom:28px}
-.profile-title{font-size:32px;font-weight:800;color:#111;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.badge-pill{font-size:13px;font-weight:700;background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:999px}
+.profile-title{font-size:32px;font-weight:800;color:#111}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px;text-align:center}
 .stat-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:16px}
 .stat-label{font-size:15px;font-weight:700;color:#334155;margin-bottom:6px}
 .stat-value{font-size:22px;font-weight:800;color:#0f172a}
 
-.records-block{margin-bottom:28px}
+.records-block{margin-bottom:28px;text-align:center}
 .records-block:last-child{margin-bottom:0}
-.records-heading{font-size:20px;font-weight:800;color:#111;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.records-heading span.hint{font-size:13px;font-weight:500;color:#64748b}
-.level-chip-list{line-height:1.9;font-size:16px;color:#334155}
-.level-chip{background:none;border:none;padding:0;font-size:inherit;font-family:inherit;cursor:pointer;color:#0284c7;font-weight:700;text-decoration:none}
-.level-chip:hover{text-decoration:underline}
-.level-chip.unlisted{color:#334155;font-weight:500;cursor:default}
-.level-chip.unlisted:hover{text-decoration:none}
-.chip-sep{color:#94a3b8;margin:0 4px}
-.progress-list{display:flex;flex-wrap:wrap;gap:10px}
+.records-heading{font-size:20px;font-weight:800;color:#111;margin-bottom:12px}
+.records-subnote{font-size:13px;color:#64748b;margin-bottom:10px}
+.level-chip-list{line-height:1.95;font-size:16px;color:#475569}
+.record-item.top20{font-weight:800;color:#0f172a}
+.chip-sep{color:#94a3b8;margin:0 5px;font-weight:400}
+.progress-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .progress-pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:700}
 
 @media(max-width:720px){
@@ -116,24 +108,15 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
     </div>
   </section>
 
-  <!-- 2. 유저 리뷰어 / 플레이어 프로필 섹션 -->
+  <!-- 2. 유저 뷰어 섹션 -->
   <section id="sectionUser" class="page-section">
     <div class="header">
       <h1>User Viewer</h1>
     </div>
 
-    <!-- 왼쪽 KRKOREA / 오른쪽 KRKOREA (3 kr / 4 ka 슬롯 관리용) -->
     <div class="user-switcher">
-      <button id="userBtnLeft" class="user-card-btn active" onclick="selectUser('left')">
-        <span class="user-slot-tag">LEFT SLOT · 3 kr</span>
-        <div class="user-card-name">KRKOREA</div>
-        <div class="user-card-sub">메인 리스트 & 클리어/베리파이 기록 보기</div>
-      </button>
-      <button id="userBtnRight" class="user-card-btn" onclick="selectUser('right')">
-        <span class="user-slot-tag">RIGHT SLOT · 4 ka</span>
-        <div class="user-card-name">KRKOREA</div>
-        <div class="user-card-sub">서브/에디팅 기록 & 진행도 보기</div>
-      </button>
+      <button id="userBtnLeft" class="user-card-btn active" onclick="selectUser('left')">KRKOREA</button>
+      <button id="userBtnRight" class="user-card-btn" onclick="selectUser('right')">KRKOREA</button>
     </div>
 
     <div id="profilePanel" class="profile-panel"></div>
@@ -170,11 +153,9 @@ const LEVELS = [
 ["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", ""]
 ];
 
-// 왼쪽/오른쪽 KRKOREA 프로필 데이터 (3 kr / 4 ka 슬롯 반영)
 const USER_PROFILES = {
   left: {
     name: "KRKOREA",
-    tag: "3 kr",
     hardest: "Amethyst (18.4)",
     completed: [
       "Every Madness", "Speed Of Light", "Final Fantasy", "Slaughterhouse", "Never Be Alone",
@@ -202,7 +183,6 @@ const USER_PROFILES = {
   },
   right: {
     name: "KRKOREA",
-    tag: "4 ka",
     hardest: "A star / Solar Flare",
     completed: [
       "Unity2", "Clubstep", "Every Madness", "Solar Flare", "A star",
@@ -276,7 +256,6 @@ LEVELS.forEach(function(item, index) {
 
   const card = document.createElement("div");
   card.className = "level-card";
-  card.id = "level-" + rank;
 
   const titleEl = document.createElement("div");
   titleEl.className = "level-title";
@@ -364,34 +343,17 @@ LEVELS.forEach(function(item, index) {
 
 navStatsMeta.textContent = "Ranked: " + LEVELS.length + " · Thumbnails: " + thumbLinkedCount + "/" + LEVELS.length;
 
-function findMatchingCard(levelLabel) {
+function getLevelRank(levelLabel) {
   const target = normalizeName(levelLabel);
   for (let i = 0; i < cachedCards.length; i++) {
     if (cachedCards[i].baseNameNorm === target || cachedCards[i].baseNameNorm.indexOf(target) > -1) {
-      return cachedCards[i];
+      return cachedCards[i].rank;
     }
   }
   return null;
 }
 
-function jumpToLevel(levelLabel) {
-  const matched = findMatchingCard(levelLabel);
-  if (!matched) return;
-
-  switchTab("list");
-  document.getElementById("searchInput").value = "";
-  filterCards();
-
-  setTimeout(function() {
-    matched.el.scrollIntoView({ behavior: "smooth", block: "center" });
-    matched.el.classList.add("highlight");
-    setTimeout(function() {
-      matched.el.classList.remove("highlight");
-    }, 1800);
-  }, 60);
-}
-
-function renderLevelLinks(listArr) {
+function renderRecordList(listArr) {
   const wrap = document.createElement("div");
   wrap.className = "level-chip-list";
 
@@ -403,23 +365,16 @@ function renderLevelLinks(listArr) {
       wrap.appendChild(sep);
     }
 
-    const matched = findMatchingCard(itemName);
-    if (matched) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "level-chip";
-      btn.textContent = itemName;
-      btn.title = "데몬리스트에서 #" + matched.rank + " 보기";
-      btn.onclick = function() {
-        jumpToLevel(itemName);
-      };
-      wrap.appendChild(btn);
-    } else {
-      const span = document.createElement("span");
-      span.className = "level-chip unlisted";
-      span.textContent = itemName;
-      wrap.appendChild(span);
+    const rank = getLevelRank(itemName);
+    const isTop20 = rank !== null && rank <= 20;
+
+    const span = document.createElement("span");
+    span.className = "record-item" + (isTop20 ? " top20" : "");
+    span.textContent = itemName;
+    if (isTop20) {
+      span.title = "TOP 20 (#" + rank + ")";
     }
+    wrap.appendChild(span);
   });
 
   return wrap;
@@ -438,11 +393,6 @@ function selectUser(side) {
   const h2 = document.createElement("h2");
   h2.className = "profile-title";
   h2.textContent = profile.name;
-
-  const pill = document.createElement("span");
-  pill.className = "badge-pill";
-  pill.textContent = profile.tag;
-  h2.appendChild(pill);
   topDiv.appendChild(h2);
 
   const statsGrid = document.createElement("div");
@@ -465,20 +415,20 @@ function selectUser(side) {
 
   const compBlock = document.createElement("div");
   compBlock.className = "records-block";
-  compBlock.innerHTML = '<div class="records-heading"><completed> <span class="hint">파란색 맵을 누르면 리스트로 이동</span></div>';
-  compBlock.appendChild(renderLevelLinks(profile.completed));
+  compBlock.innerHTML = '<div class="records-heading">Demons completed</div><div class="records-subnote">굵은 글씨: 리스트 TOP 20 맵</div>';
+  compBlock.appendChild(renderRecordList(profile.completed));
   profilePanel.appendChild(compBlock);
 
   const verBlock = document.createElement("div");
   verBlock.className = "records-block";
-  verBlock.innerHTML = '<div class="records-heading"><verified></div>';
-  verBlock.appendChild(renderLevelLinks(profile.verified));
+  verBlock.innerHTML = '<div class="records-heading">Demons verified</div>';
+  verBlock.appendChild(renderRecordList(profile.verified));
   profilePanel.appendChild(verBlock);
 
   if (profile.progressOn && profile.progressOn.length > 0) {
     const progBlock = document.createElement("div");
     progBlock.className = "records-block";
-    progBlock.innerHTML = '<div class="records-heading"><progress on></div>';
+    progBlock.innerHTML = '<div class="records-heading">Progress on</div>';
 
     const pillList = document.createElement("div");
     pillList.className = "progress-list";
