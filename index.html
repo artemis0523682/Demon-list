@@ -8,25 +8,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#111;padding:30px 16px}
 .header{max-width:960px;margin:0 auto 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.header h1{font-size:28px;font-weight:800}
+.header h1{font-size:28px;font-weight:800;color:#111}
 .search-box{padding:10px 14px;font-size:15px;border:1px solid #ccc;border-radius:6px;width:260px;background:#fff}
 .list-container{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
 .level-card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:28px 32px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.level-title{font-size:32px;font-weight:500;color:#000;margin-bottom:22px;line-height:1.3;word-break:keep-all}
+.level-title{font-size:32px;font-weight:500;color:#000;margin-bottom:22px;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .level-body{display:flex;gap:28px;align-items:stretch}
-.thumbnail-link{flex:0 0 64%;max-width:64%;display:block;position:relative;background:#18181b;border-radius:2px;overflow:hidden;aspect-ratio:16/9;text-decoration:none}
-.thumbnail-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s,opacity .2s}
-.thumbnail-link:hover img{transform:scale(1.02);opacity:.9}
+.thumbnail-box{flex:0 0 64%;max-width:64%;display:block;position:relative;background:#18181b;border-radius:2px;overflow:hidden;aspect-ratio:16/9;text-decoration:none}
+a.thumbnail-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s,opacity .2s}
+a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 .thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#a1a1aa;font-size:18px;font-weight:600;background:#18181b}
 .level-meta{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
 .meta-item{font-size:20px;line-height:1.35;color:#000}
 .meta-label,.meta-value{font-weight:700;display:block;word-break:break-word}
-.loading{text-align:center;padding:40px;font-size:18px;color:#555}
+.no-results{display:none;text-align:center;padding:48px 20px;font-size:18px;color:#555;background:#fff;border:1px solid #d0d7de;border-radius:6px}
 @media(max-width:720px){
 .level-card{padding:20px}
 .level-title{font-size:24px}
 .level-body{flex-direction:column;gap:16px}
-.thumbnail-link{flex:none;max-width:100%;width:100%}
+.thumbnail-box{flex:none;max-width:100%;width:100%}
 .level-meta{gap:14px}
 .meta-item{font-size:17px}
 }
@@ -34,78 +34,161 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </head>
 <body>
 <div class="header">
-<h1>Demon List</h1>
-<input type="text" id="searchInput" class="search-box" placeholder="맵 이름 검색...">
+<h1>KRKOREA Demon List</h1>
+<input type="text" id="searchInput" class="search-box" placeholder="맵 이름 또는 제작자 검색..." oninput="filterCards()">
 </div>
-<div id="listContainer" class="list-container"></div>
+
+<div id="listContainer" class="list-container">
+<div id="noResults" class="no-results">일치하는 맵이 없습니다.</div>
+</div>
+
 <script>
+// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리)]
 const LEVELS = [
-{name:"Amethyst (18.4)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Level Easy (16.7)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Hardest Clubstep (15.4)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Tidal Wave (15.2)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Acheron (15.1)",tag:"{Pre top1}",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Thinking Space II (14.4)",tag:"{Pre top1}",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Modern Monochrome (13.9)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"TOD (13.5)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"star victims (12.0)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Silent Clubstep (11.8)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Society (11.5)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Nine Circles (11.15)",tag:"",publisher:"Zobros",verifier:"Zobros",firstVictor:"?",video:""},
-{name:"Shardscapes (11.12)",tag:"{Pre top1}",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"TOE V (11.1)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"AMETHYST WAVE (11.0)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Solar Flare V (10.7)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Fire (10.6)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"FLOW (9.9)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Escape room (9.6)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"The Tidal Tower (9.3)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Speed Of Light (8.4)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Gold Temple (6.75)",tag:"",publisher:"Serponge",verifier:"Serponge",firstVictor:"?",video:""},
-{name:"MC (6.5)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Final Fantasy (5.8)",tag:"",publisher:"KRKOREA",verifier:"KRKOREA",firstVictor:"KRKOREA",video:""},
-{name:"Wild West (4.95)",tag:"",publisher:"DanZmeN",verifier:"DanZmeN",firstVictor:"?",video:""}
+["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Modern Monochrome (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug"],
+["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "1jviCnyewOE"],
+["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
+["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI"]
 ];
 
-function getThumbUrl(url){
-if(!url)return "";
-const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-if(!m)return "";
-const host=["img","youtube","com"].join(".");
-return "https:"+"//"+host+"/vi/"+m.at(1)+"/maxresdefault.jpg";
+const container = document.getElementById("listContainer");
+const noResultsEl = document.getElementById("noResults");
+const cachedCards = [];
+
+const YT_WATCH_PREFIX = "https://www.youtube.com/watch?v=";
+const YT_IMG_PREFIX = "https://i.ytimg.com/vi/";
+
+function createMetaBlock(labelText, valueText) {
+  const itemDiv = document.createElement("div");
+  itemDiv.className = "meta-item";
+
+  const labelSpan = document.createElement("span");
+  labelSpan.className = "meta-label";
+  labelSpan.textContent = labelText;
+
+  const valueSpan = document.createElement("span");
+  valueSpan.className = "meta-value";
+  valueSpan.textContent = valueText;
+
+  itemDiv.appendChild(labelSpan);
+  itemDiv.appendChild(valueSpan);
+  return itemDiv;
 }
 
-function getMedal(r){
-return r===1?"   [ 🥇 ]":r===2?"   [ 🥈 ]":r===3?"   [ 🥉 ]":"";
-}
+LEVELS.forEach(function(item, index) {
+  const rank = index + 1;
+  const name = item[0];
+  const tag = item[1];
+  const publisher = item[2];
+  const verifier = item[3];
+  const firstVictor = item[4];
+  const videoId = item[5];
 
-const list=LEVELS.map((v,i)=>({...v,rank:i+1}));
+  const medal = rank === 1 ? "   [ 🥇 ]" : rank === 2 ? "   [ 🥈 ]" : rank === 3 ? "   [ 🥉 ]" : "";
+  const fullTitle = "#" + rank + " – " + name + medal + (tag ? " " + tag : "");
 
-function render(arr){
-const el=document.getElementById("listContainer");
-if(!arr.length){el.innerHTML='<div class="loading">일치하는 맵이 없습니다.</div>';return;}
-el.innerHTML=arr.map(x=>{
-const thumb=getThumbUrl(x.video);
-const href=x.video?'href="'+x.video+'" target="_blank" rel="noopener noreferrer"':'href="javascript:void(0)"';
-const media=thumb?'<img src="'+thumb+'" alt="'+x.name+'">':'<div class="thumb-placeholder">Thumbnail Preview</div>';
-return '<div class="level-card">'
-+'<div class="level-title">#'+x.rank+' – '+x.name+getMedal(x.rank)+(x.tag?' '+x.tag:'')+'</div>'
-+'<div class="level-body">'
-+'<a class="thumbnail-link" '+href+'>'+media+'</a>'
-+'<div class="level-meta">'
-+'<div class="meta-item"><span class="meta-label">Published by:</span><span class="meta-value">'+x.publisher+'</span></div>'
-+'<div class="meta-item"><span class="meta-label">Verified by:</span><span class="meta-value">'+x.verifier+'</span></div>'
-+'<div class="meta-item"><span class="meta-label">1st victor:</span><span class="meta-value">'+x.firstVictor+'</span></div>'
-+'</div></div></div>';
-}).join("");
-}
+  const card = document.createElement("div");
+  card.className = "level-card";
 
-document.getElementById("searchInput").addEventListener("input",e=>{
-const q=e.target.value.trim().toLowerCase();
-render(q?list.filter(x=>x.name.toLowerCase().includes(q)):list);
+  const titleEl = document.createElement("div");
+  titleEl.className = "level-title";
+  titleEl.textContent = fullTitle;
+
+  const bodyEl = document.createElement("div");
+  bodyEl.className = "level-body";
+
+  if (videoId) {
+    const encodedId = encodeURIComponent(videoId);
+    const maxResUrl = YT_IMG_PREFIX + encodedId + "/maxresdefault.jpg";
+    const mqUrl = YT_IMG_PREFIX + encodedId + "/mqdefault.jpg";
+
+    const linkEl = document.createElement("a");
+    linkEl.className = "thumbnail-box";
+    linkEl.href = YT_WATCH_PREFIX + encodedId;
+    linkEl.target = "_blank";
+    linkEl.rel = "noopener noreferrer";
+
+    const imgEl = document.createElement("img");
+    imgEl.alt = name;
+    imgEl.loading = "lazy";
+    imgEl.src = maxResUrl;
+
+    imgEl.onload = function() {
+      if (this.naturalWidth <= 120 && this.src.indexOf("maxresdefault.jpg") > -1) {
+        this.src = mqUrl;
+      }
+    };
+
+    imgEl.onerror = function() {
+      if (this.src.indexOf("maxresdefault.jpg") > -1) {
+        this.src = mqUrl;
+      }
+    };
+
+    linkEl.appendChild(imgEl);
+    bodyEl.appendChild(linkEl);
+  } else {
+    const boxEl = document.createElement("div");
+    boxEl.className = "thumbnail-box";
+
+    const placeholderEl = document.createElement("div");
+    placeholderEl.className = "thumb-placeholder";
+    placeholderEl.textContent = "Thumbnail Preview";
+
+    boxEl.appendChild(placeholderEl);
+    bodyEl.appendChild(boxEl);
+  }
+
+  const metaEl = document.createElement("div");
+  metaEl.className = "level-meta";
+  metaEl.appendChild(createMetaBlock("Published by:", publisher));
+  metaEl.appendChild(createMetaBlock("Verified by:", verifier));
+  metaEl.appendChild(createMetaBlock("1st victor:", firstVictor));
+
+  bodyEl.appendChild(metaEl);
+  card.appendChild(titleEl);
+  card.appendChild(bodyEl);
+  container.appendChild(card);
+
+  cachedCards.push({
+    el: card,
+    searchText: (fullTitle + " " + publisher + " " + verifier + " " + firstVictor).toLowerCase()
+  });
 });
 
-render(list);
+function filterCards() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  for (let i = 0; i < cachedCards.length; i++) {
+    const match = cachedCards[i].searchText.indexOf(q) > -1;
+    cachedCards[i].el.style.display = match ? "" : "none";
+    if (match) visibleCount++;
+  }
+
+  noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+}
 </script>
 </body>
 </html>
