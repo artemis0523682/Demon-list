@@ -102,8 +102,8 @@ LEVELS.forEach(function(item, index) {
   const tag = item[1];
   const publisher = item[2];
   const verifier = item[3];
-  const firstVictor = item[4];
-  const videoId = item[5];
+  const firstVictor = verifier.trim().toUpperCase() === "KRKOREA" ? "?" : item[4];
+  const videoId = (item[5] || "").trim();
 
   const medal = rank === 1 ? "   [ 🥇 ]" : rank === 2 ? "   [ 🥈 ]" : rank === 3 ? "   [ 🥉 ]" : "";
   const fullTitle = "#" + rank + " – " + name + medal + (tag ? " " + tag : "");
