@@ -3,141 +3,1023 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRKOREA Demon List</title>
+<meta name="theme-color" content="#f1f5f9">
+<title>KRKOREA POINTER</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f5f7;color:#111;padding-bottom:64px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* 상단 네비게이션 */
-.top-nav{background:#fff;border-bottom:1px solid #d0d7de;position:sticky;top:0;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.nav-inner{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:58px}
-.brand-area{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.brand-logo{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#111;text-decoration:none}
-.brand-logo span{color:#0284c7}
-.tab-group{display:flex;gap:6px}
-.tab-btn{appearance:none;border:none;background:transparent;padding:16px 14px;font-size:15px;font-weight:700;color:#4b5563;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s}
-.tab-btn:hover{color:#111;background:#f9fafb}
-.tab-btn.active{color:#0284c7;border-bottom-color:#0284c7}
-.nav-meta{font-size:13px;font-weight:600;color:#64748b}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  background: #f1f5f9;
+  color: #111827;
+  padding-bottom: 60px;
+}
 
-/* 메인 래퍼 */
-.page-wrap{max-width:960px;margin:28px auto 0;padding:0 16px}
-.page-section{display:none}
-.page-section.active{display:block}
+button, input, select {
+  font: inherit;
+}
 
-/* 헤더 및 검색 */
-.header{margin-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-.header h1{font-size:28px;font-weight:800;color:#111}
-.search-box{padding:10px 14px;font-size:15px;border:1px solid #ccc;border-radius:6px;width:270px;background:#fff}
+/* =========================
+   NAVIGATION
+========================= */
 
-/* 데몬리스트 카드 */
-.list-container{display:flex;flex-direction:column;gap:24px}
-.level-card{background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:28px 32px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.level-title{font-size:32px;font-weight:500;color:#000;margin-bottom:22px;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
-.level-body{display:flex;gap:28px;align-items:stretch}
-.thumbnail-box{flex:0 0 64%;max-width:64%;display:block;position:relative;background:#18181b;border-radius:2px;overflow:hidden;aspect-ratio:16/9;text-decoration:none}
-.thumbnail-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s,opacity .2s}
-a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
-.thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#a1a1aa;font-size:18px;font-weight:600;background:#18181b}
-.level-meta{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
-.meta-item{font-size:20px;line-height:1.35;color:#000}
-.meta-label,.meta-value{font-weight:700;display:block;word-break:break-word}
-.no-results{display:none;text-align:center;padding:48px 20px;font-size:18px;color:#555;background:#fff;border:1px solid #d0d7de;border-radius:6px}
+.top-nav {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #dbe2ea;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  backdrop-filter: blur(12px);
+}
 
-/* 유저 뷰어 */
-.user-switcher{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:22px}
-.user-card-btn{background:#fff;border:2px solid #d0d7de;border-radius:8px;padding:16px 20px;text-align:center;font-size:20px;font-weight:800;color:#111;cursor:pointer;transition:all .15s}
-.user-card-btn:hover{border-color:#9ca3af}
-.user-card-btn.active{border-color:#0284c7;background:#f0f9ff;color:#0369a1}
+.nav-inner {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 18px;
+  min-height: 66px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-.profile-panel{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.profile-top{text-align:center;padding-bottom:24px;border-bottom:1px solid #e5e7eb;margin-bottom:28px}
-.profile-title{font-size:32px;font-weight:800;color:#111}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px;text-align:center}
-.stat-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:16px}
-.stat-label{font-size:15px;font-weight:700;color:#334155;margin-bottom:6px}
-.stat-value{font-size:22px;font-weight:800;color:#0f172a}
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
 
-.records-block{margin-bottom:28px;text-align:center}
-.records-block:last-child{margin-bottom:0}
-.records-heading{font-size:20px;font-weight:800;color:#111;margin-bottom:12px}
-.records-subnote{font-size:13px;color:#64748b;margin-bottom:10px}
-.level-chip-list{line-height:1.95;font-size:16px;color:#475569}
-.record-item.top20{font-weight:800;color:#0f172a}
-.chip-sep{color:#94a3b8;margin:0 5px;font-weight:400}
-.progress-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.progress-pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:700}
+.brand-logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #111827;
+  text-decoration: none;
+  white-space: nowrap;
+}
 
-@media(max-width:720px){
-.level-card{padding:20px}
-.level-title{font-size:24px}
-.level-body{flex-direction:column;gap:16px}
-.thumbnail-box{flex:none;max-width:100%;width:100%}
-.level-meta{gap:14px}
-.meta-item{font-size:17px}
-.user-switcher,.stats-grid{grid-template-columns:1fr}
-.profile-panel{padding:20px}
+.brand-logo span {
+  color: #0284c7;
+}
+
+.tab-group {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  padding: 22px 17px 19px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: .18s;
+}
+
+.tab-btn:hover {
+  color: #0284c7;
+  background: #f8fafc;
+}
+
+.tab-btn.active {
+  color: #0284c7;
+  border-bottom-color: #0284c7;
+}
+
+.nav-meta {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 750;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.page-wrap {
+  max-width: 1050px;
+  margin: 30px auto 0;
+  padding: 0 18px;
+}
+
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+}
+
+.header-description {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+/* =========================
+   SEARCH AND SORT
+========================= */
+
+.controls {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.search-box,
+.sort-select {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 11px 13px;
+  outline: none;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.search-box {
+  width: 260px;
+}
+
+.sort-select {
+  min-width: 145px;
+  cursor: pointer;
+}
+
+.search-box:focus,
+.sort-select:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2,132,199,.1);
+}
+
+/* =========================
+   DEMON LIST
+========================= */
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.level-card {
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 7px rgba(15,23,42,.035);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.level-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15,23,42,.075);
+}
+
+.level-title {
+  font-size: 27px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -.6px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.rank-medal {
+  color: #d97706;
+  font-size: .75em;
+  margin-left: 5px;
+}
+
+.level-tag {
+  display: inline-block;
+  color: #0284c7;
+  background: #e0f2fe;
+  font-size: 12px;
+  font-weight: 850;
+  padding: 4px 8px;
+  border-radius: 5px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.level-body {
+  display: flex;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.thumbnail-box {
+  flex: 0 0 63%;
+  max-width: 63%;
+  aspect-ratio: 16 / 9;
+  background: #111827;
+  border-radius: 8px;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+}
+
+.thumbnail-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .2s, opacity .2s;
+}
+
+a.thumbnail-box:hover img {
+  transform: scale(1.025);
+  opacity: .9;
+}
+
+.level-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 13px;
+  padding: 5px 0;
+}
+
+.meta-item {
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.meta-label {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 3px;
+}
+
+.meta-value {
+  display: block;
+  color: #111827;
+  font-weight: 800;
+}
+
+.no-results {
+  display: none;
+  background: white;
+  border: 1px solid #dbe2ea;
+  padding: 45px 20px;
+  text-align: center;
+  color: #64748b;
+  border-radius: 10px;
+}
+
+/* =========================
+   USER VIEWER
+========================= */
+
+.user-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.user-card-btn {
+  background: white;
+  border: 2px solid #dbe2ea;
+  border-radius: 10px;
+  padding: 17px;
+  font-size: 17px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.user-card-btn:hover {
+  border-color: #93c5fd;
+}
+
+.user-card-btn.active {
+  background: #eff6ff;
+  color: #0369a1;
+  border-color: #0284c7;
+}
+
+.profile-panel {
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 13px;
+  padding: 30px;
+  box-shadow: 0 3px 10px rgba(15,23,42,.035);
+}
+
+.profile-top {
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 26px;
+  margin-bottom: 27px;
+}
+
+.profile-title {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 23px;
+}
+
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 17px 10px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 750;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 21px;
+  font-weight: 900;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.records-block {
+  text-align: center;
+  margin-bottom: 29px;
+}
+
+.records-block:last-child {
+  margin-bottom: 0;
+}
+
+.records-heading {
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.records-subnote {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.level-chip-list {
+  font-size: 15px;
+  line-height: 2.15;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.record-item.top20 {
+  color: #0369a1;
+  font-weight: 900;
+}
+
+.chip-sep {
+  color: #cbd5e1;
+  margin: 0 6px;
+}
+
+.progress-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.progress-pill {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================
+   HISTORY
+========================= */
+
+.history-hero {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: white;
+  border-radius: 14px;
+  padding: 38px 30px;
+  margin-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+
+.history-hero::after {
+  content: "♛";
+  position: absolute;
+  right: 35px;
+  top: 12px;
+  font-size: 100px;
+  color: rgba(255,255,255,.08);
+  pointer-events: none;
+}
+
+.history-hero span {
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.history-hero h1 {
+  font-size: 34px;
+  font-weight: 950;
+  margin-top: 10px;
+  letter-spacing: -.8px;
+}
+
+.history-hero p {
+  color: #cbd5e1;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.history-chain {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 12px;
+  box-shadow: 0 3px 9px rgba(15,23,42,.035);
+}
+
+.history-rank {
+  font-size: 34px;
+  font-weight: 950;
+  color: #94a3b8;
+  min-width: 40px;
+}
+
+.history-content {
+  flex: 1;
+}
+
+.history-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  color: #64748b;
+}
+
+.history-content h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+.history-content p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.history-current-rank {
+  color: #0284c7;
+  font-size: 13px;
+  font-weight: 850;
+  margin-top: 11px;
+}
+
+.history-connector {
+  text-align: center;
+  font-size: 26px;
+  color: #94a3b8;
+  padding: 7px;
+}
+
+.history-current {
+  background: #eff6ff;
+  border: 2px solid #60a5fa;
+}
+
+.history-current .history-rank,
+.history-current .history-label {
+  color: #0284c7;
+}
+
+.history-crown {
+  font-size: 35px;
+  color: #0284c7;
+}
+
+.history-note {
+  background: white;
+  border: 1px solid #dbe2ea;
+  border-radius: 11px;
+  padding: 23px;
+  margin-top: 25px;
+}
+
+.history-note h3 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.history-note p {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 750;
+  margin-top: 9px;
+}
+
+.history-disclaimer {
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 13px;
+  line-height: 1.6;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 42px;
+  padding: 15px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:720px) {
+  .nav-inner {
+    padding: 0 12px;
+    gap: 0;
+  }
+
+  .brand-area {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .brand-logo {
+    font-size: 16px;
+  }
+
+  .tab-group {
+    gap: 0;
+  }
+
+  .tab-btn {
+    padding: 18px 11px 15px;
+    font-size: 12px;
+  }
+
+  .nav-meta {
+    display: none;
+  }
+
+  .page-wrap {
+    margin-top: 22px;
+    padding: 0 12px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .sort-select {
+    min-width: 115px;
+    max-width: 145px;
+  }
+
+  .level-card {
+    padding: 18px;
+  }
+
+  .level-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .level-body {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .thumbnail-box {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .level-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .meta-item {
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-panel {
+    padding: 19px;
+  }
+
+  .profile-title {
+    font-size: 25px;
+  }
+
+  .history-hero {
+    padding: 29px 20px;
+  }
+
+  .history-hero h1 {
+    font-size: 27px;
+  }
+
+  .history-card {
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .history-rank {
+    font-size: 27px;
+    min-width: 32px;
+  }
+
+  .history-content h2 {
+    font-size: 19px;
+  }
+
+  .history-crown {
+    font-size: 26px;
+  }
+}
+
+@media(max-width:380px) {
+  .tab-btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .brand-logo {
+    font-size: 14px;
+  }
+
+  .sort-select {
+    min-width: 105px;
+    font-size: 12px;
+  }
+
+  .history-crown {
+    display: none;
+  }
 }
 </style>
 </head>
+
 <body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
 
 <nav class="top-nav">
   <div class="nav-inner">
+
     <div class="brand-area">
-      <a href="#list" class="brand-logo" onclick="switchTab('list');return false;">KRKOREA <span>POINTER</span></a>
+
+      <a href="#list"
+         class="brand-logo"
+         onclick="switchTab('list'); return false;">
+        KRKOREA <span>POINTER</span>
+      </a>
+
       <div class="tab-group">
-        <button id="tabBtnList" class="tab-btn active" onclick="switchTab('list')">Demon List</button>
-        <button id="tabBtnUser" class="tab-btn" onclick="switchTab('user')">User Viewer</button>
+
+        <button id="tabBtnList"
+                class="tab-btn active"
+                onclick="switchTab('list')">
+          리스트
+        </button>
+
+        <button id="tabBtnUser"
+                class="tab-btn"
+                onclick="switchTab('user')">
+          사람
+        </button>
+
+        <button id="tabBtnHistory"
+                class="tab-btn"
+                onclick="switchTab('history')">
+          역사
+        </button>
+
       </div>
     </div>
+
     <div id="navStatsMeta" class="nav-meta"></div>
+
   </div>
 </nav>
 
+
 <main class="page-wrap">
-  <section id="sectionList" class="page-section active">
-    <div class="header">
+
+<!-- =========================
+     TAB 1: DEMON LIST
+========================= -->
+
+<section id="sectionList" class="page-section active">
+
+  <div class="header">
+
+    <div>
       <h1>KRKOREA Demon List</h1>
-      <input type="text" id="searchInput" class="search-box" placeholder="맵 이름 또는 제작자 검색..." oninput="filterCards()">
+      <p class="header-description">
+        Ranked by difficulty rating
+      </p>
     </div>
 
-    <div id="listContainer" class="list-container">
-      <div id="noResults" class="no-results">일치하는 맵이 없습니다.</div>
-    </div>
-  </section>
+    <div class="controls">
 
-  <section id="sectionUser" class="page-section">
-    <div class="header">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="맵 이름 또는 제작자 검색..."
+        oninput="filterCards()"
+      >
+
+      <select
+        id="sortSelect"
+        class="sort-select"
+        onchange="sortCards()"
+      >
+        <option value="rank">Rank</option>
+        <option value="difficulty">Difficulty</option>
+        <option value="name">Name</option>
+      </select>
+
+    </div>
+
+  </div>
+
+  <div id="listContainer" class="list-container">
+    <div id="noResults" class="no-results">
+      일치하는 맵이 없습니다.
+    </div>
+  </div>
+
+</section>
+
+
+<!-- =========================
+     TAB 2: USER VIEWER
+========================= -->
+
+<section id="sectionUser" class="page-section">
+
+  <div class="header">
+    <div>
       <h1>User Viewer</h1>
+      <p class="header-description">
+        Player records and achievements
+      </p>
+    </div>
+  </div>
+
+  <div class="user-switcher">
+
+    <button id="userBtnLeft"
+            class="user-card-btn active"
+            onclick="selectUser('left')">
+      KRKOREA #1
+    </button>
+
+    <button id="userBtnRight"
+            class="user-card-btn"
+            onclick="selectUser('right')">
+      KRKOREA #2
+    </button>
+
+  </div>
+
+  <div id="profilePanel" class="profile-panel"></div>
+
+</section>
+
+
+<!-- =========================
+     TAB 3: HISTORY
+========================= -->
+
+<section id="sectionHistory" class="page-section">
+
+  <div class="history-hero">
+
+    <span>KRKOREA ARCHIVE</span>
+
+    <h1>TOP 1 HISTORY</h1>
+
+    <p>
+      The historical progression of the hardest demons
+    </p>
+
+  </div>
+
+  <div class="history-chain">
+
+    <div class="history-card">
+
+      <div class="history-rank">01</div>
+
+      <div class="history-content">
+
+        <span class="history-label">FORMER TOP 1</span>
+
+        <h2>Thinking Space</h2>
+
+        <p>Historical TOP 1</p>
+
+        <div id="historyRankThinking"
+             class="history-current-rank">
+          Current Rank: -
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="user-switcher">
-      <button id="userBtnLeft" class="user-card-btn active" onclick="selectUser('left')">KRKOREA</button>
-      <button id="userBtnRight" class="user-card-btn" onclick="selectUser('right')">KRKOREA</button>
+    <div class="history-connector">↓</div>
+
+    <div class="history-card">
+
+      <div class="history-rank">02</div>
+
+      <div class="history-content">
+
+        <span class="history-label">SUCCESSOR TOP 1</span>
+
+        <h2>Shardscapes</h2>
+
+        <p>Historical TOP 1</p>
+
+        <div id="historyRankShard"
+             class="history-current-rank">
+          Current Rank: -
+        </div>
+
+      </div>
+
     </div>
 
-    <div id="profilePanel" class="profile-panel"></div>
-  </section>
+    <div class="history-connector">↓</div>
+
+    <div class="history-card history-current">
+
+      <div class="history-rank">03</div>
+
+      <div class="history-content">
+
+        <span class="history-label">LATEST TOP 1</span>
+
+        <h2>Amethyst</h2>
+
+        <p>Latest historical TOP 1</p>
+
+        <div id="historyRankAmethyst"
+             class="history-current-rank">
+          Current Rank: -
+        </div>
+
+      </div>
+
+      <div class="history-crown">♛</div>
+
+    </div>
+
+  </div>
+
+  <div class="history-note">
+
+    <h3>Historical TOP 1 Progression</h3>
+
+    <p>
+      Thinking Space → Shardscapes → Amethyst
+    </p>
+
+    <div class="history-disclaimer">
+      Historical order is preserved independently of the current ranking.
+      Exact achievement dates have not yet been supplied.
+    </div>
+
+  </div>
+
+</section>
+
 </main>
 
+
+<footer class="site-footer">
+  KRKOREA POINTER · DEMON LIST
+</footer>
+
+
 <script>
-// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리), 테마키]
+
+/* =========================
+   LEVEL DATABASE
+
+   [Name, Tag, Publisher, Verifier,
+    First Victor, YouTube ID, Theme]
+========================= */
+
 const LEVELS = [
-  // #1 ~ #25
-  ["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "2Z7NGo83ZnU", "amethyst"],
-  ["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JWCmBDbrED8", "neon"],
-  ["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "EqIfJVeonZE", "fire"],
+
+  ["Amethyst (18.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "2Z7NGo83ZnU", "amethyst"],
+  ["Level Easy (15.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JWCmBDbrED8", "neon"],
+  ["Hardest Clubstep (15.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "EqIfJVeonZE", "fire"],
   ["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "frjtBcNI6dI", "water"],
   ["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "oh0FyZHZST8", "fire"],
-  ["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", "space"],
+  ["Thinking Space (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", "space"],
   ["Future City (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "neon"],
   ["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "LpS4JREhW98", "fire"],
   ["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "space"],
   ["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "4VQzSID55lY", "fire"],
   ["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "6s-NBTRzspE", "neon"],
   ["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug", "neon"],
-  ["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", "crystal"],
+  ["Shardscapes (13.5)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", "crystal"],
   ["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", "bbRoRi4LtTg", "amethyst"],
   ["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "FGBTfKUnafo", "amethyst"],
   ["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "XbbVDhn5XYM", "fire"],
@@ -151,7 +1033,6 @@ const LEVELS = [
   ["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "9mgPRS8JjrA", "space"],
   ["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", "fire"],
 
-  // #26 ~ #51 (Zafari ~ Every Madness)
   ["Zafari (4.7)", "", "Rustam", "?", "?", "", "fire"],
   ["Deadlocked (4.6)", "", "Robtop", "Robtop", "?", "", "amethyst"],
   ["Slaughterhouse (4.55)", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
@@ -162,7 +1043,7 @@ const LEVELS = [
   ["Clubstep (2.8)", "", "Robtop", "Robtop", "?", "", "fire"],
   ["Avernus Final Remake", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
   ["Never Be Alone", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
-  ["Fire in the hole", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
+  ["Fire in the hole", "", "Krkorea", "Krkorea", "Krkorea", "", "troll"],
   ["ORBIT", "", "Krkorea", "Krkorea", "Krkorea", "", "neon"],
   ["Electroman adven v2 (2.05)", "", "lllNePtunElll", "?", "?", "", "neon"],
   ["AVER", "", "KakoreaKrkorea", "Krkorea", "Krkorea", "", "neon"],
@@ -178,46 +1059,74 @@ const LEVELS = [
   ["Silent cycles", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
   ["Jumper", "[register reference]", "Kakorea", "Krkorea", "kakorea", "", "neon"],
   ["Every Madness", "", "Krkorea", "Krkorea", "Kakorea", "", "neon"]
+
 ];
 
+
+/* =========================
+   USER DATABASE
+========================= */
+
 const USER_PROFILES = {
+
   left: {
+
     name: "KRKOREA",
+
     hardest: "Amethyst (16.5)",
+
     completed: [
-      "Every Madness", "Speed Of Light", "Final Fantasy", "Slaughterhouse", "Never Be Alone",
-      "Thinking Space", "Solar Flare V", "Unity2", "The Tower II", "AVER",
-      "Solar Flare", "Escape room", "River flows in u", "Fire", "SolarFlare",
-      "Summer Vacation", "Wild West", "Electroman Adven v2", "Retro Circles", "Tunnel of Despair",
-      "Amethyst", "Flow", "Zafari", "Deadlocked", "The Tidal Tower",
-      "Theory of Everything II", "Clubstep", "Hardest Wave Slow", "K Thyst", "The ATLANTIS",
-      "TOE V", "Jumper", "Society", "Tidal Wave rvf", "Level Easy",
-      "Quartz Easy", "MC", "Gold Temple", "YU BEAN TROLLED", "A star",
-      "ORBIT", "Fire in the hole", "Future City", "Hardest Clubstep", "Silent Clubstep",
-      "Acheron", "Nine Circles", "Amethyst Wave", "Shardscapes", "Silent cycles"
+      "Every Madness", "Speed Of Light", "Final Fantasy",
+      "Slaughterhouse", "Never Be Alone", "Thinking Space",
+      "Solar Flare V", "Unity2", "The Tower II", "AVER",
+      "Solar Flare", "Escape room", "River flows in u",
+      "Fire", "SolarFlare", "Summer Vacation", "Wild West",
+      "Electroman Adven v2", "Retro Circles", "Tunnel of Despair",
+      "Amethyst", "Flow", "Zafari", "Deadlocked",
+      "The Tidal Tower", "Theory of Everything II", "Clubstep",
+      "Hardest Wave Slow", "K Thyst", "The ATLANTIS",
+      "TOE V", "Jumper", "Society", "Tidal Wave rvf",
+      "Level Easy", "Quartz Easy", "MC", "Gold Temple",
+      "YU BEAN TROLLED", "A star", "ORBIT",
+      "Fire in the hole", "Future City", "Hardest Clubstep",
+      "Silent Clubstep", "Acheron", "Nine Circles",
+      "Amethyst Wave", "Shardscapes", "Silent cycles"
     ],
+
     verified: [
-      "Every Madness", "Speed Of Light", "Final Fantasy", "Slaughterhouse", "Never Be Alone",
-      "Thinking Space", "Solar Flare V", "The Tower II", "AVER", "Escape room",
-      "River flows in u", "Fire", "Summer Vacation", "Tunnel of Despair", "TOE V",
-      "Amethyst", "Flow", "The Tidal Tower", "Hardest Wave Slow", "K Thyst",
-      "The ATLANTIS", "Jumper", "Society", "Tidal Wave rvf", "Level Easy",
-      "Quartz Easy", "MC", "YU BEAN TROLLED", "ORBIT", "Fire in the hole",
-      "Future City", "Hardest Clubstep", "Silent Clubstep", "Acheron", "Amethyst Wave",
-      "Shardscapes", "Silent cycles"
+      "Every Madness", "Speed Of Light", "Final Fantasy",
+      "Slaughterhouse", "Never Be Alone", "Thinking Space",
+      "Solar Flare V", "The Tower II", "AVER", "Escape room",
+      "River flows in u", "Fire", "Summer Vacation",
+      "Tunnel of Despair", "TOE V", "Amethyst", "Flow",
+      "The Tidal Tower", "Hardest Wave Slow", "K Thyst",
+      "The ATLANTIS", "Jumper", "Society", "Tidal Wave rvf",
+      "Level Easy", "Quartz Easy", "MC", "YU BEAN TROLLED",
+      "ORBIT", "Fire in the hole", "Future City",
+      "Hardest Clubstep", "Silent Clubstep", "Acheron",
+      "Amethyst Wave", "Shardscapes", "Silent cycles"
     ],
+
     progressOn: []
+
   },
+
   right: {
+
     name: "KRKOREA",
+
     hardest: "A star / Solar Flare",
+
     completed: [
-      "Unity2", "Clubstep", "Every Madness", "Solar Flare", "A star",
-      "Retrocircles", "The ATLANTIS", "Yu bean trolled", "Jumper", "Summer Vacation"
+      "Unity2", "Clubstep", "Every Madness", "Solar Flare",
+      "A star", "Retrocircles", "The ATLANTIS",
+      "Yu bean trolled", "Jumper", "Summer Vacation"
     ],
+
     verified: [
       "Unity2", "A star", "Solar Flare"
     ],
+
     progressOn: [
       "Wildwest 32%",
       "SOCIETY 33%",
@@ -225,101 +1134,181 @@ const USER_PROFILES = {
       "Level Easy 13%",
       "Deadlocked 62%"
     ]
+
   }
+
 };
+
+
+/* =========================
+   DOM REFERENCES
+========================= */
 
 const container = document.getElementById("listContainer");
 const noResultsEl = document.getElementById("noResults");
 const profilePanel = document.getElementById("profilePanel");
 const navStatsMeta = document.getElementById("navStatsMeta");
+
 const cachedCards = [];
 
-const YT_WATCH_PREFIX = "https://www.youtube.com/watch?v=";
-const YT_IMG_PREFIX = "https://i.ytimg.com/vi/";
+const YT_WATCH_PREFIX =
+  "https://www.youtube.com/watch?v=";
+
+const YT_IMG_PREFIX =
+  "https://i.ytimg.com/vi/";
+
+
+/* =========================
+   HELPER FUNCTIONS
+========================= */
 
 function escapeXml(text) {
   return String(text || "")
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
-function buildThemedThumbnailDataUrl(titleText, themeKey) {
-  const safeTitle = escapeXml(titleText.replace(/\s*\([^)]*\)\s*$/, ""));
 
-  if (themeKey === "quartz") {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-      <defs>
-        <linearGradient id="bgQ" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1e293b"/>
-          <stop offset="100%" stop-color="#0f172a"/>
-        </linearGradient>
-        <linearGradient id="qFacet1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="55%" stop-color="#e2e8f0"/>
-          <stop offset="100%" stop-color="#94a3b8"/>
-        </linearGradient>
-        <linearGradient id="qFacet2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f8fafc"/>
-          <stop offset="100%" stop-color="#cbd5e1"/>
-        </linearGradient>
-      </defs>
-      <rect width="640" height="360" fill="url(#bgQ)"/>
-      <circle cx="320" cy="168" r="115" fill="#e0f2fe" opacity="0.12"/>
-      <polygon points="225,270 250,125 275,100 300,125 285,270" fill="url(#qFacet2)" stroke="#475569" stroke-width="2"/>
-      <polygon points="250,125 275,100 275,270 250,270" fill="url(#qFacet1)" opacity="0.85"/>
-      <polygon points="285,280 302,92 325,62 348,92 365,280" fill="url(#qFacet2)" stroke="#334155" stroke-width="2.5"/>
-      <polygon points="325,62 348,92 365,280 325,280" fill="#cbd5e1" opacity="0.75"/>
-      <polygon points="302,92 325,62 325,280 302,280" fill="#ffffff" opacity="0.9"/>
-      <polygon points="355,270 370,132 392,108 414,132 425,270" fill="url(#qFacet2)" stroke="#475569" stroke-width="2"/>
-      <rect x="205" y="268" width="230" height="18" rx="6" fill="#64748b" opacity="0.55"/>
-      <text x="320" y="328" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800" letter-spacing="1">${safeTitle}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+function normalizeName(str) {
+  return String(str || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+
+function getBaseName(name) {
+  return name.replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+
+
+function getDifficulty(name) {
+  const match = String(name).match(/\(([\d.]+)\)/);
+
+  if (!match) {
+    return null;
   }
 
+  const value = Number(match[1]);
+
+  return Number.isFinite(value) ? value : null;
+}
+
+
+/* =========================
+   THUMBNAIL GENERATOR
+========================= */
+
+function buildThemedThumbnailDataUrl(titleText, themeKey) {
+
+  const safeTitle = escapeXml(
+    getBaseName(titleText)
+  );
+
   const palettes = {
+
     amethyst: ["#1e1035", "#6d28d9", "#d8b4fe"],
     fire: ["#2b0907", "#dc2626", "#fde047"],
     water: ["#082032", "#0284c7", "#bae6fd"],
     space: ["#090d1f", "#3730a3", "#c7d2fe"],
     crystal: ["#111827", "#0d9488", "#99f6e4"],
     troll: ["#18181b", "#4b5563", "#f3f4f6"],
+    quartz: ["#1e293b", "#475569", "#e2e8f0"],
     neon: ["#0f172a", "#2563eb", "#38bdf8"]
-  };
-  const [c1, c2, accent] = palettes[themeKey] || palettes.neon;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  };
+
+  const colors = palettes[themeKey] || palettes.neon;
+
+  const c1 = colors[0];
+  const c2 = colors[1];
+  const accent = colors[2];
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 640 360">
+
     <defs>
-      <linearGradient id="gTheme" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${c1}"/>
-        <stop offset="100%" stop-color="${c2}"/>
+      <linearGradient id="bg"
+                      x1="0" y1="0"
+                      x2="1" y2="1">
+
+        <stop offset="0%"
+              stop-color="${c1}"/>
+
+        <stop offset="100%"
+              stop-color="${c2}"/>
+
       </linearGradient>
     </defs>
-    <rect width="640" height="360" fill="url(#gTheme)"/>
-    <polygon points="90,290 165,110 240,290" fill="${accent}" opacity="0.14"/>
-    <polygon points="400,290 480,95 560,290" fill="${accent}" opacity="0.14"/>
-    <rect x="70" y="128" width="500" height="104" rx="12" fill="#090d16" opacity="0.48"/>
-    <text x="320" y="192" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800">${safeTitle}</text>
-    <text x="320" y="220" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2">KRKOREA DEMON LIST</text>
+
+    <rect width="640" height="360"
+          fill="url(#bg)"/>
+
+    <polygon points="90,290 165,110 240,290"
+             fill="${accent}" opacity=".15"/>
+
+    <polygon points="400,290 480,95 560,290"
+             fill="${accent}" opacity=".15"/>
+
+    <rect x="45" y="120"
+          width="550" height="120"
+          rx="13"
+          fill="#090d16"
+          opacity=".5"/>
+
+    <text x="320" y="184"
+          text-anchor="middle"
+          fill="#ffffff"
+          font-family="Arial,sans-serif"
+          font-size="34"
+          font-weight="800">
+      ${safeTitle}
+    </text>
+
+    <text x="320" y="215"
+          text-anchor="middle"
+          fill="${accent}"
+          font-family="Arial,sans-serif"
+          font-size="14"
+          font-weight="700"
+          letter-spacing="2">
+      KRKOREA DEMON LIST
+    </text>
+
   </svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(svg);
 }
 
-function normalizeName(str) {
-  return (str || "").replace(/\s+/g, " ").trim().toLowerCase();
-}
 
 function renderFallbackThumbnail(boxEl, name, themeKey) {
+
   boxEl.innerHTML = "";
+
   const imgEl = document.createElement("img");
+
   imgEl.alt = name;
-  imgEl.src = buildThemedThumbnailDataUrl(name, themeKey);
+
+  imgEl.src = buildThemedThumbnailDataUrl(
+    name,
+    themeKey
+  );
+
   boxEl.appendChild(imgEl);
 }
 
+
+/* =========================
+   META ELEMENT
+========================= */
+
 function createMetaBlock(labelText, valueText) {
+
   const itemDiv = document.createElement("div");
   itemDiv.className = "meta-item";
 
@@ -333,234 +1322,753 @@ function createMetaBlock(labelText, valueText) {
 
   itemDiv.appendChild(labelSpan);
   itemDiv.appendChild(valueSpan);
+
   return itemDiv;
 }
 
-LEVELS.forEach(function(item, index) {
+
+/* =========================
+   AUTOMATIC RANKING
+========================= */
+
+const SORTED_LEVELS = LEVELS
+  .map(function(item, originalIndex) {
+
+    return {
+      item: item,
+      originalIndex: originalIndex,
+      difficulty: getDifficulty(item[0])
+    };
+
+  })
+  .sort(function(a, b) {
+
+    if (a.difficulty === null && b.difficulty !== null) {
+      return 1;
+    }
+
+    if (a.difficulty !== null && b.difficulty === null) {
+      return -1;
+    }
+
+    if (a.difficulty === null && b.difficulty === null) {
+      return a.originalIndex - b.originalIndex;
+    }
+
+    return (
+      b.difficulty - a.difficulty ||
+      a.originalIndex - b.originalIndex
+    );
+
+  })
+  .map(function(entry) {
+    return entry.item;
+  });
+
+
+/* =========================
+   BUILD DEMON CARDS
+========================= */
+
+SORTED_LEVELS.forEach(function(item, index) {
+
   const rank = index + 1;
+
   const name = item[0];
   const tag = item[1];
   const publisher = item[2];
   const verifier = item[3];
-  const firstVictor = verifier.trim().toUpperCase() === "KRKOREA" ? "?" : item[4];
+
+  const firstVictor =
+    verifier.trim().toUpperCase() === "KRKOREA"
+      ? "?"
+      : item[4];
+
   const videoId = (item[5] || "").trim();
   const themeKey = (item[6] || "neon").trim();
 
-  const medal = rank === 1 ? "   [ 🥇 ]" : rank === 2 ? "   [ 🥈 ]" : rank === 3 ? "   [ 🥉 ]" : "";
-  const fullTitle = "#" + rank + " – " + name + medal + (tag ? " " + tag : "");
+  const medal =
+    rank === 1 ? "🥇" :
+    rank === 2 ? "🥈" :
+    rank === 3 ? "🥉" : "";
+
+  const fullTitle =
+    "#" + rank + " – " + name;
 
   const card = document.createElement("div");
   card.className = "level-card";
 
   const titleEl = document.createElement("div");
   titleEl.className = "level-title";
+
   titleEl.textContent = fullTitle;
+
+  if (medal) {
+
+    const medalEl = document.createElement("span");
+
+    medalEl.className = "rank-medal";
+    medalEl.textContent = " " + medal;
+
+    titleEl.appendChild(medalEl);
+  }
+
+  if (tag) {
+
+    const tagEl = document.createElement("span");
+
+    tagEl.className = "level-tag";
+    tagEl.textContent = tag;
+
+    titleEl.appendChild(tagEl);
+  }
 
   const bodyEl = document.createElement("div");
   bodyEl.className = "level-body";
 
+
+  /* Thumbnail */
+
   if (videoId) {
+
     const encodedId = encodeURIComponent(videoId);
-    const maxResUrl = YT_IMG_PREFIX + encodedId + "/maxresdefault.jpg";
-    const mqUrl = YT_IMG_PREFIX + encodedId + "/mqdefault.jpg";
+
+    const maxResUrl =
+      YT_IMG_PREFIX + encodedId + "/maxresdefault.jpg";
+
+    const mqUrl =
+      YT_IMG_PREFIX + encodedId + "/mqdefault.jpg";
 
     const linkEl = document.createElement("a");
+
     linkEl.className = "thumbnail-box";
     linkEl.href = YT_WATCH_PREFIX + encodedId;
     linkEl.target = "_blank";
     linkEl.rel = "noopener noreferrer";
 
     const imgEl = document.createElement("img");
+
     imgEl.alt = name;
     imgEl.loading = "lazy";
     imgEl.src = maxResUrl;
 
-    imgEl.onload = function() {
-      if (this.naturalWidth <= 120 && this.src.indexOf("maxresdefault.jpg") > -1) {
+    imgEl.onerror = function() {
+
+      if (this.src.includes("maxresdefault.jpg")) {
+
         this.src = mqUrl;
+
+      } else {
+
+        renderFallbackThumbnail(
+          linkEl,
+          name,
+          themeKey
+        );
+
       }
+
     };
 
-    imgEl.onerror = function() {
-      if (this.src.indexOf("maxresdefault.jpg") > -1) {
+    imgEl.onload = function() {
+
+      if (
+        this.naturalWidth <= 120 &&
+        this.src.includes("maxresdefault.jpg")
+      ) {
+
         this.src = mqUrl;
-      } else {
-        renderFallbackThumbnail(linkEl, name, themeKey);
+
       }
+
     };
 
     linkEl.appendChild(imgEl);
     bodyEl.appendChild(linkEl);
+
   } else {
+
     const boxEl = document.createElement("div");
+
     boxEl.className = "thumbnail-box";
-    renderFallbackThumbnail(boxEl, name, themeKey);
+
+    renderFallbackThumbnail(
+      boxEl,
+      name,
+      themeKey
+    );
+
     bodyEl.appendChild(boxEl);
+
   }
 
+
+  /* Metadata */
+
   const metaEl = document.createElement("div");
+
   metaEl.className = "level-meta";
-  metaEl.appendChild(createMetaBlock("Published by:", publisher));
-  metaEl.appendChild(createMetaBlock("Verified by:", verifier));
-  metaEl.appendChild(createMetaBlock("1st victor:", firstVictor));
+
+  metaEl.appendChild(
+    createMetaBlock("Published by:", publisher)
+  );
+
+  metaEl.appendChild(
+    createMetaBlock("Verified by:", verifier)
+  );
+
+  metaEl.appendChild(
+    createMetaBlock("1st victor:", firstVictor)
+  );
 
   bodyEl.appendChild(metaEl);
+
   card.appendChild(titleEl);
   card.appendChild(bodyEl);
-  container.appendChild(card);
 
-  const baseName = name.replace(/\s*\([^)]*\)\s*$/, "");
+  container.insertBefore(card, noResultsEl);
+
+
+  /* Search Data */
 
   cachedCards.push({
+
     rank: rank,
+
+    difficulty: getDifficulty(name),
+
+    name: name,
+
     el: card,
-    baseNameNorm: normalizeName(baseName),
-    searchText: (fullTitle + " " + publisher + " " + verifier + " " + firstVictor).toLowerCase()
+
+    baseNameNorm: normalizeName(getBaseName(name)),
+
+    searchText: (
+      fullTitle + " " +
+      tag + " " +
+      publisher + " " +
+      verifier + " " +
+      firstVictor
+    ).toLowerCase()
+
   });
+
 });
 
-navStatsMeta.textContent = "Ranked: " + LEVELS.length;
+
+/* =========================
+   NAVIGATION INFORMATION
+========================= */
+
+navStatsMeta.textContent =
+  "Ranked: " + SORTED_LEVELS.length;
+
+
+/* =========================
+   FIND LEVEL RANK
+========================= */
 
 function getLevelRank(levelLabel) {
+
   const target = normalizeName(levelLabel);
 
-  // 1단계: 정확히 일치하는 맵 이름 우선 매칭 ("Solar Flare" vs "Solar Flare V" 오인 방지)
+  /* Exact matching */
+
   for (let i = 0; i < cachedCards.length; i++) {
+
     if (cachedCards[i].baseNameNorm === target) {
       return cachedCards[i].rank;
     }
+
   }
 
-  // 2단계: 공백 제거 후 정확 일치
+  /* Ignore spaces */
+
   const compactTarget = target.replace(/\s+/g, "");
+
   for (let i = 0; i < cachedCards.length; i++) {
-    if (cachedCards[i].baseNameNorm.replace(/\s+/g, "") === compactTarget) {
+
+    const compactName =
+      cachedCards[i].baseNameNorm.replace(/\s+/g, "");
+
+    if (compactName === compactTarget) {
       return cachedCards[i].rank;
     }
+
   }
 
   return null;
 }
 
+
+/* =========================
+   USER RECORD RENDERING
+========================= */
+
 function renderRecordList(listArr) {
+
   const wrap = document.createElement("div");
+
   wrap.className = "level-chip-list";
 
   listArr.forEach(function(itemName, idx) {
+
     if (idx > 0) {
+
       const sep = document.createElement("span");
+
       sep.className = "chip-sep";
       sep.textContent = "-";
+
       wrap.appendChild(sep);
+
     }
 
     const rank = getLevelRank(itemName);
-    const isTop20 = rank !== null && rank <= 20;
+
+    const isTop20 =
+      rank !== null && rank <= 20;
 
     const span = document.createElement("span");
-    span.className = "record-item" + (isTop20 ? " top20" : "");
+
+    span.className =
+      "record-item" + (isTop20 ? " top20" : "");
+
     span.textContent = itemName;
+
     if (isTop20) {
-      span.title = "TOP 20 (#" + rank + ")";
+
+      span.title =
+        "TOP 20 (#" + rank + ")";
+
     }
+
     wrap.appendChild(span);
+
   });
 
   return wrap;
 }
 
+
+/* =========================
+   USER SELECTION
+========================= */
+
 function selectUser(side) {
-  const profile = USER_PROFILES[side] || USER_PROFILES.left;
-  document.getElementById("userBtnLeft").classList.toggle("active", side === "left");
-  document.getElementById("userBtnRight").classList.toggle("active", side === "right");
+
+  const profile =
+    USER_PROFILES[side] || USER_PROFILES.left;
+
+  document.getElementById("userBtnLeft")
+    .classList.toggle("active", side === "left");
+
+  document.getElementById("userBtnRight")
+    .classList.toggle("active", side === "right");
+
 
   profilePanel.innerHTML = "";
 
+
+  /* Profile Header */
+
   const topDiv = document.createElement("div");
+
   topDiv.className = "profile-top";
 
   const h2 = document.createElement("h2");
+
   h2.className = "profile-title";
   h2.textContent = profile.name;
+
   topDiv.appendChild(h2);
 
+
+  /* Statistics */
+
   const statsGrid = document.createElement("div");
+
   statsGrid.className = "stats-grid";
 
-  const stat1 = document.createElement("div");
-  stat1.className = "stat-box";
-  stat1.innerHTML = '<div class="stat-label">Demons completed / verified</div><div class="stat-value"></div>';
-  stat1.querySelector(".stat-value").textContent = profile.completed.length + " / " + profile.verified.length;
 
-  const stat2 = document.createElement("div");
-  stat2.className = "stat-box";
-  stat2.innerHTML = '<div class="stat-label">Hardest demon</div><div class="stat-value"></div>';
-  stat2.querySelector(".stat-value").textContent = profile.hardest;
+  const statData = [
 
-  statsGrid.appendChild(stat1);
-  statsGrid.appendChild(stat2);
+    {
+      label: "Completed / Verified",
+      value: profile.completed.length +
+        " / " + profile.verified.length
+    },
+
+    {
+      label: "Hardest Demon",
+      value: profile.hardest
+    },
+
+    {
+      label: "Currently Playing",
+      value: profile.progressOn.length
+    }
+
+  ];
+
+
+  statData.forEach(function(data) {
+
+    const box = document.createElement("div");
+
+    box.className = "stat-box";
+
+    const label = document.createElement("div");
+
+    label.className = "stat-label";
+    label.textContent = data.label;
+
+    const value = document.createElement("div");
+
+    value.className = "stat-value";
+    value.textContent = data.value;
+
+    box.appendChild(label);
+    box.appendChild(value);
+
+    statsGrid.appendChild(box);
+
+  });
+
+
   topDiv.appendChild(statsGrid);
+
   profilePanel.appendChild(topDiv);
 
+
+  /* Completed */
+
   const compBlock = document.createElement("div");
+
   compBlock.className = "records-block";
-  compBlock.innerHTML = '<div class="records-heading">Demons completed</div><div class="records-subnote">굵은 글씨: 리스트 TOP 20 맵</div>';
-  compBlock.appendChild(renderRecordList(profile.completed));
+
+  const compHeading = document.createElement("div");
+
+  compHeading.className = "records-heading";
+  compHeading.textContent = "Demons Completed";
+
+  const compNote = document.createElement("div");
+
+  compNote.className = "records-subnote";
+  compNote.textContent =
+    "굵은 글씨: 리스트 TOP 20 맵";
+
+  compBlock.appendChild(compHeading);
+  compBlock.appendChild(compNote);
+
+  compBlock.appendChild(
+    renderRecordList(profile.completed)
+  );
+
   profilePanel.appendChild(compBlock);
 
+
+  /* Verified */
+
   const verBlock = document.createElement("div");
+
   verBlock.className = "records-block";
-  verBlock.innerHTML = '<div class="records-heading">Demons verified</div>';
-  verBlock.appendChild(renderRecordList(profile.verified));
+
+  const verHeading = document.createElement("div");
+
+  verHeading.className = "records-heading";
+  verHeading.textContent = "Demons Verified";
+
+  verBlock.appendChild(verHeading);
+
+  verBlock.appendChild(
+    renderRecordList(profile.verified)
+  );
+
   profilePanel.appendChild(verBlock);
 
-  if (profile.progressOn && profile.progressOn.length > 0) {
+
+  /* Progress */
+
+  if (
+    profile.progressOn &&
+    profile.progressOn.length > 0
+  ) {
+
     const progBlock = document.createElement("div");
+
     progBlock.className = "records-block";
-    progBlock.innerHTML = '<div class="records-heading">Progress on</div>';
+
+    const heading = document.createElement("div");
+
+    heading.className = "records-heading";
+    heading.textContent = "Progress On";
 
     const pillList = document.createElement("div");
+
     pillList.className = "progress-list";
+
     profile.progressOn.forEach(function(progText) {
-      const p = document.createElement("span");
-      p.className = "progress-pill";
-      p.textContent = progText;
-      pillList.appendChild(p);
+
+      const pill = document.createElement("span");
+
+      pill.className = "progress-pill";
+      pill.textContent = progText;
+
+      pillList.appendChild(pill);
+
     });
 
+    progBlock.appendChild(heading);
     progBlock.appendChild(pillList);
+
     profilePanel.appendChild(progBlock);
+
   }
+
 }
 
-function switchTab(tabName) {
-  const isList = tabName === "list";
-  document.getElementById("sectionList").classList.toggle("active", isList);
-  document.getElementById("sectionUser").classList.toggle("active", !isList);
-  document.getElementById("tabBtnList").classList.toggle("active", isList);
-  document.getElementById("tabBtnUser").classList.toggle("active", !isList);
-  if (location.hash !== "#" + tabName) {
-    history.replaceState(null, "", "#" + tabName);
-  }
+
+/* =========================
+   HISTORY CURRENT RANKS
+========================= */
+
+function updateHistoryRanks() {
+
+  const historyLevels = [
+
+    {
+      id: "historyRankThinking",
+      name: "Thinking Space"
+    },
+
+    {
+      id: "historyRankShard",
+      name: "Shardscapes"
+    },
+
+    {
+      id: "historyRankAmethyst",
+      name: "Amethyst"
+    }
+
+  ];
+
+
+  historyLevels.forEach(function(entry) {
+
+    const element =
+      document.getElementById(entry.id);
+
+    const rank = getLevelRank(entry.name);
+
+    const card = cachedCards.find(function(item) {
+
+      return item.baseNameNorm ===
+        normalizeName(entry.name);
+
+    });
+
+    const difficulty =
+      card ? card.difficulty : null;
+
+
+    if (rank !== null) {
+
+      element.textContent =
+        "Current Rank: #" + rank +
+        (difficulty !== null
+          ? " · " + difficulty.toFixed(
+              String(difficulty).split(".")[1]?.length || 0
+            )
+          : "");
+
+    } else {
+
+      element.textContent = "Not ranked";
+
+    }
+
+  });
+
 }
+
+
+/* =========================
+   SORTING
+========================= */
+
+function sortCards() {
+
+  const mode =
+    document.getElementById("sortSelect").value;
+
+  const sorted = [...cachedCards];
+
+
+  sorted.sort(function(a, b) {
+
+    if (mode === "difficulty") {
+
+      const da =
+        a.difficulty === null ? -Infinity : a.difficulty;
+
+      const db =
+        b.difficulty === null ? -Infinity : b.difficulty;
+
+      return db - da || a.rank - b.rank;
+
+    }
+
+    if (mode === "name") {
+
+      return a.baseNameNorm.localeCompare(
+        b.baseNameNorm
+      );
+
+    }
+
+    return a.rank - b.rank;
+
+  });
+
+
+  sorted.forEach(function(card) {
+
+    container.insertBefore(card.el, noResultsEl);
+
+  });
+
+  filterCards();
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
 
 function filterCards() {
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  const q = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
   let visibleCount = 0;
 
-  for (let i = 0; i < cachedCards.length; i++) {
-    const match = cachedCards[i].searchText.indexOf(q) > -1;
-    cachedCards[i].el.style.display = match ? "" : "none";
-    if (match) visibleCount++;
+
+  cachedCards.forEach(function(card) {
+
+    const match =
+      card.searchText.includes(q);
+
+    card.el.style.display =
+      match ? "" : "none";
+
+    if (match) {
+      visibleCount++;
+    }
+
+  });
+
+
+  noResultsEl.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+}
+
+
+/* =========================
+   TAB SWITCHING
+========================= */
+
+function switchTab(tabName) {
+
+  const tabs = [
+    "list",
+    "user",
+    "history"
+  ];
+
+
+  if (!tabs.includes(tabName)) {
+    tabName = "list";
   }
 
-  noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+
+  tabs.forEach(function(tab) {
+
+    const capitalized =
+      tab.charAt(0).toUpperCase() + tab.slice(1);
+
+    const section = document.getElementById(
+      "section" + capitalized
+    );
+
+    const button = document.getElementById(
+      "tabBtn" + capitalized
+    );
+
+
+    section.classList.toggle(
+      "active",
+      tab === tabName
+    );
+
+    button.classList.toggle(
+      "active",
+      tab === tabName
+    );
+
+  });
+
+
+  if (window.location.hash !== "#" + tabName) {
+
+    window.history.replaceState(
+      null,
+      "",
+      "#" + tabName
+    );
+
+  }
+
 }
 
-if (location.hash === "#user") {
-  switchTab("user");
-}
+
+/* =========================
+   INITIALIZATION
+========================= */
+
+updateHistoryRanks();
+
 selectUser("left");
+
+
+const initialTab =
+  ["list", "user", "history"].includes(
+    window.location.hash.slice(1)
+  )
+    ? window.location.hash.slice(1)
+    : "list";
+
+switchTab(initialTab);
+
+
+/* Browser back/forward support */
+
+window.addEventListener("hashchange", function() {
+
+  const tabName = window.location.hash.slice(1);
+
+  if (["list", "user", "history"].includes(tabName)) {
+
+    switchTab(tabName);
+
+  }
+
+});
+
 </script>
+
 </body>
 </html>
