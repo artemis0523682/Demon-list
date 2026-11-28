@@ -15,7 +15,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .level-title{font-size:32px;font-weight:500;color:#000;margin-bottom:22px;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
 .level-body{display:flex;gap:28px;align-items:stretch}
 .thumbnail-box{flex:0 0 64%;max-width:64%;display:block;position:relative;background:#18181b;border-radius:2px;overflow:hidden;aspect-ratio:16/9;text-decoration:none}
-a.thumbnail-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s,opacity .2s}
+.thumbnail-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s,opacity .2s}
 a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 .thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#a1a1aa;font-size:18px;font-weight:600;background:#18181b}
 .level-meta{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
@@ -43,33 +43,33 @@ a.thumbnail-box:hover img{transform:scale(1.02);opacity:.9}
 </div>
 
 <script>
-// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리)]
+// [맵이름, 태그, 제작자, 베리파이어, 퍼스트빅터, 유튜브영상ID(11자리), 외부이미지URL]
 const LEVELS = [
-["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Modern Monochrome (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug"],
-["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "1jviCnyewOE"],
-["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", ""],
-["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI"]
+["Amethyst (18.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "2Z7NGo83ZnU", ""],
+["Level Easy (16.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Hardest Clubstep (15.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "frjtBcNI6dI", ""],
+["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "oh0FyZHZST8", ""],
+["Thinking Space II (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", ""],
+["Future City (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "4VQzSID55lY", ""],
+["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug", ""],
+["Shardscapes (11.12)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", ""],
+["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "XbbVDhn5XYM", ""],
+["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "g8eKMNvec0k", ""],
+["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "1jviCnyewOE", ""],
+["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", ""],
+["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", ""]
 ];
 
 const container = document.getElementById("listContainer");
@@ -78,6 +78,14 @@ const cachedCards = [];
 
 const YT_WATCH_PREFIX = "https://www.youtube.com/watch?v=";
 const YT_IMG_PREFIX = "https://i.ytimg.com/vi/";
+
+function renderPlaceholder(boxEl) {
+  boxEl.innerHTML = "";
+  const placeholderEl = document.createElement("div");
+  placeholderEl.className = "thumb-placeholder";
+  placeholderEl.textContent = "Thumbnail Preview";
+  boxEl.appendChild(placeholderEl);
+}
 
 function createMetaBlock(labelText, valueText) {
   const itemDiv = document.createElement("div");
@@ -104,6 +112,7 @@ LEVELS.forEach(function(item, index) {
   const verifier = item[3];
   const firstVictor = verifier.trim().toUpperCase() === "KRKOREA" ? "?" : item[4];
   const videoId = (item[5] || "").trim();
+  const imageUrl = (item[6] || "").trim();
 
   const medal = rank === 1 ? "   [ 🥇 ]" : rank === 2 ? "   [ 🥈 ]" : rank === 3 ? "   [ 🥉 ]" : "";
   const fullTitle = "#" + rank + " – " + name + medal + (tag ? " " + tag : "");
@@ -143,20 +152,32 @@ LEVELS.forEach(function(item, index) {
     imgEl.onerror = function() {
       if (this.src.indexOf("maxresdefault.jpg") > -1) {
         this.src = mqUrl;
+      } else {
+        renderPlaceholder(linkEl);
       }
     };
 
     linkEl.appendChild(imgEl);
     bodyEl.appendChild(linkEl);
-  } else {
+  } else if (imageUrl) {
     const boxEl = document.createElement("div");
     boxEl.className = "thumbnail-box";
 
-    const placeholderEl = document.createElement("div");
-    placeholderEl.className = "thumb-placeholder";
-    placeholderEl.textContent = "Thumbnail Preview";
+    const imgEl = document.createElement("img");
+    imgEl.alt = name;
+    imgEl.loading = "lazy";
+    imgEl.src = imageUrl;
 
-    boxEl.appendChild(placeholderEl);
+    imgEl.onerror = function() {
+      renderPlaceholder(boxEl);
+    };
+
+    boxEl.appendChild(imgEl);
+    bodyEl.appendChild(boxEl);
+  } else {
+    const boxEl = document.createElement("div");
+    boxEl.className = "thumbnail-box";
+    renderPlaceholder(boxEl);
     bodyEl.appendChild(boxEl);
   }
 
