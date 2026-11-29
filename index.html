@@ -541,6 +541,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .detail-rating { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:19px;padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025); }.detail-rating strong { font-size:12px; }.detail-rating p { margin:3px 0 0;color:var(--muted);font-size:9px;max-width:190px; }.enjoyment-stars { display:flex;flex-wrap:wrap;gap:1px; }.enjoyment-star { border:0;background:none;color:#64748b;padding:2px;cursor:pointer;font-size:15px; }.enjoyment-star.selected { color:#f4c96b;text-shadow:0 0 10px rgba(244,201,107,.35); }.enjoyment-value { font-size:11px;font-weight:950;color:#f4c96b;white-space:nowrap; }
 .detail-actions { display:flex;gap:9px;margin-top:17px; }.detail-actions .primary-btn { font-size:11px; }
 .theme-toggle { white-space:nowrap; }
+.personal-backup-actions,.personal-share-controls { display:flex;gap:8px;flex-wrap:wrap;align-items:center; }
+.import-file-label { cursor:pointer; }
+.personal-share { margin:14px 0;padding:15px;display:grid;gap:10px; }
+.stats-personal-link { margin-top:14px;display:flex;justify-content:flex-end; }
+.resource-hub { margin-top:20px;padding-top:17px;border-top:1px solid var(--line); }
+.resource-hub .panel-title-row { margin-bottom:10px; }
+.resource-hub .library-item { margin-top:7px; }
+.resource-hub .library-item a { flex-shrink:0;text-decoration:none; }
+.history-legacy-list { display:flex;flex-wrap:wrap;gap:7px;margin-top:10px; }
+.history-legacy-item { border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:11px; }
+body.light-theme .history-legacy-item { background:#edf2fa;color:#53627a; }
+.personal-share p { margin:4px 0 0; }
+.personal-share-controls { justify-content:flex-start; }
+.personal-share .text-area { width:100%;resize:vertical;min-height:68px; }
+body.light-theme .personal-share { color:#17243a; }
 body.light-theme { color-scheme:light;--bg:#f3f6fc;--bg-soft:#eaf0f9;--panel:#fff;--panel-2:#f2f6fc;--panel-3:#e7eef9;--line:rgba(54,78,117,.16);--line-strong:rgba(54,78,117,.27);--text:#17243a;--muted:#5e6f89;--subtle:#8190a7;--shadow:0 16px 40px rgba(45,67,104,.10);background:linear-gradient(145deg,#f5f8ff,#eaf0f8 70%); }
 body.light-theme .topbar { background:rgba(247,250,255,.9); }body.light-theme .brand { color:#17243a; }body.light-theme .nav-btn { color:#5d6c83; }body.light-theme .nav-btn:hover { color:#17243a;background:rgba(40,80,140,.07); }body.light-theme .nav-btn.active { color:#2457a6;background:rgba(65,126,225,.1); }
 body.light-theme .panel,body.light-theme .level-card,body.light-theme .history-card,body.light-theme .profile-switch,body.light-theme .records-block,body.light-theme .stat-box { background:linear-gradient(145deg,#fff,#f4f7fc);color:#17243a; }
@@ -553,9 +568,219 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
 @media(max-width:650px) { .list-masthead { padding:24px 20px;min-height:190px; }.masthead-orbit { position:absolute;right:-45px;opacity:.32;transform:scale(.85); }.masthead-metrics { gap:9px; }.masthead-metrics small { font-size:7px; }.level-card { grid-template-columns:42px minmax(0,1fr);gap:10px;padding:12px; }.level-thumb { grid-column:2;grid-row:1;width:100%;max-width:none; }.level-main { grid-column:1 / -1; }.level-detail-dialog { grid-template-columns:1fr; }.detail-visual,.detail-visual img { min-height:190px;max-height:230px; }.detail-content { padding:22px 18px; }.detail-rating { align-items:flex-start;flex-wrap:wrap; } }
 @media(prefers-reduced-motion:reduce) { .orbit-ring { animation:none; }.level-card,.level-thumb img { transition:none; } }
 
+
+/* Supabase community / achievements */
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.achievement-card{background:linear-gradient(145deg,#142238,#0d1727);border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:9px}
+.achievement-card.earned{border-color:rgba(244,201,107,.55);box-shadow:0 0 0 1px rgba(244,201,107,.08) inset}
+.achievement-icon{font-size:27px}.achievement-title{font-size:15px;font-weight:900}.achievement-copy,.achievement-meta{font-size:11px;color:var(--muted);line-height:1.55}.achievement-meta{display:flex;justify-content:space-between;gap:8px}.achievement-form{display:grid;gap:9px;margin-top:8px}.achievement-form input,.achievement-form textarea,.admin-form input,.admin-form textarea,.admin-form select{width:100%;background:#0a1322;border:1px solid var(--line-strong);border-radius:9px;color:var(--text);padding:10px;font:inherit}.admin-claim{display:grid;gap:9px;padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:rgba(16,27,44,.65)}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.admin-form .wide{grid-column:1/-1}.backend-notice{padding:12px 14px;border:1px solid rgba(244,201,107,.35);border-radius:11px;color:var(--muted);font-size:12px;line-height:1.6;margin:12px 0}.backend-status{font-size:12px;color:var(--muted);min-height:18px}.auth-email-field{display:none}.auth-overlay.community-mode .auth-email-field{display:block}.auth-overlay.community-mode .auth-warning{color:#f4c96b}
+@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}}
+
+
+/* Premium editorial refinement — KRKOREA POINTER */
+:root{--bg:#070b14;--bg-soft:#0b1220;--panel:#101a2b;--panel-2:#152238;--panel-3:#1b2b43;--line:rgba(159,181,215,.15);--line-strong:rgba(159,181,215,.27);--text:#f1f5fc;--muted:#9aaac1;--accent:#83b5ff;--accent-2:#4b83d8;--cyan:#77d7e7;--radius:20px;--shadow:0 24px 65px rgba(0,0,0,.28)}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(67,112,183,.19),transparent 42%),radial-gradient(ellipse at 100% 55%,rgba(43,99,125,.07),transparent 34%),#070b14;letter-spacing:.005em}
+.topbar{background:rgba(7,12,22,.9);border-bottom-color:rgba(160,184,220,.13)}
+.brand-mark{background:linear-gradient(145deg,#a8caff,#477fc9);color:#081322;box-shadow:0 8px 26px rgba(74,131,216,.25)}
+.nav-btn{border-radius:999px;padding:10px 15px}.nav-btn.active{background:rgba(113,164,235,.13);border-color:rgba(131,181,255,.25);color:#eaf3ff}
+.panel{background:linear-gradient(155deg,rgba(17,27,44,.97),rgba(10,17,29,.98));border-color:rgba(155,181,219,.14);box-shadow:0 20px 58px rgba(0,0,0,.22)}
+.hero{border-radius:28px;border-color:rgba(143,179,231,.22);background:radial-gradient(circle at 84% 14%,rgba(99,153,226,.2),transparent 31%),radial-gradient(circle at 12% 100%,rgba(87,160,174,.09),transparent 34%),linear-gradient(130deg,#142239,#101a2b 58%,#0d1727);box-shadow:0 28px 75px rgba(0,0,0,.28)}
+.primary-btn{background:linear-gradient(135deg,#80b4ff,#477fcf);color:#071323;box-shadow:0 9px 25px rgba(74,131,216,.2)}
+.secondary-btn{background:#1a2a42}.quiet-btn{background:rgba(255,255,255,.035)}
+.lounge-intro{position:relative;overflow:hidden;padding:38px 40px;margin-bottom:18px;border-radius:24px;background:radial-gradient(circle at 88% 15%,rgba(117,166,231,.2),transparent 30%),linear-gradient(125deg,#172943,#101b2d 64%,#101827);border-color:rgba(151,184,230,.22)}
+.lounge-intro:after{content:"KP / LOUNGE";position:absolute;right:32px;bottom:10px;color:rgba(198,218,246,.055);font-size:clamp(42px,8vw,94px);font-weight:1000;letter-spacing:-5px;pointer-events:none}
+.lounge-intro h1{font-size:clamp(32px,4vw,44px);letter-spacing:-1.7px}.lounge-intro p{font-size:13px;max-width:640px;line-height:1.8}
+.lounge-panel{padding:23px;border-radius:19px}.panel-title-row h2{font-size:17px;letter-spacing:-.5px}.panel-kicker{letter-spacing:1.45px;color:#8fa4c2}
+.game-card{padding:17px;border-radius:15px;background:linear-gradient(145deg,rgba(17,29,47,.85),rgba(9,16,28,.7));border-color:rgba(147,174,215,.14);transition:transform .2s,border-color .2s,background .2s}
+.game-card:hover{transform:translateY(-2px);border-color:rgba(131,181,255,.32);background:linear-gradient(145deg,rgba(22,38,61,.92),rgba(10,18,31,.8))}
+.game-icon{border:1px solid rgba(131,181,255,.17);background:linear-gradient(145deg,rgba(131,181,255,.17),rgba(88,133,194,.06));border-radius:11px}
+.game-arena{background:linear-gradient(145deg,#091321,#0b1728);border-color:rgba(138,169,215,.15)}
+.library-item,.promo-card{border-radius:13px;background:rgba(255,255,255,.018);border-color:rgba(145,174,218,.13)}
+.music-panel,.vault-panel{border-radius:19px}.music-presets a{border-radius:9px!important}
+.site-footer{background:rgba(5,9,16,.72);border-top-color:rgba(159,181,215,.12)}
+/* Geometry Rush — full-width random-mode level */
+.arcade-card{grid-column:1/-1;min-width:0;padding:22px;border-radius:20px;border:1px solid rgba(131,181,255,.24);background:radial-gradient(circle at 82% 0%,rgba(104,157,226,.13),transparent 34%),linear-gradient(145deg,rgba(17,31,51,.99),rgba(7,14,25,.99));box-shadow:inset 0 1px rgba(255,255,255,.04),0 22px 52px rgba(0,0,0,.24)}
+.arcade-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.arcade-head h3{margin:3px 0 5px;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.8px}.arcade-head p{margin:0;color:#9aacc5;font-size:12px;line-height:1.65;max-width:680px}.arcade-live{font-size:9px;font-weight:950;letter-spacing:1.3px;color:#a8d9c8;border:1px solid rgba(92,194,153,.24);background:rgba(57,155,115,.09);padding:7px 10px;border-radius:99px;white-space:nowrap}
+.arcade-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 12px}.arcade-current{padding:10px 13px;border:1px solid rgba(145,174,218,.13);border-radius:11px;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:space-between;gap:8px}.arcade-hud-label{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#8195b2}.arcade-current strong{font-size:11px;letter-spacing:.7px;color:#dce9fb;text-align:right}
+.jump-arena{position:relative;padding:0;overflow:hidden;border-radius:15px;border:1px solid rgba(135,168,215,.22);background:#07111f;box-shadow:inset 0 0 35px rgba(36,79,132,.1)}.jump-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:none;touch-action:none;outline:none;cursor:pointer}.arcade-canvas-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border:1px solid rgba(184,211,250,.24);border-radius:99px;background:rgba(5,12,22,.78);color:#dceaff;font-size:10px;font-weight:950;letter-spacing:1.3px;white-space:nowrap;pointer-events:none;backdrop-filter:blur(8px)}.arcade-canvas-hint.hidden{display:none}
+.arcade-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:13px}.arcade-instructions{color:#9aacc5;font-size:11px;line-height:1.5}.arcade-score{display:flex;align-items:baseline;gap:22px}.arcade-score>div{display:flex;align-items:baseline;gap:8px}.arcade-score strong{font-size:21px;color:#d7e7ff;font-variant-numeric:tabular-nums}.arcade-score span{font-size:9px;color:#8195b2;font-weight:950;letter-spacing:1.2px}.arcade-actions{display:flex;gap:9px;margin-top:12px}.arcade-actions button{flex:1;min-height:40px}
+@media(max-width:720px){.lounge-intro{padding:27px 22px}.lounge-intro:after{right:15px;font-size:42px;letter-spacing:-2px}.arcade-head{flex-direction:column}.arcade-hud{grid-template-columns:1fr 1fr}.arcade-current:last-child{grid-column:1/-1}.arcade-foot{align-items:flex-start;flex-direction:column}.arcade-card{padding:14px}.arcade-canvas-hint{font-size:8px;padding:8px 11px}.arcade-score{width:100%;justify-content:space-between}}
+
+/* Lounge-first layout and unmistakable visual hierarchy */
+#sectionLounge>.lounge-grid:not(.extra-lounge-grid){grid-template-columns:minmax(0,1fr);gap:18px}
+#sectionLounge>.lounge-grid:not(.extra-lounge-grid)>.lounge-panel{width:100%;padding:clamp(17px,2.2vw,27px)}
+#sectionLounge>.lounge-grid:not(.extra-lounge-grid)>.lounge-panel:nth-child(2) .library-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lounge-intro{min-height:210px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(27px,4vw,48px);border:1px solid rgba(141,184,246,.28);background:radial-gradient(ellipse at 78% 22%,rgba(96,158,246,.25),transparent 28%),radial-gradient(ellipse at 8% 100%,rgba(81,194,204,.11),transparent 38%),linear-gradient(118deg,#182d4a 0%,#101d32 55%,#0b1526 100%);box-shadow:0 28px 75px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06)}
+.lounge-intro:after{content:none}.lounge-hero-copy{position:relative;z-index:1;max-width:700px}.lounge-intro .eyebrow{color:#9fc6ff;font-size:10px;letter-spacing:2px}.lounge-intro h1{font-size:clamp(38px,5vw,58px);line-height:1.04;letter-spacing:-2.4px;margin:10px 0}.lounge-intro p{font-size:13px;line-height:1.8;color:#b3c4dc;max-width:590px}.lounge-hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.lounge-hero-tags span{padding:7px 10px;border:1px solid rgba(174,205,249,.2);border-radius:99px;background:rgba(225,239,255,.045);color:#c3d8f6;font-size:8px;font-weight:950;letter-spacing:1.25px}
+.lounge-hero-emblem{position:relative;z-index:1;flex:0 0 180px;min-height:155px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid rgba(167,201,247,.2);border-radius:22px;background:linear-gradient(145deg,rgba(128,174,237,.13),rgba(15,31,53,.24));box-shadow:inset 0 1px rgba(255,255,255,.07),0 18px 42px rgba(0,0,0,.15);transform:rotate(2deg)}.lounge-hero-emblem span{font-size:42px;line-height:1;font-weight:1000;letter-spacing:-4px;color:#b8d5ff;text-shadow:0 0 25px rgba(116,170,245,.5)}.lounge-hero-emblem strong{margin-top:9px;text-align:center;font-size:9px;line-height:1.55;letter-spacing:2.5px;color:#a7bddb}.lounge-hero-emblem i{margin-top:11px;color:#718eB5;font-size:7px;font-style:normal;letter-spacing:1.6px}
+#sectionLounge .lounge-panel{border-color:rgba(148,180,224,.18);background:linear-gradient(150deg,rgba(18,31,50,.98),rgba(9,16,28,.99));box-shadow:0 18px 48px rgba(0,0,0,.18)}
+#sectionLounge .panel-title-row{padding-bottom:12px;border-bottom:1px solid rgba(150,181,224,.11)}#sectionLounge .panel-title-row h2{font-size:18px;letter-spacing:-.6px}
+.arcade-card{padding:clamp(15px,2.1vw,25px);border-color:rgba(128,177,244,.34);background:radial-gradient(ellipse at 50% -12%,rgba(86,143,220,.2),transparent 42%),linear-gradient(150deg,#111f34,#091321 72%);box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055)}
+@media(max-width:720px){.lounge-intro{min-height:0;padding:26px 22px}.lounge-hero-emblem{display:none}#sectionLounge>.lounge-grid:not(.extra-lounge-grid)>.lounge-panel:nth-child(2) .library-list{grid-template-columns:1fr}}
+
+
+
+/* 2026 NEON LUXE / KR ARCADE VISUAL PASS */
+:root{--neon-cyan:#63f3ee;--neon-violet:#b18aff;--neon-blue:#76aaff;--neon-pink:#ff77c8;--glass:rgba(12,20,39,.78)}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(37,83,157,.19),transparent 32%),radial-gradient(ellipse at 88% 18%,rgba(125,57,173,.13),transparent 29%),#050914}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;background-image:linear-gradient(rgba(110,157,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(110,157,230,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero,.lounge-intro{position:relative;overflow:hidden;border:1px solid rgba(111,175,255,.27)!important;background:radial-gradient(circle at 78% 15%,rgba(97,124,255,.26),transparent 25%),radial-gradient(circle at 96% 100%,rgba(75,231,221,.16),transparent 33%),linear-gradient(120deg,#101a31 0%,#10162b 52%,#101f35 100%)!important;box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)}
+.hero::after,.lounge-intro::after{content:"";position:absolute;width:300px;height:300px;right:7%;top:-115px;border:1px solid rgba(108,204,255,.28);border-radius:50%;box-shadow:0 0 0 18px rgba(108,204,255,.035),0 0 0 42px rgba(108,204,255,.025),inset 0 0 45px rgba(100,171,255,.08);animation:orbitGlow 8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orbitGlow{from{transform:rotate(-12deg) scale(.96);opacity:.55}to{transform:rotate(16deg) scale(1.05);opacity:1}}
+.panel,.level-card,.game-card,.arcade-card{background:linear-gradient(145deg,rgba(17,28,50,.94),rgba(9,16,30,.96))!important;border-color:rgba(115,151,211,.18)!important;box-shadow:0 12px 34px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.035)}
+.level-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}.level-card:hover{transform:translateY(-4px);border-color:rgba(99,243,238,.42)!important;box-shadow:0 18px 42px rgba(17,85,145,.2),0 0 25px rgba(99,243,238,.07)}
+.primary-btn{background:linear-gradient(115deg,#4c8dff,#7869ed 58%,#a56be8)!important;box-shadow:0 7px 24px rgba(89,116,255,.28),inset 0 1px rgba(255,255,255,.25)}
+.brand-mark,.game-icon,.library-icon{box-shadow:0 0 22px rgba(99,173,255,.22)}
+.lounge-intro{min-height:210px;padding:36px!important}.lounge-intro h1{font-size:clamp(34px,5vw,48px)!important;letter-spacing:-1.8px;background:linear-gradient(100deg,#f5f8ff 12%,#91c8ff 48%,#d4a7ff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lounge-hero-emblem{filter:drop-shadow(0 0 24px rgba(95,157,255,.28))}.lounge-hero-emblem span{background:linear-gradient(135deg,#6eaeff,#9b78ff)!important;box-shadow:0 0 32px rgba(110,150,255,.55)!important}
+.lounge-grid{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr)!important;align-items:start}.lounge-grid>.lounge-panel:first-child{grid-column:1/-1}
+.games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.arcade-card{grid-column:1/-1;position:relative;overflow:hidden;padding:20px!important;border:1px solid rgba(119,157,255,.32)!important;background:radial-gradient(ellipse at 80% 0%,rgba(106,78,214,.2),transparent 40%),linear-gradient(145deg,#111e37,#090f20)!important}.arcade-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(111,220,255,.045) 50%,transparent 75%);background-size:220% 100%;animation:arcadeSheen 9s linear infinite}@keyframes arcadeSheen{to{background-position:-220% 0}}
+.jump-arena{position:relative;padding:8px!important;border:1px solid rgba(105,172,255,.32)!important;border-radius:15px;background:radial-gradient(ellipse at 50% 100%,rgba(83,56,175,.2),transparent 60%),#060b18!important;box-shadow:inset 0 0 35px rgba(66,111,190,.12),0 0 28px rgba(83,129,255,.09)}
+.jump-canvas{display:block;width:100%;height:auto;max-height:none!important;aspect-ratio:16/9;border-radius:10px;cursor:crosshair;touch-action:none}
+.arcade-head h3{font-size:23px!important;letter-spacing:-.7px}.arcade-live{border-color:rgba(99,243,238,.28)!important;color:#83f4e8!important;background:rgba(65,204,191,.09)!important}.arcade-hud{gap:9px}.arcade-current{background:rgba(88,129,207,.08)!important;border:1px solid rgba(119,157,255,.15)!important;border-radius:10px;padding:10px 13px!important}.arcade-current strong{color:#e2eeff!important}.arcade-score strong{color:#83e9ed!important;text-shadow:0 0 15px rgba(99,243,238,.35)}
+.arcade-canvas-hint{font-size:11px;letter-spacing:2px}.game-card{transition:transform .2s ease,border-color .2s ease}.game-card:hover{transform:translateY(-3px);border-color:rgba(177,138,255,.35)!important}
+@media(max-width:850px){.lounge-grid{grid-template-columns:1fr!important}.games-grid{grid-template-columns:1fr!important}.arcade-card{grid-column:1}}
+@media(max-width:520px){.lounge-intro{padding:24px!important}.jump-canvas{aspect-ratio:4/3}.arcade-current{padding:8px!important}}
+
+
+/* LIST DETAIL: luminous thumbnail frames, rank insignia and richer depth */
+.level-thumb{position:relative;overflow:hidden;border:1px solid rgba(115,174,255,.24)!important;border-radius:12px!important;box-shadow:0 0 0 1px rgba(255,255,255,.025),0 8px 25px rgba(0,0,0,.32),0 0 22px rgba(91,142,255,.08)}
+.level-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 24%,transparent 70%,rgba(97,239,232,.10));mix-blend-mode:screen}
+.level-thumb img{transition:transform .35s ease,filter .35s ease}.level-card:hover .level-thumb img{transform:scale(1.055);filter:saturate(1.16) brightness(1.08)}
+.rank-badge,.rank-number,.level-rank{border-color:rgba(117,178,255,.35)!important;background:linear-gradient(145deg,rgba(89,135,220,.22),rgba(24,39,68,.78))!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 18px rgba(84,146,255,.08)}
+.section-heading .eyebrow,.eyebrow{color:#8abaff}
+.panel-title-row{border-bottom:1px solid rgba(123,164,225,.13);padding-bottom:12px;margin-bottom:14px}
+.nav-btn.active,.nav-btn[aria-current="page"]{border-color:rgba(99,243,238,.35)!important;box-shadow:0 0 18px rgba(99,243,238,.08)}
+
+
+/* KRKOREA POINTER — Neon lounge visual refresh */
+:root {
+  --bg:#050914; --bg-soft:#091326; --panel:rgba(10,20,39,.88);
+  --panel-2:rgba(15,29,54,.92); --panel-3:rgba(21,40,72,.94);
+  --line:rgba(111,170,255,.20); --line-strong:rgba(102,205,255,.42);
+  --accent:#7c8cff; --accent-2:#4f7dff; --cyan:#4de7f2;
+  --green:#51e5b2; --gold:#ffd47a; --radius:20px;
+  --shadow:0 22px 70px rgba(0,0,0,.42);
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(62,92,255,.20),transparent 32%),
+    radial-gradient(ellipse at 88% 24%,rgba(0,222,255,.12),transparent 29%),
+    radial-gradient(ellipse at 50% 100%,rgba(139,73,255,.10),transparent 38%),
+    linear-gradient(145deg,#050914 0%,#081225 48%,#050914 100%);
+  background-attachment:fixed;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  opacity:.19;
+  background-image:linear-gradient(rgba(126,171,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(126,171,255,.08) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+header, nav, .topbar, .hero, .panel, .card, .lounge-card, .game-card {
+  backdrop-filter:blur(16px);
+}
+button, .btn, a.button {
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+button:hover, .btn:hover, a.button:hover {
+  filter:brightness(1.12); box-shadow:0 0 22px rgba(78,174,255,.18);
+}
+#lounge, [id*="lounge"] { position:relative; }
+#lounge::before {
+  content:""; position:absolute; inset:-24px -12px auto; height:280px; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(65,105,255,.18),transparent 70%);
+  z-index:0;
+}
+#lounge > * { position:relative; }
+#jumpCanvas {
+  border:1px solid rgba(108,192,255,.48)!important;
+  border-radius:18px!important;
+  box-shadow:0 0 0 1px rgba(112,129,255,.12),0 0 34px rgba(50,154,255,.16),0 24px 60px rgba(0,0,0,.34);
+}
+@keyframes krkGlow {
+  0%,100% { box-shadow:0 0 16px rgba(80,150,255,.12); }
+  50% { box-shadow:0 0 28px rgba(75,225,255,.25); }
+}
+@keyframes krkFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+#lounge .panel, #lounge .card, #lounge .game-card {
+  border-color:rgba(104,164,255,.24);
+  box-shadow:0 16px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);
+}
+#lounge .panel:hover, #lounge .card:hover, #lounge .game-card:hover {
+  border-color:rgba(75,220,255,.48);
+  box-shadow:0 0 28px rgba(58,158,255,.12),0 20px 52px rgba(0,0,0,.30);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #jumpCanvas { animation:krkGlow 5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
+}
+
+
+
+/* ===== KRKOREA POINTER · UX / visual polish pass ===== */
+:root {
+  --neon-blue: #66aaff;
+  --neon-cyan: #5ce6e0;
+  --neon-violet: #b18cff;
+  --focus-ring: 0 0 0 3px rgba(91,156,255,.28);
+}
+html { scroll-padding-top: 92px; }
+body { background-attachment: fixed; }
+.topbar { border-bottom-color:rgba(112,166,255,.2); box-shadow:0 8px 34px rgba(0,0,0,.14); }
+.brand-mark { position:relative; isolation:isolate; }
+.brand-mark::after { content:""; position:absolute; inset:-4px; z-index:-1; border:1px solid rgba(99,181,255,.35); border-radius:13px; opacity:.7; }
+.nav-btn { position:relative; }
+.nav-btn.active::after { content:""; position:absolute; left:18%; right:18%; bottom:3px; height:2px; border-radius:2px; background:linear-gradient(90deg,var(--neon-blue),var(--neon-cyan)); box-shadow:0 0 12px rgba(92,230,224,.5); }
+.primary-btn,.secondary-btn,.quiet-btn,.scope-chip,.filter-chip { position:relative; overflow:hidden; }
+.primary-btn:focus-visible,.secondary-btn:focus-visible,.quiet-btn:focus-visible,.nav-btn:focus-visible,
+.scope-chip:focus-visible,.filter-chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+#jumpCanvas:focus-visible { outline:none; box-shadow:var(--focus-ring); }
+.panel,.level-card,.history-card,.game-card,.arcade-card,.lounge-panel,.profile-panel {
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.level-card:hover,.history-card:hover,.game-card:hover,.arcade-card:hover { transform:translateY(-3px); }
+.search-wrap:focus-within { border-color:rgba(99,178,255,.65); box-shadow:0 0 0 4px rgba(77,151,255,.1),0 0 24px rgba(77,151,255,.1); }
+#jumpCanvas { display:block; width:100%; height:auto; aspect-ratio:16/9; touch-action:none; cursor:crosshair; }
+.arcade-card { overflow:hidden; }
+.arcade-hud { gap:10px; }
+.arcade-current,.arcade-score>div { border:1px solid rgba(127,174,239,.13); border-radius:12px; background:rgba(115,157,220,.055); }
+.arcade-canvas-hint { backdrop-filter:blur(12px); border:1px solid rgba(145,194,255,.22); box-shadow:0 8px 28px rgba(0,0,0,.25); }
+#sectionLounge .lounge-panel { border-radius:18px; }
+#sectionLounge .game-card { border-radius:16px; }
+.site-footer { border-top-color:rgba(111,166,255,.17); }
+.skip-link { position:fixed; z-index:1000; top:8px; left:8px; transform:translateY(-150%); padding:10px 14px; border-radius:10px; background:#eaf3ff; color:#10213a; font-weight:900; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+.skip-link:focus { transform:translateY(0); }
+#krkToastHost { position:fixed; z-index:300; right:20px; bottom:20px; display:grid; gap:8px; width:min(360px,calc(100vw - 32px)); pointer-events:none; }
+.krk-toast { padding:12px 15px; border:1px solid rgba(111,183,255,.32); border-radius:13px; color:#edf5ff; background:rgba(12,24,43,.94); box-shadow:0 14px 40px rgba(0,0,0,.3),0 0 22px rgba(68,147,255,.12); font-size:12px; font-weight:750; backdrop-filter:blur(16px); animation:krkToastIn .22s ease both; }
+@keyframes krkToastIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+body.light-theme .nav-btn.active::after { background:linear-gradient(90deg,#397be4,#1aa6a7); }
+body.light-theme .krk-toast { color:#17243a; background:rgba(248,251,255,.96); border-color:rgba(63,119,204,.25); }
+body.light-theme .arcade-current,body.light-theme .arcade-score>div { background:rgba(77,119,180,.07); border-color:rgba(77,119,180,.16); }
+@media(max-width:720px) {
+  html { scroll-padding-top:120px; }
+  #krkToastHost { right:12px; bottom:12px; }
+  .nav-links { scrollbar-width:thin; scrollbar-color:rgba(112,166,255,.3) transparent; }
+  .nav-links::-webkit-scrollbar { height:3px; }
+  .nav-links::-webkit-scrollbar-thumb { background:rgba(112,166,255,.3); border-radius:9px; }
+  #jumpCanvas { border-radius:12px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .level-card:hover,.history-card:hover,.game-card:hover,.arcade-card:hover { transform:none; }
+  .krk-toast { animation:none; }
+}
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
 <header class="topbar">
   <div class="nav-inner">
     <a class="brand" href="#list" onclick="showView('list');return false;" aria-label="KRKOREA POINTER home">
@@ -566,7 +791,9 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
       <button id="navStats" class="nav-btn" onclick="showView('stats')" data-i18n="navStats">Stats Viewer</button>
       <button id="navHistory" class="nav-btn" onclick="showView('history')" data-i18n="navHistory">Time Machine</button>
       <button id="navLounge" class="nav-btn" onclick="showView('lounge')" data-i18n="navLounge">Lounge</button>
+      <button id="navAchievements" class="nav-btn" onclick="showView('achievements')">Achievements</button>
       <button id="navMy" class="nav-btn" onclick="showView('my')" data-i18n="navMy" hidden>My Records</button>
+      <button id="navAdmin" class="nav-btn" onclick="showView('admin')" hidden>Admin</button>
     </nav>
     <div class="nav-right">
       <span class="nav-counter" id="navCounter">51 LEVEL ENTRIES</span>
@@ -582,7 +809,7 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
   </div>
 </header>
 
-<main class="page-wrap">
+<main id="mainContent" class="page-wrap" tabindex="-1">
   <!-- DEMON LIST -->
   <section id="sectionList" class="page-section active">
     <div class="list-masthead">
@@ -641,6 +868,7 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
       <button id="profileBtnMine" class="profile-switch" onclick="selectUser('mine')" data-i18n="profileMine" hidden>MY PROFILE</button>
     </div>
     <div id="profilePanel" class="panel profile-panel"></div>
+    <div class="stats-personal-link"><button class="secondary-btn" type="button" onclick="showView('my')" data-i18n="openMyRecords">Open My Records ↗</button></div>
   </section>
 
   <!-- TIME MACHINE -->
@@ -653,25 +881,29 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
     <div class="history-chain">
       <article class="history-card"><div class="history-rank">01</div><div class="history-content"><span class="history-label" data-i18n="formerTop1">FORMER TOP 1</span><h2>Thinking Space</h2><p data-i18n="historicalTop1">Historical Top 1</p><div id="historyRankThinking" class="history-current-rank">Current rank: —</div></div></article>
       <div class="history-connector">↓</div>
-      <article class="history-card"><div class="history-rank">02</div><div class="history-content"><span class="history-label" data-i18n="successorTop1">SUCCESSOR TOP 1</span><h2>Shardscapes</h2><p data-i18n="historicalTop1">Historical Top 1</p><div id="historyRankShard" class="history-current-rank">Current rank: —</div></div></article>
+      <article class="history-card"><div class="history-rank">02</div><div class="history-content"><span class="history-label" data-i18n="successorTop1">SUCCESSOR TOP 1</span><h2>Acheron</h2><p data-i18n="historicalTop1">Historical Top 1</p><div id="historyRankAcheron" class="history-current-rank">Current rank: —</div></div></article>
       <div class="history-connector">↓</div>
-      <article class="history-card current"><div class="history-rank">03</div><div class="history-content"><span class="history-label" data-i18n="latestTop1">LATEST TOP 1 IN THIS ARCHIVE</span><h2>Amethyst</h2><p data-i18n="latestHistoricalTop1">Latest historical Top 1 in the supplied archive</p><div id="historyRankAmethyst" class="history-current-rank">Current rank: —</div></div><div class="history-crown" aria-hidden="true">♛</div></article>
+      <article class="history-card"><div class="history-rank">03</div><div class="history-content"><span class="history-label" data-i18n="successorTop1">SUCCESSOR TOP 1</span><h2>Shardscapes</h2><p data-i18n="historicalTop1">Historical Top 1</p><div id="historyRankShard" class="history-current-rank">Current rank: —</div></div></article>
+      <div class="history-connector">↓</div>
+      <article class="history-card current"><div class="history-rank">04</div><div class="history-content"><span class="history-label" data-i18n="latestTop1">LATEST TOP 1 IN THIS ARCHIVE</span><h2>Amethyst</h2><p data-i18n="latestHistoricalTop1">Latest historical Top 1 in the supplied archive</p><div id="historyRankAmethyst" class="history-current-rank">Current rank: —</div></div><div class="history-crown" aria-hidden="true">♛</div></article>
     </div>
-    <div class="panel history-note"><h3 data-i18n="historyNoteTitle">Historical Top 1 progression</h3><p>Thinking Space → Shardscapes → Amethyst</p><div class="history-disclaimer" data-i18n="historyDisclaimer">The sequence above preserves the order in the supplied KRKOREA archive. Exact achievement dates have not been provided, so no dates are inferred.</div></div>
+    <div class="panel history-note"><h3 data-i18n="historyNoteTitle">Historical Top 1 progression</h3><p>Thinking Space → Acheron → Shardscapes → Amethyst</p><div class="history-disclaimer" data-i18n="historyDisclaimer">The sequence above preserves the order in the supplied KRKOREA archive. Exact achievement dates have not been provided, so no dates are inferred.</div></div>
+    <div class="panel history-note history-legacy-panel"><h3 data-i18n="legacyArchiveTitle">Legacy clear archive</h3><p class="small-note" data-i18n="legacyArchiveCopy">Profile clears that are not found in the current 51-level list are preserved here as archived records.</p><div id="historyLegacyRecords" class="history-legacy-list"></div></div>
   </section>
 
   <!-- LOUNGE -->
   <section id="sectionLounge" class="page-section">
-    <div class="panel lounge-intro"><div class="eyebrow" data-i18n="loungeEyebrow">TAKE A BREAK</div><h1 data-i18n="loungeTitle">The Lounge</h1><p data-i18n="loungeSubtitle">A small community corner for quick games, level discovery, practice ideas, and creator spotlights.</p></div>
+    <div class="panel lounge-intro"><div class="lounge-hero-copy"><div class="eyebrow">KRKOREA POINTER / COMMUNITY HUB</div><h1 data-i18n="loungeTitle">The Lounge</h1><p data-i18n="loungeSubtitle">A small community corner for quick games, level discovery, practice ideas, and creator spotlights.</p><div class="lounge-hero-tags"><span>ARCADE</span><span>LEVEL LIBRARY</span><span>GD MUSIC</span></div></div><div class="lounge-hero-emblem" aria-hidden="true"><span>KP</span><strong>PLAY<br>CREATE<br>REPEAT</strong><i>COMMUNITY / 01</i></div></div>
     <div class="lounge-grid">
       <div class="panel lounge-panel">
         <div class="panel-title-row"><h2 data-i18n="miniGamesTitle">Mini Games</h2><span class="panel-kicker" data-i18n="playLocally">PLAY LOCALLY</span></div>
         <div class="games-grid">
+          <article class="arcade-card"><div class="arcade-head"><div><div class="eyebrow">KR ARCADE / RANDOM LEVEL</div><h3>Geometry Rush</h3><p>One continuous level. Portals switch your game mode at random — react to each new physics style and survive as long as possible.</p></div><span class="arcade-live">LOCAL RECORD</span></div><div class="arcade-hud"><div class="arcade-current"><span class="arcade-hud-label">CURRENT MODE</span><strong id="arcadeModeName">CUBE</strong></div><div class="arcade-current"><span class="arcade-hud-label">LEVEL FLOW</span><strong id="arcadeSegment">01</strong></div><div class="arcade-current"><span class="arcade-hud-label">CONTROL</span><strong id="arcadeControl">TAP / SPACE</strong></div></div><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="960" height="540" tabindex="0" role="application" aria-label="Geometry Rush random-mode Geometry Dash arcade. Click or press Space to play; hold to control flight and wave modes."></canvas><div class="arcade-canvas-hint" id="arcadeCanvasHint">CLICK OR PRESS SPACE TO START</div></div><div class="arcade-foot"><span id="jumpStatus" class="arcade-instructions" aria-live="polite">Random portals · Cube / Ship / Wave / UFO / Flappy</span><div class="arcade-score"><div><span>SCORE</span><strong id="jumpScore">0</strong></div><div><span>BEST</span><strong id="jumpBest">0</strong></div></div></div><div class="arcade-actions"><button id="jumpButton" class="primary-btn" onclick="startJumpGame()">Start level</button><button class="quiet-btn" onclick="pauseJumpGame()">Pause</button></div></article>
           <article class="game-card"><div class="game-icon">⚡</div><h3 data-i18n="reactionTitle">Reaction Test</h3><p data-i18n="reactionCopy">Wait for the panel to turn green, then click as quickly as you can.</p><div id="reactionArena" class="game-arena"><button id="reactionButton" onclick="handleReactionClick()" data-i18n="startReaction">Start reaction test</button></div><div id="reactionStatus" class="game-status" style="margin-top:8px" data-i18n="reactionIdle">Ready when you are.</div></article>
           <article class="game-card"><div class="game-icon">▦</div><h3 data-i18n="memoryTitle">Pattern Recall</h3><p data-i18n="memoryCopy">Memorize the color sequence and repeat it in the same order.</p><div class="game-arena"><div class="pad-grid"><button class="pad" data-pad="0" onclick="memoryPad(0)" aria-label="Blue pad"></button><button class="pad" data-pad="1" onclick="memoryPad(1)" aria-label="Pink pad"></button><button class="pad" data-pad="2" onclick="memoryPad(2)" aria-label="Amber pad"></button><button class="pad" data-pad="3" onclick="memoryPad(3)" aria-label="Green pad"></button></div></div><div class="game-status" id="memoryStatus" style="margin-top:8px" data-i18n="memoryIdle">Press Start to begin.</div><button id="memoryStartButton" class="quiet-btn" style="margin-top:8px;width:100%" onclick="startMemoryGame()" data-i18n="startPattern">Start pattern</button></article>
           <article class="game-card wide"><div class="game-icon">✦</div><h3 data-i18n="challengeTitle">Random Demon Challenge</h3><p data-i18n="challengeCopy">Let the list choose a level for your next practice session.</p><div class="game-arena"><div id="challengeResult" class="challenge-result" data-i18n="challengeDefault">Your next challenge is waiting.</div></div><button class="quiet-btn" style="margin-top:9px;width:100%" onclick="pickChallenge()" data-i18n="spinChallenge">Pick a challenge</button></article>
           <article class="game-card"><div class="game-icon">🎲</div><h3 data-i18n="rouletteTitle">Daily Map Roulette</h3><p data-i18n="rouletteCopy">Spin the list and let chance choose today's practice map.</p><div class="game-arena"><div id="rouletteResult" class="challenge-result" aria-live="polite" data-i18n="rouletteReady">Your daily map is waiting.</div></div><button id="rouletteButton" class="quiet-btn" style="margin-top:9px;width:100%" onclick="spinDailyRoulette()" data-i18n="spinRoulette">Spin the roulette</button></article>
-          <article class="game-card wide"><div class="game-icon">▣</div><h3 data-i18n="jumpTitle">Mini GD: Spike Run</h3><p data-i18n="jumpCopy">Jump over the spikes. Click the field or press Space / ↑.</p><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="640" height="150" tabindex="0" role="application" aria-label="Mini Geometry Dash jump game" onclick="jumpGameInput()"></canvas></div><div class="jump-controls"><span id="jumpStatus" class="game-status" data-i18n="jumpReady">Click to start. Avoid the spikes!</span><strong id="jumpScore">0</strong></div><button id="jumpButton" class="quiet-btn" style="margin-top:9px;width:100%" onclick="jumpGameInput()" data-i18n="jumpStart">Start / Jump</button></article>
+          
         </div>
       </div>
 
@@ -684,6 +916,14 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
           <div class="library-item"><div class="library-icon">⌘</div><div class="library-copy"><strong data-i18n="libraryClassicTitle">Classic demon essentials</strong><span data-i18n="libraryClassicCopy">Jump to familiar RobTop classics in this database.</span></div><button class="quiet-btn" onclick="openLibraryNames(['Deadlocked','Clubstep','Theory of Everything 2'])" data-i18n="open">Open</button></div>
         </div>
         <p class="small-note" style="margin:12px 2px 0" data-i18n="libraryNote">The Library is an index of entries already included here, not a claim of an independently verified collection.</p>
+        <div class="resource-hub"><div class="panel-title-row"><h2 data-i18n="resourceHubTitle">Geode & Texture Hub</h2><span class="panel-kicker" data-i18n="resourceHubTag">EXTERNAL RESOURCES</span></div>
+          <div class="library-list">
+            <div class="library-item"><div class="library-icon">⬡</div><div class="library-copy"><strong data-i18n="geodeInstallTitle">Geode official installation</strong><span data-i18n="geodeInstallCopy">Install Geode from the official project website. Check game-version compatibility first.</span></div><a class="quiet-btn" href="https://geode-sdk.org/install" target="_blank" rel="noopener noreferrer" data-i18n="open">Open</a></div>
+            <div class="library-item"><div class="library-icon">⌘</div><div class="library-copy"><strong data-i18n="geodeModsTitle">Geode mod browser</strong><span data-i18n="geodeModsCopy">Browse the official mod index and install mods through Geode.</span></div><a class="quiet-btn" href="https://geode-sdk.org/mods" target="_blank" rel="noopener noreferrer" data-i18n="open">Open</a></div>
+            <div class="library-item"><div class="library-icon">▧</div><div class="library-copy"><strong data-i18n="textureGuideTitle">Texture Loader guide</strong><span data-i18n="textureGuideCopy">Community walkthrough for installing and managing texture packs.</span></div><a class="quiet-btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3718864238" target="_blank" rel="noopener noreferrer" data-i18n="open">Open</a></div>
+          </div>
+          <p class="small-note" data-i18n="resourceSafetyNote">Download Geode only from official project sources. Back up your Geometry Dash save before changing mods or texture files.</p>
+        </div>
       </div>
     </div>
 
@@ -743,6 +983,22 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
     </div>
   </section>
 
+  <!-- ACHIEVEMENTS -->
+  <section id="sectionAchievements" class="page-section">
+    <div class="section-heading"><div><div class="eyebrow">COMMUNITY PROGRESSION</div><h1>Achievements</h1><p>Earn milestones, submit proof, and collect KR Orb rewards.</p></div></div>
+    <div id="achievementStatus" class="backend-status" aria-live="polite">Connect your account to load achievements.</div>
+    <div id="achievementGrid" class="achievement-grid"></div>
+    <div class="panel personal-panel"><h2>Submit an achievement for review</h2><form id="achievementClaimForm" class="achievement-form" onsubmit="submitAchievementClaim(event)"><select id="claimAchievementSelect" class="text-input" required><option value="">Select an achievement</option></select><input id="claimProofUrl" type="url" placeholder="Proof URL (YouTube / Google Drive / image link)" required><textarea id="claimNote" class="text-area" rows="3" placeholder="Additional explanation (optional)"></textarea><button class="primary-btn" type="submit">Submit for verification</button></form><div id="myAchievementClaims" class="submission-history"></div></div>
+  </section>
+
+  <!-- ADMIN CONSOLE -->
+  <section id="sectionAdmin" class="page-section">
+    <div class="section-heading"><div><div class="eyebrow">RESTRICTED AREA</div><h1>Community Admin</h1><p>Review evidence, manage achievement definitions, and maintain the community reward system.</p></div></div>
+    <div class="backend-notice">Admin access is granted only through the Supabase database. Never put a service-role key or admin password in this HTML file.</div>
+    <div class="panel personal-panel"><h2>Pending achievement claims</h2><div id="adminClaims"><p class="backend-status">Loading requests…</p></div></div>
+    <div class="panel personal-panel" style="margin-top:16px"><h2>Create an achievement</h2><form id="adminAchievementForm" class="admin-form" onsubmit="adminCreateAchievement(event)"><input id="adminAchCode" required maxlength="40" placeholder="Unique code (e.g. vault_hunter)"><input id="adminAchTitle" required maxlength="80" placeholder="Achievement title"><input id="adminAchIcon" maxlength="8" placeholder="Icon (e.g. 🔑)"><input id="adminAchReward" type="number" min="0" max="100000" value="5" required placeholder="KR Orb reward"><textarea id="adminAchDescription" class="wide" rows="2" required placeholder="Description / unlock condition"></textarea><select id="adminAchMode"><option value="manual">Manual verification</option><option value="auto">Automatic event</option></select><input id="adminAchEvent" placeholder="Event key (auto only)"><button class="primary-btn wide" type="submit">Create achievement</button></form><div id="adminAchievementStatus" class="backend-status"></div></div>
+  </section>
+
   <!-- PERSONAL RECORDS -->
   <section id="sectionMy" class="page-section">
     <div class="section-heading"><div><div class="eyebrow" data-i18n="myEyebrow">YOUR PRIVATE TRACKER</div><h1 data-i18n="myTitle">My Records</h1><p data-i18n="mySubtitle">Track attempts, progress, and personal clears in this browser.</p></div><button class="quiet-btn" type="button" onclick="logoutLocal()" data-i18n="logOut">Log out</button></div>
@@ -761,7 +1017,7 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
         <div class="shop-head"><h3 data-i18n="snackShopTitle">KR Orb Snack Shop</h3><span class="panel-kicker" data-i18n="localInventory">LOCAL INVENTORY</span></div>
         <div id="shopGrid" class="shop-grid"></div>
         <div class="shop-queue"><h3 data-i18n="redemptionQueueTitle">My redemption requests</h3><div id="shopQueue"></div></div>
-        <div class="shop-queue"><h3 data-i18n="organizerQueueTitle">Organizer queue · This browser</h3><div id="organizerQueue"></div></div>
+        <div class="shop-queue"><h3 data-i18n="organizerQueueTitle">Organizer queue · Server</h3><div id="organizerQueue"></div></div>
         <p class="small-note wallet-disclaimer" data-i18n="shopDisclaimer">Prototype only: inventory and requests are stored in this browser. A shared live shop, cross-device balances, and real snack fulfillment require a server/database and an organizer workflow.</p>
       </section>
       <div class="personal-form-wrap">
@@ -776,7 +1032,8 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
           </div>
         </form>
       </div>
-      <div class="personal-list-head"><h2 data-i18n="personalLogTitle">Your map log</h2><button class="quiet-btn" type="button" onclick="exportPersonalRecords()" data-i18n="exportRecords">Export backup</button></div>
+      <div class="personal-list-head"><h2 data-i18n="personalLogTitle">Your map log</h2><div class="personal-backup-actions"><button class="quiet-btn" type="button" onclick="exportPersonalRecords()" data-i18n="exportRecords">Export backup</button><label class="quiet-btn import-file-label" for="personalBackupFile" data-i18n="importRecords">Import backup</label><input id="personalBackupFile" type="file" accept="application/json,.json" hidden onchange="importPersonalRecordsFromFile(event)"></div></div>
+      <div class="personal-share panel"><div><strong data-i18n="shareCodeTitle">Profile share code</strong><p class="small-note" data-i18n="shareCodeCopy">Create a portable code containing only your map records. It does not include your password or account.</p></div><div class="personal-share-controls"><button class="quiet-btn" type="button" onclick="createProfileShareCode()" data-i18n="createShareCode">Create code</button><button class="quiet-btn" type="button" onclick="importProfileShareCode()" data-i18n="importShareCode">Import code</button></div><textarea id="profileShareCode" class="text-area" rows="3" data-i18n-placeholder="shareCodePlaceholder" placeholder="Paste or generate a profile share code…"></textarea></div>
       <div id="personalRecordsList" class="personal-records-list"></div>
       <div class="submission-history"><h2 data-i18n="submissionHistoryTitle">My record submissions</h2><div id="submissionHistory"></div></div>
       <p class="small-note personal-warning" data-i18n="personalPrivacy">Local-only convenience login. Data stays in this browser and does not sync to other devices. This is not secure account authentication; do not reuse an important password.</p>
@@ -807,17 +1064,18 @@ body.light-theme .history-note,body.light-theme .lounge-panel,body.light-theme .
 <div id="authOverlay" class="auth-overlay" hidden>
   <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <button class="auth-close" type="button" onclick="closeAuth()" aria-label="Close">×</button>
-    <div class="eyebrow" data-i18n="authEyebrow">LOCAL PROFILE</div>
+    <div class="eyebrow" data-i18n="authEyebrow">COMMUNITY ACCOUNT</div>
     <h2 id="authTitle" data-i18n="authCreateTitle">Create your local profile</h2>
-    <p class="small-note" data-i18n="authCopy">Create a browser-only profile to keep your personal Geometry Dash log on this device.</p>
+    <p class="small-note" data-i18n="authCopy">Create a secure community account. Your profile, records, achievements, and KR Orb balance sync across devices.</p>
     <form id="authForm" onsubmit="submitAuth(event)">
       <div class="form-field"><label for="authUsername" data-i18n="usernameLabel">Username</label><input id="authUsername" class="text-input" maxlength="24" minlength="2" autocomplete="username" required></div>
+      <div class="form-field auth-email-field"><label for="authEmail">Email</label><input id="authEmail" class="text-input" type="email" maxlength="254" autocomplete="email" required></div>
       <div class="form-field auth-password-field"><label for="authPassword" data-i18n="passwordLabel">Password</label><input id="authPassword" class="text-input" type="password" minlength="6" autocomplete="current-password" required></div>
       <p id="authStatus" class="game-status" aria-live="polite"></p>
       <button id="authSubmit" class="primary-btn auth-submit" type="submit" data-i18n="createProfile">Create profile</button>
     </form>
     <button id="authModeToggle" class="auth-mode-toggle" type="button" onclick="toggleAuthMode()" data-i18n="alreadyHaveProfile">Already have a profile? Sign in</button>
-    <p class="small-note auth-warning" data-i18n="authWarning">This is a local convenience lock, not secure authentication. The profile and records exist only in this browser. Use a unique, non-sensitive password.</p>
+    <p class="small-note auth-warning">Community accounts use Supabase Auth. Use a valid email address; email confirmation may be required.</p>
   </section>
 </div>
 
@@ -834,51 +1092,51 @@ const LEVELS = [
   ["Hardest Clubstep (15.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "EqIfJVeonZE", "fire"],
   ["Tidal Wave (15.2)", "", "KRKOREA", "KRKOREA", "KRKOREA", "frjtBcNI6dI", "water"],
   ["Acheron (15.1)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "oh0FyZHZST8", "fire"],
-  ["Thinking Space (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "fnz9ddZjIGc", "space"],
+  ["Thinking Space (14.4)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "CELNmHwln_c", "space"],
   ["Future City (13.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "neon"],
   ["TOD (13.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "LpS4JREhW98", "fire"],
-  ["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "space"],
-  ["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "4VQzSID55lY", "fire"],
+  ["star victims (12.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "S24RTubDv-g", "space"],
+  ["Silent Clubstep (11.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "z7OUaFod8Fo", "fire"],
   ["Society (11.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "6s-NBTRzspE", "neon"],
-  ["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "4WCgpSYz-ug", "neon"],
-  ["Shardscapes (13.5)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "2njKGrzPmVY", "crystal"],
+  ["Nine Circles (11.15)", "", "Zobros", "Zobros", "?", "Ac_2mHnVPj0", "neon"],
+  ["Shardscapes (13.5)", "{Pre top1}", "KRKOREA", "KRKOREA", "KRKOREA", "iDms_74UOmk", "crystal"],
   ["TOE V (11.1)", "", "KRKOREA", "KRKOREA", "KRKOREA", "bbRoRi4LtTg", "amethyst"],
   ["AMETHYST WAVE (11.0)", "", "KRKOREA", "KRKOREA", "KRKOREA", "FGBTfKUnafo", "amethyst"],
   ["Solar Flare V (10.7)", "", "KRKOREA", "KRKOREA", "KRKOREA", "XbbVDhn5XYM", "fire"],
   ["Fire (10.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "uTGkcFknD7g", "fire"],
-  ["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "space"],
+  ["FLOW (9.9)", "", "KRKOREA", "KRKOREA", "KRKOREA", "HVHZQOI4PIk", "space"],
   ["Escape room (9.6)", "", "KRKOREA", "KRKOREA", "KRKOREA", "g8eKMNvec0k", "neon"],
   ["The Tidal Tower (9.3)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "water"],
   ["Speed Of Light (8.4)", "", "KRKOREA", "KRKOREA", "KRKOREA", "JTTKvJustyQ", "neon"],
   ["Gold Temple (6.75)", "", "Serponge", "Serponge", "?", "ARL0iOLpsBU", "fire"],
-  ["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "", "neon"],
+  ["MC (6.5)", "", "KRKOREA", "KRKOREA", "KRKOREA", "NtIPQJeX7z8", "neon"],
   ["Final Fantasy (5.8)", "", "KRKOREA", "KRKOREA", "KRKOREA", "9mgPRS8JjrA", "space"],
   ["Wild West (4.95)", "", "DanZmeN", "DanZmeN", "?", "wmLlfbGxtQI", "fire"],
   ["Zafari (4.7)", "", "Rustam", "?", "?", "RtjHcrHZ6Tg", "fire"],
-  ["Deadlocked (4.6)", "", "Robtop", "Robtop", "?", "", "amethyst"],
-  ["Slaughterhouse (4.55)", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
-  ["Quartz Easy (4.5)", "", "Krkorea", "Krkorea", "Krkorea", "", "quartz"],
+  ["Deadlocked (4.6)", "", "Robtop", "Robtop", "?", "I3LFTGTIWoI", "amethyst"],
+  ["Slaughterhouse (4.55)", "", "Krkorea", "Krkorea", "Krkorea", "7W5bZJY2IPI", "fire"],
+  ["Quartz Easy (4.5)", "", "Krkorea", "Krkorea", "Krkorea", "OzJRThJJ0t0", "quartz"],
   ["K Thyst (4.3)", "", "Kakorea, Krkorea", "Krkorea", "Krkorea", "", "amethyst"],
   ["Theory of Everything 2 (3.9)", "", "Robtop", "Robtop", "?", "4TkrQ5SCnvU", "fire"],
   ["Retro Circles (3.1)", "", "Nacho21", "?", "?", "yVxKTQPzyus", "neon"],
-  ["Clubstep (2.8)", "", "Robtop", "Robtop", "?", "", "fire"],
+  ["Clubstep (2.8)", "", "Robtop", "Robtop", "?", "VInQkeec188", "fire"],
   ["Avernus Final Remake", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
-  ["Never Be Alone", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
-  ["Fire in the hole", "", "Krkorea", "Krkorea", "Krkorea", "", "troll"],
-  ["ORBIT", "", "Krkorea", "Krkorea", "Krkorea", "", "neon"],
-  ["Electroman adven v2 (2.05)", "", "lllNePtunElll", "?", "?", "", "neon"],
-  ["AVER", "", "Kakorea, Krkorea", "Krkorea", "Krkorea", "", "neon"],
+  ["Never Be Alone", "", "Krkorea", "Krkorea", "Krkorea", "SVt-T6WtEfQ", "space"],
+  ["Fire in the hole", "", "Krkorea", "Krkorea", "Krkorea", "Xp6wrKS55kM", "troll"],
+  ["ORBIT", "", "Krkorea", "Krkorea", "Krkorea", "HWg8dtItGCA", "neon"],
+  ["Electroman Adven V2 (2.05)", "", "KRKOREA", "KRKOREA", "KRKOREA", "-LJ3Q-pWZdo", "neon"],
+  ["AVER", "", "Kakorea, Krkorea", "Krkorea", "Krkorea", "JL30R7f-iBE", "neon"],
   ["Hardest Wave Slow", "", "Krkorea", "Krkorea", "Krkorea", "", "fire"],
-  ["Solar Flare", "", "Krkorea", "Kakorea", "Krkorea", "", "fire"],
+  ["Solar Flare", "", "Krkorea", "Kakorea", "Krkorea", "dzLgbBY3YyA", "fire"],
   ["River flows in u", "", "Krkorea", "Krkorea", "Krkorea", "", "water"],
-  ["Summer Vacation", "", "Krkorea", "Krkorea", "Kakorea", "", "water"],
-  ["The Tower II", "", "Krkorea", "Krkorea", "Krkorea", "", "amethyst"],
-  ["YU BEAN TROLLED", "", "Krkorea", "Krkorea", "Kakorea", "", "troll"],
-  ["The ATLANTIS", "", "Krkorea", "Krkorea", "Kakorea", "", "water"],
-  ["A star", "", "Kakorea", "Kakorea", "Krkorea", "", "neon"],
-  ["Unity2", "", "Kakorea", "Kakorea", "Krkorea", "", "amethyst"],
-  ["Silent cycles", "", "Krkorea", "Krkorea", "Krkorea", "", "space"],
-  ["Jumper", "[register reference]", "Kakorea", "Krkorea", "kakorea", "", "neon"],
+  ["Summer Vacation", "", "Krkorea", "Krkorea", "Kakorea", "JY1CNDklnqA", "water"],
+  ["The Tower II", "", "Krkorea", "Krkorea", "Krkorea", "2SOjSOpDPXE", "amethyst"],
+  ["YU BEAN TROLLED", "", "Krkorea", "Krkorea", "Kakorea", "l2MPRg6pJP8", "troll"],
+  ["The ATLANTIS", "", "Krkorea", "Krkorea", "Kakorea", "H4tuyD4vA70", "water"],
+  ["A star", "", "Kakorea", "Kakorea", "Krkorea", "eU6AXH5ij_E", "neon"],
+  ["Unity2", "", "Kakorea", "Kakorea", "Krkorea", "TQKxYBfs1QM", "amethyst"],
+  ["Silent cycles", "", "Krkorea", "Krkorea", "Krkorea", "NLW_UI5Rd4I", "space"],
+  ["Jumper", "[register reference]", "Kakorea", "Krkorea", "kakorea", "ZXHO4AN_49Q", "neon"],
   ["Every Madness", "", "Krkorea", "Krkorea", "Kakorea", "", "neon"]
 ];
 
@@ -931,7 +1189,7 @@ Object.assign(I18N.en, {
   jumpTitle:"Mini GD: Spike Run",jumpCopy:"Jump over the spikes. Click the field or press Space / ↑.",jumpReady:"Click to start. Avoid the spikes!",jumpStart:"Start / Jump",jumping:"Jump!",jumpOver:"Run over! Score",jumpBest:"Best",jumpPaused:"Click to play again.",
   musicTitle:"GD Music Corner",musicEmbedNote:"YOUTUBE PLAYER",musicCopy:"Choose a track to open its exact YouTube video directly. These links were supplied for this site.",musicUrlPlaceholder:"Paste a YouTube video URL…",loadMusic:"Load player",musicIdle:"No video loaded. Playback starts only when you press Play.",musicLoaded:"Player loaded. Press Play in the YouTube frame.",musicInvalid:"Enter a valid YouTube video or youtu.be link.",musicStereo:"Stereo Madness ↗",musicPractice:"Practice Mode ↗",musicPiano:"Official-level piano collection ↗",listenSong:"Listen to song ↗",
   vaultTitle:"The Vault",vaultEasterEgg:"EASTER EGG",vaultCopy:"A hidden door is waiting. Enter the secret code to reveal a bonus challenge.",vaultPlaceholder:"Enter secret code…",unlockVault:"Unlock",vaultHint:"Hint: a purple crystal.",vaultWrong:"The vault stays locked. Try another code.",vaultUnlocked:"The hidden chamber is open.",vaultRewardCopy:"Your bonus challenge has been revealed.",vaultPick:"Reveal a secret challenge",vaultDisclaimer:"This is a playful client-side Easter egg, not a secure password-protected area. Its code is visible in the HTML source.",vaultBonus:"Secret challenge",
-  myEyebrow:"YOUR PRIVATE TRACKER",myTitle:"My Records",mySubtitle:"Track attempts, progress, and personal clears in this browser.",logOut:"Log out",signedInAs:"SIGNED IN AS",personalTracked:"TRACKED MAPS",personalCleared:"CLEARED",addPersonalRecord:"Add or update a map record",personalLevelLabel:"Level",personalAttemptsLabel:"Attempts",personalProgressLabel:"Best progress (%)",personalClearCheck:"Level cleared",saveRecord:"Save record",personalLogTitle:"Your map log",exportRecords:"Export backup",personalPrivacy:"Local-only convenience login. Data stays in this browser and does not sync to other devices. This is not secure account authentication; do not reuse an important password.",personalNoRecords:"No personal records yet. Add your first map above.",personalSaveSuccess:"Personal record saved.",personalRemoved:"Record removed.",exportEmpty:"Add a record before exporting a backup.",
+  myEyebrow:"YOUR PRIVATE TRACKER",myTitle:"My Records",mySubtitle:"Track attempts, progress, and personal clears across your devices.",logOut:"Log out",signedInAs:"SIGNED IN AS",personalTracked:"TRACKED MAPS",personalCleared:"CLEARED",addPersonalRecord:"Add or update a map record",personalLevelLabel:"Level",personalAttemptsLabel:"Attempts",personalProgressLabel:"Best progress (%)",personalClearCheck:"Level cleared",saveRecord:"Save record",personalLogTitle:"Your map log",exportRecords:"Export backup",personalPrivacy:"Community account powered by Supabase. Records and wallet balances are stored on the server.",personalNoRecords:"No personal records yet. Add your first map above.",personalSaveSuccess:"Personal record saved.",personalRemoved:"Record removed.",exportEmpty:"Add a record before exporting a backup.",
   authEyebrow:"LOCAL PROFILE",authCreateTitle:"Create your local profile",authLoginTitle:"Sign in to your profile",authCopy:"Create a browser-only profile to keep your personal Geometry Dash log on this device.",usernameLabel:"Username",passwordLabel:"Password",createProfile:"Create profile",signInAction:"Sign in",alreadyHaveProfile:"Already have a profile? Sign in",needProfile:"New here? Create a profile",authWarning:"This is a local convenience lock, not secure authentication. The profile and records exist only in this browser. Use a unique, non-sensitive password.",authUsernameError:"Enter a username with at least 2 characters.",authPasswordError:"Use a password with at least 6 characters.",authExists:"A local profile already exists. Sign in instead.",authNoAccount:"No local profile found. Create one first.",authWrong:"The username or password is incorrect.",authCrypto:"Password hashing is unavailable in this browser. Open the page in a modern browser or through localhost.",authSuccess:"Profile ready. Your records are stored in this browser.",authStorageWarning:"Browser storage is blocked. This session can continue, but data may not survive a reload.",authNotLogged:"Sign in to open your personal records.",vaultAuthNote:"Easter egg unlocked!"
 });
 Object.assign(I18N.ko, {
@@ -948,16 +1206,26 @@ Object.assign(I18N.en, {
   profileMine:"MY PROFILE",scopeAll:"All entries",scopeMain:"Main List · 1–25",scopeExtended:"Extended List · 26–51",scopeRatedPlus:"Rated+ Picks",
   mainTier:"MAIN LIST",extendedTier:"EXTENDED LIST",ratedPlusTier:"RATED+ PICK",listPointsLabel:"KR Points",maxPointsLabel:"Max",listPointsFormula:"KRKOREA points model: #1 starts at 350 points and the Main List curves down to 70 points at #25. Main List records from 60% earn proportional points. Extended List (#26–#51) awards points only for 100% completions, from 45 down to 10 points. This is a custom local model.",ratedPlusNote:"Rated+ Picks are an unofficial, manually curated showcase of unrated community levels. Inclusion does not mean a formal rating has been granted.",
   submitRecordButton:"Submit Record",submissionEyebrow:"RECORD REVIEW",submissionTitle:"Submit a Record",submissionIntro:"Provide a clear video and raw footage. Your entry will be stored as a local pending request for an organizer to review.",submissionLevel:"Level",submissionProgress:"Progress (%)",submissionVideo:"YouTube clear video URL",submissionRaw:"Raw footage URL",submissionMainRule:"Main List: at least 60%. Extended List: 100% only. Both proof links are required.",submissionExtendedRule:"Extended List entries require 100% completion. Both proof links are required.",submissionMainMin:"This Main List level requires at least 60% progress.",submissionExtendedMin:"Extended List entries require 100% completion.",submissionInvalidVideo:"Enter a valid YouTube video URL.",submissionInvalidRaw:"Enter a valid http or https raw-footage URL.",submissionSaved:"Saved locally as Pending Review. No server has received this submission.",submissionHistoryTitle:"My record submissions",submissionPending:"PENDING REVIEW",submissionEmpty:"You have no local submissions yet.",submissionLogin:"Sign in before submitting a record.",sendSubmission:"Add to review queue",
+  shopSaekom:"Sour candy",shopMegaCoffee:"Mega Coffee strawberry latte",shopVoucher:"₩5,000 voucher",
   orbBalanceLabel:"KR ORB BALANCE",orbEarnRule:"One Orb per day. Check in or earn it through a new mini-game personal best.",dailyCheckIn:"Daily check-in · +1 Orb",orbWelcome:"Build a streak and save up for a small treat.",orbAlreadyClaimed:"Today's KR Orb has already been claimed.",orbClaimSuccess:"Daily reward claimed: +1 KR Orb.",orbNeedLogin:"Sign in to collect KR Orbs.",orbGameReward:"New personal best! You earned today's +1 KR Orb.",orbGameNoReward:"Today's KR Orb has already been claimed.",snackShopTitle:"KR Orb Snack Shop",localInventory:"LOCAL INVENTORY",redemptionQueueTitle:"Redemption requests",shopDisclaimer:"Prototype only: inventory and requests are stored in this browser. A shared live shop, cross-device balances, and real snack fulfillment require a server/database and an organizer workflow.",shopMychew:"Mychew",shopChupa:"Chupa Chups",shopVita:"Vita500",shopBanana:"Banana milk",shopMystery:"Mystery Snack Draw",shopMysteryCopy:"A guaranteed snack. Random item and quantity (1–2); no blank draws.",shopBuy:"Redeem",shopDraw:"Draw snack",shopStock:"In stock",shopOut:"Out of stock",shopInsufficient:"You do not have enough KR Orbs.",shopSuccess:"Redemption request created. The local stock count has been reduced.",shopQueueEmpty:"No redemption requests yet.",shopPending:"WAITING FOR ORGANIZER",shopDateLabel:"Requested",shopMyRequests:"Your requests",shopOrganizerNote:"The organizer can review requests saved on this browser. This is not shared across devices.",
-  pointRank:"Local profile rank",pointTotal:"Total KR Points",pointMainClears:"Main List clears",pointExtendedClears:"Extended List clears",pointVerified:"Verified entries",pointHardest:"Hardest clear",pointRuleNote:"Progress points are calculated from the profile data shown here. Only records in this 51-level dataset are counted. The local leaderboard is not a global ranking.",ratedPlusShort:"Unrated showcase",organizerQueueTitle:"Organizer queue · This browser",organizerQueueEmpty:"No pending requests on this browser."
+  pointRank:"Local profile rank",pointTotal:"Total KR Points",pointMainClears:"Main List clears",pointExtendedClears:"Extended List clears",pointVerified:"Verified entries",pointHardest:"Hardest clear",pointRuleNote:"Progress points are calculated from the profile data shown here. Only records in this 51-level dataset are counted. The local leaderboard is not a global ranking.",ratedPlusShort:"Unrated showcase",organizerQueueTitle:"Organizer queue · Server",organizerQueueEmpty:"No pending requests on this browser."
 });
 Object.assign(I18N.ko, {
   filterFavorites:"★ 즐겨찾기",favorite:"즐겨찾기에 추가",unfavorite:"즐겨찾기에서 삭제",thumbnailUnavailable:"썸네일을 불러오지 못함 · 영상 링크 유지",thumbnailFallback:"대체 아트워크",videoThumbnailAlt:"YouTube 영상 썸네일",artworkAlt:"테마별 대체 아트워크",outsideList:"보관 기록 · 현재 51개 리스트에 없음",noFavorites:"아직 즐겨찾기에 추가한 맵이 없습니다.",top20Prefix:"상위 20위",orbUnit:"KR 오브",dailyClaimed:"오늘 출석 완료",
   profileMine:"내 프로필",scopeAll:"전체 항목",scopeMain:"메인 리스트 · 1–25위",scopeExtended:"익스텐디드 · 26–51위",scopeRatedPlus:"Rated+ 추천 맵",
   mainTier:"메인 리스트",extendedTier:"익스텐디드 리스트",ratedPlusTier:"RATED+ 추천",listPointsLabel:"KR 포인트",maxPointsLabel:"최대",listPointsFormula:"KRKOREA 자체 포인트: 1위는 350점이며 25위는 70점입니다. 메인 리스트는 60% 이상 진행도부터 진행률에 비례해 점수를 얻습니다. 익스텐디드 리스트(26~51위)는 100% 클리어만 인정하며 26위 45점부터 51위 10점까지 감소합니다. 이 공식은 KRKOREA 전용입니다.",ratedPlusNote:"Rated+ 추천은 공식 레이팅이 없는 커뮤니티 레벨을 별도로 소개하는 비공식 큐레이션입니다. 목록에 포함되었다고 정식 레이팅을 받았다는 뜻은 아닙니다.",
   submitRecordButton:"기록 제출",submissionEyebrow:"기록 검토",submissionTitle:"기록 제출하기",submissionIntro:"클리어 영상과 원본 영상을 입력하세요. 제출 내용은 관리자가 검토할 수 있도록 현재 브라우저의 대기 목록에 저장됩니다.",submissionLevel:"레벨",submissionProgress:"진행도 (%)",submissionVideo:"YouTube 클리어 영상 주소",submissionRaw:"원본 영상 주소",submissionMainRule:"메인 리스트: 60% 이상. 익스텐디드 리스트: 100%만 인정합니다. 두 영상 주소를 모두 입력해야 합니다.",submissionExtendedRule:"익스텐디드 리스트는 100% 클리어만 제출할 수 있습니다. 두 영상 주소가 모두 필요합니다.",submissionMainMin:"이 메인 리스트 레벨은 최소 60% 진행도가 필요합니다.",submissionExtendedMin:"익스텐디드 리스트는 100% 클리어만 인정합니다.",submissionInvalidVideo:"올바른 YouTube 영상 주소를 입력하세요.",submissionInvalidRaw:"올바른 http 또는 https 원본 영상 주소를 입력하세요.",submissionSaved:"검토 대기 상태로 현재 브라우저에 저장했습니다. 서버로 전송된 것은 아닙니다.",submissionHistoryTitle:"내 기록 제출 내역",submissionPending:"검토 대기",submissionEmpty:"아직 저장된 제출 내역이 없습니다.",submissionLogin:"기록을 제출하려면 먼저 로그인하세요.",sendSubmission:"검토 대기열에 추가",
+  shopSaekom:"새콤달콤",shopMegaCoffee:"메가커피 딸기라떼",shopVoucher:"5천원권",
   orbBalanceLabel:"KR 오브 보유량",orbEarnRule:"하루 최대 1개를 얻을 수 있습니다. 출석 또는 미니게임 개인 최고 기록으로 획득하세요.",dailyCheckIn:"오늘 출석하기 · +1 오브",orbWelcome:"꾸준히 출석해서 작은 간식을 모아 보세요.",orbAlreadyClaimed:"오늘의 KR 오브는 이미 획득했습니다.",orbClaimSuccess:"일일 보상 획득: KR 오브 +1개.",orbNeedLogin:"KR 오브를 모으려면 로그인하세요.",orbGameReward:"개인 최고 기록 갱신! 오늘의 KR 오브 +1개를 획득했습니다.",orbGameNoReward:"오늘의 KR 오브는 이미 획득했습니다.",snackShopTitle:"KR 오브 간식 상점",localInventory:"현재 브라우저 재고",redemptionQueueTitle:"교환 신청 내역",shopDisclaimer:"프로토타입입니다. 재고와 신청 내역은 현재 브라우저에만 저장됩니다. 여러 기기에서 공유되는 상점과 실제 간식 지급에는 서버·데이터베이스 및 관리자 운영 절차가 필요합니다.",shopMychew:"마이쮸",shopChupa:"츄파춥스",shopVita:"비타500",shopBanana:"바나나우유",shopMystery:"랜덤 간식 뽑기",shopMysteryCopy:"꽝 없이 간식이 지급됩니다. 상품과 수량(1~2개)은 무작위입니다.",shopBuy:"교환 신청",shopDraw:"랜덤 뽑기",shopStock:"남은 수량",shopOut:"품절",shopInsufficient:"KR 오브가 부족합니다.",shopSuccess:"교환 신청을 등록했고 브라우저 재고를 차감했습니다.",shopQueueEmpty:"아직 교환 신청이 없습니다.",shopPending:"관리자 확인 대기",shopDateLabel:"신청일",shopMyRequests:"나의 신청",shopOrganizerNote:"현재 브라우저에 저장된 신청을 관리자가 확인할 수 있습니다. 다른 기기와 공유되지는 않습니다.",
   pointRank:"로컬 프로필 순위",pointTotal:"총 KR 포인트",pointMainClears:"메인 리스트 클리어",pointExtendedClears:"익스텐디드 클리어",pointVerified:"인증 기록",pointHardest:"최고 난도 클리어",pointRuleNote:"표시된 프로필의 기록을 기준으로 포인트를 계산합니다. 이 51개 레벨 데이터에 포함된 기록만 집계하며, 로컬 순위는 전체 이용자 순위가 아닙니다.",ratedPlusShort:"미레이팅 추천 맵",organizerQueueTitle:"관리자 신청 대기열 · 이 브라우저",organizerQueueEmpty:"현재 브라우저에 대기 중인 신청이 없습니다."
+});
+Object.assign(I18N.en, {
+  legacyArchiveTitle:"Legacy clear archive",legacyArchiveCopy:"Profile clears that are not found in the current 51-level list are preserved here as archived records.",legacyArchiveEmpty:"No archived clears are listed in the supplied profiles.",resourceHubTitle:"Geode & Texture Hub",resourceHubTag:"EXTERNAL RESOURCES",geodeInstallTitle:"Geode official installation",geodeInstallCopy:"Install Geode from the official project website. Check game-version compatibility first.",geodeModsTitle:"Geode mod browser",geodeModsCopy:"Browse the official mod index and install mods through Geode.",textureGuideTitle:"Texture Loader guide",textureGuideCopy:"Community walkthrough for installing and managing texture packs.",resourceSafetyNote:"Download Geode only from official project sources. Back up your Geometry Dash save before changing mods or texture files.",
+  openMyRecords:"Open My Records ↗",importRecords:"Import backup",shareCodeTitle:"Profile share code",shareCodeCopy:"Create a portable code containing only your map records. It does not include your password or account.",createShareCode:"Create code",importShareCode:"Import code",shareCodePlaceholder:"Paste or generate a profile share code…",importSuccess:"Backup imported. Existing records were merged by level.",importInvalid:"This file or share code is not a valid KRKOREA records backup.",shareCodeReady:"Share code created. Copy it and send it to another user.",importCancelled:"No records were changed."
+});
+Object.assign(I18N.ko, {
+  legacyArchiveTitle:"레거시 클리어 아카이브",legacyArchiveCopy:"현재 51개 리스트에는 없지만 제공된 프로필에 기록된 클리어를 보관합니다.",legacyArchiveEmpty:"제공된 프로필에 현재 리스트 밖의 클리어가 없습니다.",resourceHubTitle:"Geode & 텍스처 허브",resourceHubTag:"외부 자료",geodeInstallTitle:"Geode 공식 설치",geodeInstallCopy:"Geode 공식 사이트에서 설치하세요. 먼저 게임 버전 호환성을 확인해야 합니다.",geodeModsTitle:"Geode 모드 브라우저",geodeModsCopy:"공식 모드 목록을 살펴보고 Geode를 통해 모드를 설치하세요.",textureGuideTitle:"Texture Loader 설치 가이드",textureGuideCopy:"텍스처 팩 설치와 관리 방법을 설명하는 커뮤니티 가이드입니다.",resourceSafetyNote:"Geode는 공식 프로젝트 출처에서만 내려받으세요. 모드나 텍스처 파일을 변경하기 전에 Geometry Dash 세이브를 백업하세요.",
+  openMyRecords:"내 기록 열기 ↗",importRecords:"백업 가져오기",shareCodeTitle:"프로필 공유 코드",shareCodeCopy:"맵 기록만 포함하는 공유 코드를 만듭니다. 비밀번호나 계정 정보는 포함되지 않습니다.",createShareCode:"코드 생성",importShareCode:"코드 가져오기",shareCodePlaceholder:"프로필 공유 코드를 붙여넣거나 생성하세요…",importSuccess:"백업을 가져왔습니다. 기존 기록과 맵 이름을 기준으로 병합했습니다.",importInvalid:"올바른 KRKOREA 기록 백업 파일 또는 공유 코드가 아닙니다.",shareCodeReady:"공유 코드를 생성했습니다. 복사해 다른 사용자에게 전달하세요.",importCancelled:"기록은 변경되지 않았습니다."
 });
 
 let currentLanguage = "en";
@@ -982,6 +1250,7 @@ let memoryLocked = true;
 let memoryRound = 0;
 let challengeBag = [];
 let currentUser = null;
+let communityIsAdmin = false;
 let localAccountCache = null;
 let localRecordsCache = [];
 let localStorageBlocked = false;
@@ -1260,6 +1529,7 @@ function toggleFavorite(name, button) {
 
 function renderList() {
   const container = $("listContainer");
+  if (!container || !Array.isArray(SORTED_LEVELS)) return;
   container.innerHTML = "";
   cachedCards = [];
   SORTED_LEVELS.forEach((item,index) => {
@@ -1374,12 +1644,16 @@ function renderRecordBlock(titleText,items,includeNote) {
 
 /* Time Machine */
 function updateHistoryRanks() {
-  const entries=[{id:"historyRankThinking",name:"Thinking Space"},{id:"historyRankShard",name:"Shardscapes"},{id:"historyRankAmethyst",name:"Amethyst"}];
-  entries.forEach(entry=>{const element=$(entry.id);const rank=getLevelRank(entry.name);const card=cachedCards.find(c=>normalizeName(getBaseName(c.name))===normalizeName(entry.name));const score=card?card.difficulty:null;element.textContent=rank!==null?`${t("currentRank")}: #${rank}${score!==null?` · ${score}`:""}`:t("notRanked");});
+  const entries=[{id:"historyRankThinking",name:"Thinking Space"},{id:"historyRankAcheron",name:"Acheron"},{id:"historyRankShard",name:"Shardscapes"},{id:"historyRankAmethyst",name:"Amethyst"}];
+  entries.forEach(entry=>{const element=$(entry.id);const rank=getLevelRank(entry.name);const card=cachedCards.find(c=>normalizeName(getBaseName(c.name))===normalizeName(entry.name));const score=card?card.difficulty:null;if(element)element.textContent=rank!==null?`${t("currentRank")}: #${rank}${score!==null?` · ${score}`:""}`:t("notRanked");});
+  const host=$("historyLegacyRecords");if(host){host.innerHTML="";const archived=new Map();Object.values(USER_PROFILES).forEach(profile=>(profile.completed||[]).forEach(name=>{if(getLevelRank(name)===null)archived.set(normalizeName(name),name);}));
+    if(!archived.size){host.textContent=t("legacyArchiveEmpty");return;}
+    [...archived.values()].sort((a,b)=>a.localeCompare(b)).forEach(name=>{const chip=document.createElement("span");chip.className="history-legacy-item";chip.textContent=name;host.appendChild(chip);});
+  }
 }
 
 /* View and language */
-const VIEWS=["list","stats","history","lounge","my"];
+const VIEWS=["list","stats","history","lounge","achievements","my","admin"];
 function showView(view) {
   if (!VIEWS.includes(view)) view="list";
   if (view === "my" && !currentUser) { openAuth(); return; }
@@ -1657,77 +1931,109 @@ document.addEventListener("click",event=>{
   if (target && !target.disabled && target.id!=="soundToggle") playUiSound("click");
 });
 
-/* Tiny single-button runner. Click / tap or press Space / ArrowUp to jump. */
-function getJumpContext() { const canvas=$("jumpCanvas");return canvas?canvas.getContext("2d"):null; }
-function drawJumpGame() {
-  const canvas=$("jumpCanvas"),ctx=getJumpContext();if(!canvas||!ctx)return;
-  const w=canvas.width,h=canvas.height;
-  ctx.clearRect(0,0,w,h);
-  const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#0d1b31");bg.addColorStop(1,"#09111f");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle="rgba(116,166,230,.13)";ctx.lineWidth=1;
-  for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
-  for(let y=20;y<h;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
-  ctx.fillStyle="#263c5a";ctx.fillRect(0,JUMP_GROUND,w,3);
-  ctx.fillStyle="#5b9cff";ctx.shadowColor="#4b94ff";ctx.shadowBlur=12;ctx.fillRect(58,jumpPlayerY,23,23);ctx.shadowBlur=0;
-  ctx.fillStyle="#eaf4ff";ctx.fillRect(73,jumpPlayerY+6,4,4);
-  ctx.fillStyle="#ff7b83";ctx.shadowColor="#ff6974";ctx.shadowBlur=9;
-  jumpObstacles.forEach(obstacle=>{
-    ctx.beginPath();ctx.moveTo(obstacle.x,JUMP_GROUND);ctx.lineTo(obstacle.x+obstacle.width/2,JUMP_GROUND-obstacle.height);ctx.lineTo(obstacle.x+obstacle.width,JUMP_GROUND);ctx.closePath();ctx.fill();
-  });
-  ctx.shadowBlur=0;
-  ctx.fillStyle="#9bb3d4";ctx.font="bold 12px system-ui";ctx.fillText(`SCORE ${Math.floor(jumpScoreValue)}`,w-105,22);
-  if(!jumpGameStarted){
-    ctx.fillStyle="rgba(4,10,20,.62)";ctx.fillRect(0,0,w,h);
-    ctx.fillStyle="#d9e8ff";ctx.textAlign="center";ctx.font="900 17px system-ui";ctx.fillText(t("jumpReady"),w/2,76);ctx.textAlign="left";
-  }
+/* Geometry Rush: continuous random-mode Geometry Dash-style level. */
+function getJumpContext(){const canvas=$("jumpCanvas");return canvas?canvas.getContext("2d"):null;}
+const ARCADE_MODES={
+ cube:{label:"CUBE",control:"TAP / SPACE",color:"#8dbbff",gap:0},
+ ship:{label:"SHIP",control:"HOLD TO RISE",color:"#6fe1ed",gap:196},
+ wave:{label:"WAVE",control:"HOLD / RELEASE",color:"#c4a0ff",gap:164},
+ ufo:{label:"UFO",control:"TAP TO HOP",color:"#ffd18a",gap:190},
+ flappy:{label:"FLAPPY",control:"TAP TO FLAP",color:"#a5e7b7",gap:205}
+};
+const ARCADE_W=960,ARCADE_H=540,ARCADE_GROUND=430,ARCADE_PLAYER_X=220,ARCADE_RADIUS=14;
+const ARCADE_SAFE_TOP=34, ARCADE_SAFE_BOTTOM=ARCADE_H-34;
+let arcadeGrace=0, arcadeJumpLock=0;
+let arcadeMode="cube",arcadePointerHeld=false,arcadeSegment=1,arcadeSegmentDistance=2600,arcadeDistance=0,arcadeStars=[];
+function arcadeBestKey(){return jumpBestStorageKey();}
+function loadJumpBest(){try{jumpHighScore=Math.max(0,Number(localStorage.getItem(arcadeBestKey()))||0);}catch{jumpHighScore=0;}const el=$("jumpBest");if(el)el.textContent=String(jumpHighScore);}
+function pickArcadeMode(previous=""){const keys=Object.keys(ARCADE_MODES).filter(k=>k!==previous);return keys[Math.floor(Math.random()*keys.length)]||"cube";}
+function setArcadeHud(){const mode=$("arcadeModeName"),segment=$("arcadeSegment"),control=$("arcadeControl");if(mode)mode.textContent=ARCADE_MODES[arcadeMode].label;if(segment)segment.textContent=String(arcadeSegment).padStart(2,"0");if(control)control.textContent=ARCADE_MODES[arcadeMode].control;}
+function loadArcadeStars(){arcadeStars=Array.from({length:90},(_,i)=>({x:(i*137.51)%ARCADE_W,y:(i*71.73)%ARCADE_H,r:.5+(i%3)*.45,a:.18+(i%5)*.09}));}
+function resetJumpGame(){jumpRunning=false;cancelAnimationFrame(jumpAnimationId);jumpElapsed=0;jumpScoreValue=0;jumpDistance=0;jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=1.9;jumpLastTime=0;jumpGameStarted=true;arcadePointerHeld=false;arcadeSegment=1;arcadeSegmentDistance=2850+Math.random()*350;arcadeDistance=0;arcadeMode=pickArcadeMode("");jumpPlayerY=arcadeMode==="cube"?ARCADE_GROUND-ARCADE_RADIUS:ARCADE_H*.5;arcadeGrace=.55;arcadeJumpLock=0;setArcadeHud();const score=$("jumpScore");if(score)score.textContent="0";const status=$("jumpStatus");if(status)status.textContent="Random level · a new mode is waiting at every portal";const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");const button=$("jumpButton");if(button)button.textContent="Restart level";drawJumpGame();}
+function startJumpGame(){if(!jumpGameStarted)resetJumpGame();if(jumpRunning)return;jumpRunning=true;jumpLastTime=0;const button=$("jumpButton");if(button)button.textContent="Restart level";const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");jumpAnimationId=requestAnimationFrame(updateJumpGame);const canvas=$("jumpCanvas");if(canvas)canvas.focus({preventScroll:true});}
+function arcadeApplyInput(){if(!jumpRunning){if(!jumpGameStarted)resetJumpGame();startJumpGame();}if(arcadeMode==="cube"){if(jumpPlayerY>=ARCADE_GROUND-ARCADE_RADIUS-1&&arcadeJumpLock<=0){jumpVelocity=-565;arcadeJumpLock=.19;}}else if(arcadeMode==="ufo")jumpVelocity=-520;else if(arcadeMode==="flappy")jumpVelocity=-440;}
+function jumpGameInput(){arcadeApplyInput();}
+function arcadeHoldStart(){arcadePointerHeld=true;arcadeApplyInput();}
+function arcadeHoldEnd(){arcadePointerHeld=false;}
+function pauseJumpGame(){if(!jumpRunning)return;jumpRunning=false;arcadePointerHeld=false;cancelAnimationFrame(jumpAnimationId);const status=$("jumpStatus");if(status)status.textContent="Paused · press Start level or Space to continue";const button=$("jumpButton");if(button)button.textContent="Resume level";drawJumpGame();}
+function arcadeSwitchMode(){const old=arcadeMode;arcadeMode=pickArcadeMode(old);arcadeSegment++;arcadeSegmentDistance=2850+Math.random()*350;jumpVelocity=0;jumpObstacles=[];if(arcadeMode==="cube")jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;else jumpPlayerY=ARCADE_H*.5;arcadeGrace=.5;arcadeJumpLock=.2;jumpSpawnIn=1.9;setArcadeHud();const status=$("jumpStatus");if(status)status.textContent=`PORTAL · ${ARCADE_MODES[old].label} → ${ARCADE_MODES[arcadeMode].label}`;arcadePortalFlash=.8;}
+let arcadePortalFlash=0,jumpDistance=0;
+function arcadeSpawnObstacle(){if(arcadeMode==="cube"){
+ const paired=Math.random()<.07;const count=paired?2:1;
+ for(let i=0;i<count;i++)jumpObstacles.push({type:"spike",x:ARCADE_W+35+i*66,width:24,height:30+Math.random()*5});
+ }else{
+ const gap=ARCADE_MODES[arcadeMode].gap;const margin=78;const gapY=margin+Math.random()*(ARCADE_H-gap-margin*2);jumpObstacles.push({type:"gate",x:ARCADE_W+30,width:arcadeMode==="flappy"?58:46,gapY,gapH:gap});
+ }}
+function arcadeCollision(){if(arcadeGrace>0)return false;const r=arcadeMode==="wave"?9:ARCADE_RADIUS;const px=ARCADE_PLAYER_X,py=jumpPlayerY;
+ if(arcadeMode==="cube"){
+  if(py>ARCADE_GROUND-r+1||py<20)return true;
+  for(const o of jumpObstacles){if(o.type==="spike"&&px+r>o.x+4&&px-r<o.x+o.width-4&&py+r>ARCADE_GROUND-o.height+4)return true;if(o.type==="block"&&px+r>o.x&&px-r<o.x+o.width&&py+r>ARCADE_GROUND-o.height)return true;}
+ }else{
+  if(py-r<ARCADE_SAFE_TOP||py+r>ARCADE_SAFE_BOTTOM)return true;
+  for(const o of jumpObstacles){if(o.type!=="gate"||px+r<o.x||px-r>o.x+o.width)continue;if(py-r<o.gapY||py+r>o.gapY+o.gapH)return true;}
+ }
+ return false;
 }
-function resetJumpGame() {
-  jumpScoreValue=0;jumpElapsed=0;jumpPlayerY=JUMP_GROUND-23;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=.9;jumpLastTime=0;jumpGameStarted=true;
-  $("jumpScore").textContent="0";$("jumpStatus").textContent=t("jumping");$("jumpButton").textContent=t("jumping");
+function arcadeDrawPlayer(ctx){const color=ARCADE_MODES[arcadeMode].color;ctx.save();ctx.translate(ARCADE_PLAYER_X,jumpPlayerY);ctx.shadowColor=color;ctx.shadowBlur=18;ctx.fillStyle=color;
+ if(arcadeMode==="cube"){ctx.rotate(jumpVelocity===0?0:Math.min(.8,Math.max(-.8,jumpVelocity/900)));ctx.fillRect(-15,-15,30,30);ctx.shadowBlur=0;ctx.fillStyle="#12243b";ctx.fillRect(2,-6,5,5);ctx.fillRect(-8,5,5,4);}
+ else if(arcadeMode==="ship"){ctx.rotate(Math.max(-.48,Math.min(.48,jumpVelocity/900)));ctx.beginPath();ctx.moveTo(21,0);ctx.lineTo(-15,-12);ctx.lineTo(-9,0);ctx.lineTo(-15,12);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#effaff";ctx.fillRect(-5,-3,8,6);if(arcadePointerHeld){ctx.fillStyle="#ffc77e";ctx.beginPath();ctx.moveTo(-13,-5);ctx.lineTo(-30,0);ctx.lineTo(-13,5);ctx.fill();}}
+ else if(arcadeMode==="wave"){ctx.rotate(arcadePointerHeld?-.78:.78);ctx.fillRect(-12,-12,24,24);ctx.shadowBlur=0;ctx.fillStyle="#192039";ctx.fillRect(-4,-4,8,8);}
+ else if(arcadeMode==="ufo"){ctx.beginPath();ctx.ellipse(0,2,17,10,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-7,-10,14,5);ctx.shadowBlur=0;ctx.fillStyle="#49351d";ctx.fillRect(5,0,4,4);}
+ else{ctx.beginPath();ctx.ellipse(0,0,16,12,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#203d32";ctx.beginPath();ctx.arc(7,-4,3,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff0b7";ctx.beginPath();ctx.moveTo(-6,8);ctx.lineTo(-17,16+Math.sin(jumpElapsed*18)*3);ctx.lineTo(1,10);ctx.fill();ctx.fillStyle="#f0a46f";ctx.beginPath();ctx.moveTo(13,1);ctx.lineTo(23,5);ctx.lineTo(13,8);ctx.fill();}
+ ctx.restore();}
+function drawJumpGame(){const canvas=$("jumpCanvas"),ctx=getJumpContext();if(!canvas||!ctx)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#101f36");bg.addColorStop(.55,"#091729");bg.addColorStop(1,"#060d19");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ arcadeStars.forEach((s,i)=>{ctx.globalAlpha=s.a;ctx.fillStyle="#c8dcff";ctx.fillRect((s.x-jumpElapsed*(5+i%4)*3+w*2)%w,s.y,s.r,s.r);});ctx.globalAlpha=1;
+ ctx.strokeStyle="rgba(134,174,230,.075)";ctx.lineWidth=1;for(let x=0;x<w;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=30;y<h;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ if(arcadeMode==="cube"){
+  ctx.fillStyle="#0c1b2d";ctx.fillRect(0,ARCADE_GROUND,w,h-ARCADE_GROUND);ctx.fillStyle="rgba(120,173,238,.72)";ctx.fillRect(0,ARCADE_GROUND,w,3);ctx.fillStyle="rgba(88,129,184,.12)";for(let x=0;x<w;x+=48)ctx.fillRect((x-(jumpElapsed*120)%48),ARCADE_GROUND+12,1,h-ARCADE_GROUND-12);
+  jumpObstacles.forEach(o=>{if(o.type==="spike"){ctx.fillStyle="#ff738a";ctx.shadowColor="#ff5878";ctx.shadowBlur=14;ctx.beginPath();ctx.moveTo(o.x,ARCADE_GROUND);ctx.lineTo(o.x+o.width/2,ARCADE_GROUND-o.height);ctx.lineTo(o.x+o.width,ARCADE_GROUND);ctx.closePath();ctx.fill();ctx.shadowBlur=0;}else{ctx.fillStyle="#e4a1a9";ctx.shadowColor="#e87990";ctx.shadowBlur=10;ctx.fillRect(o.x,ARCADE_GROUND-o.height,o.width,o.height);ctx.shadowBlur=0;}});
+ }else{
+  ctx.fillStyle="rgba(124,164,218,.18)";ctx.fillRect(0,24,w,2);ctx.fillRect(0,h-24,w,2);
+  jumpObstacles.forEach(o=>{if(o.type!=="gate")return;const grad=ctx.createLinearGradient(o.x,0,o.x+o.width,0);grad.addColorStop(0,"#304b70");grad.addColorStop(.5,"#5379a7");grad.addColorStop(1,"#263e61");ctx.fillStyle=grad;ctx.shadowColor=ARCADE_MODES[arcadeMode].color;ctx.shadowBlur=10;ctx.fillRect(o.x,24,o.width,o.gapY-24);ctx.fillRect(o.x,o.gapY+o.gapH,o.width,h-24-(o.gapY+o.gapH));ctx.shadowBlur=0;ctx.fillStyle=ARCADE_MODES[arcadeMode].color;ctx.fillRect(o.x-2,o.gapY-3,o.width+4,3);ctx.fillRect(o.x-2,o.gapY+o.gapH,o.width+4,3);});
+ }
+ // The portal is visible before the next random section begins.
+ const portalX=ARCADE_PLAYER_X+arcadeSegmentDistance;if(portalX<w+70){ctx.save();ctx.translate(portalX,h/2);ctx.strokeStyle="rgba(160,202,255,.9)";ctx.lineWidth=5;ctx.shadowColor="#83b5ff";ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(0,0,20,105,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle="#d8e9ff";ctx.font="900 12px system-ui";ctx.textAlign="center";ctx.fillText("RANDOM",0,-122);ctx.restore();}
+ arcadeDrawPlayer(ctx);
+ ctx.fillStyle="rgba(221,235,255,.8)";ctx.font="900 12px system-ui";ctx.textAlign="right";ctx.fillText(`MODE  ${ARCADE_MODES[arcadeMode].label}`,w-22,30);ctx.textAlign="left";
+ if(arcadePortalFlash>0){ctx.fillStyle=`rgba(136,190,255,${Math.min(.2,arcadePortalFlash*.32)})`;ctx.fillRect(0,0,w,h);}
+ if(!jumpGameStarted){ctx.fillStyle="rgba(3,8,16,.45)";ctx.fillRect(0,0,w,h);ctx.fillStyle="#e8f2ff";ctx.textAlign="center";ctx.font="950 30px system-ui";ctx.fillText("GEOMETRY RUSH",w/2,h/2-12);ctx.fillStyle="#9fb5d4";ctx.font="700 13px system-ui";ctx.fillText("RANDOM PORTALS · FIVE GAME MODES · ONE RUN",w/2,h/2+18);ctx.textAlign="left";}
 }
-function pauseJumpGame() {
-  if(!jumpRunning)return;
-  jumpRunning=false;cancelAnimationFrame(jumpAnimationId);jumpGameStarted=false;
-  $("jumpStatus").textContent=t("jumpPaused");$("jumpButton").textContent=t("jumpStart");drawJumpGame();
+function arcadeEndRun(){jumpRunning=false;jumpGameStarted=false;arcadePointerHeld=false;cancelAnimationFrame(jumpAnimationId);jumpHighScore=Math.max(jumpHighScore,Math.floor(jumpScoreValue));try{localStorage.setItem(arcadeBestKey(),String(jumpHighScore));}catch{}const score=$("jumpScore"),best=$("jumpBest"),status=$("jumpStatus"),button=$("jumpButton"),hint=$("arcadeCanvasHint");if(score)score.textContent=String(Math.floor(jumpScoreValue));if(best)best.textContent=String(jumpHighScore);if(status)status.textContent=`LEVEL FAILED · ${Math.floor(jumpScoreValue)} points · Best ${jumpHighScore}`;if(button)button.textContent="Try again";if(hint){hint.textContent="LEVEL FAILED · CLICK TO RETRY";hint.classList.remove("hidden");}playUiSound("error");drawJumpGame();}
+function updateJumpGame(timestamp){
+ if(!jumpRunning)return;
+ const dt=jumpLastTime?Math.min(.02,(timestamp-jumpLastTime)/1000):.016;
+ jumpLastTime=timestamp;jumpElapsed+=dt;arcadePortalFlash=Math.max(0,arcadePortalFlash-dt);arcadeGrace=Math.max(0,arcadeGrace-dt);arcadeJumpLock=Math.max(0,arcadeJumpLock-dt);
+ const speed=265+Math.min(48,jumpScoreValue*.075);jumpDistance+=speed*dt;jumpScoreValue=jumpDistance/48;arcadeSegmentDistance-=speed*dt;
+ if(arcadeMode==="cube"){
+  jumpVelocity+=1500*dt;jumpPlayerY+=jumpVelocity*dt;
+  if(jumpPlayerY>ARCADE_GROUND-ARCADE_RADIUS){jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;}
+ }else if(arcadeMode==="ship"){
+  jumpVelocity+=(arcadePointerHeld?-1050:760)*dt;jumpVelocity=Math.max(-350,Math.min(350,jumpVelocity));jumpPlayerY+=jumpVelocity*dt;
+ }else if(arcadeMode==="wave"){
+  jumpVelocity=arcadePointerHeld?-350:350;jumpPlayerY+=jumpVelocity*dt;
+ }else if(arcadeMode==="ufo"){
+  jumpVelocity+=1250*dt;jumpVelocity=Math.min(440,jumpVelocity);jumpPlayerY+=jumpVelocity*dt;
+ }else{
+  jumpVelocity+=1080*dt;jumpVelocity=Math.min(430,jumpVelocity);jumpPlayerY+=jumpVelocity*dt;
+ }
+ jumpObstacles.forEach(o=>o.x-=speed*dt);jumpObstacles=jumpObstacles.filter(o=>o.x+o.width>-30);
+ jumpSpawnIn-=dt;
+ if(jumpSpawnIn<=0&&arcadeSegmentDistance>720){
+  arcadeSpawnObstacle();
+  const base=arcadeMode==="cube"?1.62:1.58;
+  jumpSpawnIn=base+Math.random()*.42;
+ }
+ if(arcadeSegmentDistance<=0)arcadeSwitchMode();
+ const score=$("jumpScore");if(score)score.textContent=String(Math.floor(jumpScoreValue));
+ if(arcadeCollision()){arcadeEndRun();return;}
+ drawJumpGame();jumpAnimationId=requestAnimationFrame(updateJumpGame);
 }
-function jumpGameInput() {
-  if (!jumpRunning) {
-    if (!jumpGameStarted || jumpScoreValue>0 || jumpObstacles.length===0) resetJumpGame();
-    jumpRunning=true;jumpLastTime=0;jumpAnimationId=requestAnimationFrame(updateJumpGame);
-  }
-  if (jumpPlayerY>=JUMP_GROUND-23-1) jumpVelocity=-570;
-  const canvas=$("jumpCanvas");if(canvas)canvas.focus({preventScroll:true});
-}
-function updateJumpGame(timestamp) {
-  if (!jumpRunning) return;
-  const delta=jumpLastTime?Math.min(.035,(timestamp-jumpLastTime)/1000):0.016;jumpLastTime=timestamp;
-  jumpElapsed+=delta;jumpScoreValue+=delta*12;
-  jumpVelocity+=1650*delta;jumpPlayerY+=jumpVelocity*delta;
-  if(jumpPlayerY>JUMP_GROUND-23){jumpPlayerY=JUMP_GROUND-23;jumpVelocity=0;}
-  const speed=270+Math.min(180,jumpScoreValue*1.3);
-  jumpObstacles.forEach(obstacle=>obstacle.x-=speed*delta);
-  jumpObstacles=jumpObstacles.filter(obstacle=>obstacle.x+obstacle.width>0);
-  jumpSpawnIn-=delta;
-  if(jumpSpawnIn<=0){jumpObstacles.push({x:650,width:17+Math.random()*10,height:23+Math.random()*15});jumpSpawnIn=.95+Math.random()*.68;}
-  const player={x:58,y:jumpPlayerY,w:23,h:23};
-  const hit=jumpObstacles.some(o=>player.x+player.w-4>o.x+4&&player.x+4<o.x+o.width-4&&player.y+player.h-3>JUMP_GROUND-o.height+4);
-  $("jumpScore").textContent=String(Math.floor(jumpScoreValue));
-  if(hit){
-    jumpRunning=false;cancelAnimationFrame(jumpAnimationId);jumpGameStarted=false;
-    const score=Math.floor(jumpScoreValue);jumpHighScore=Math.max(jumpHighScore,score);
-    try{localStorage.setItem(jumpBestStorageKey(),String(jumpHighScore));}catch{}
-    $("jumpStatus").textContent=`${t("jumpOver")}: ${score} · ${t("jumpBest")}: ${jumpHighScore}`;
-    $("jumpButton").textContent=t("jumpStart");playUiSound("error");drawJumpGame();return;
-  }
-  drawJumpGame();jumpAnimationId=requestAnimationFrame(updateJumpGame);
-}
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&$("authOverlay")&&!$("authOverlay").hidden){closeAuth();return;}
-  if(activeView!=="lounge"||$("authOverlay")&&!$("authOverlay").hidden)return;
-  if(event.code!=="Space"&&event.code!=="ArrowUp")return;
-  if(event.target.closest("input,textarea,select,button"))return;
-  event.preventDefault();jumpGameInput();
-});
+loadJumpBest();loadArcadeStars();setArcadeHud();drawJumpGame();
+const arcadeCanvas=$("jumpCanvas");if(arcadeCanvas){arcadeCanvas.addEventListener("pointerdown",event=>{event.preventDefault();if(arcadeCanvas.setPointerCapture)try{arcadeCanvas.setPointerCapture(event.pointerId);}catch{}arcadeHoldStart();});arcadeCanvas.addEventListener("pointerup",arcadeHoldEnd);arcadeCanvas.addEventListener("pointercancel",arcadeHoldEnd);}
+window.addEventListener("pointerup",arcadeHoldEnd);window.addEventListener("blur",arcadeHoldEnd);
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("authOverlay")&&!$("authOverlay").hidden){closeAuth();return;}if(activeView!=="lounge"||$("authOverlay")&&!$("authOverlay").hidden)return;if(event.code!=="Space"&&event.code!=="ArrowUp")return;if(event.target.closest("input,textarea,select,button,a"))return;if(event.repeat)return;event.preventDefault();arcadeHoldStart();});
+document.addEventListener("keyup",event=>{if(event.code==="Space"||event.code==="ArrowUp")arcadeHoldEnd();});
 
 /* YouTube player: accept only a valid video URL or video ID. No autoplay. */
 function extractYouTubeId(raw) {
@@ -1924,6 +2230,48 @@ function exportPersonalRecords() {
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=`krkorea-records-${currentUser.username.replace(/[^a-z0-9_-]/gi,"_")}.json`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function normalizeImportedRecords(payload) {
+  if(!payload||payload.app!=="KRKOREA POINTER"||!Array.isArray(payload.records))return null;
+  return payload.records.filter(record=>record&&typeof record.level==="string"&&record.level.trim()).map(record=>({
+    level:record.level.trim().slice(0,100),
+    attempts:Math.max(0,Math.min(99999999,Math.floor(Number(record.attempts)||0))),
+    progress:Math.max(0,Math.min(100,Math.floor(Number(record.progress)||0))),
+    cleared:Boolean(record.cleared),
+    updatedAt:typeof record.updatedAt==="string"?record.updatedAt:new Date().toISOString()
+  }));
+}
+function mergeImportedRecords(imported) {
+  if(!currentUser||!Array.isArray(imported))return false;
+  const merged=new Map(loadPersonalRecords().map(record=>[normalizeName(record.level),record]));
+  imported.forEach(record=>{
+    const key=normalizeName(record.level);const old=merged.get(key);
+    if(!old||String(record.updatedAt)>String(old.updatedAt))merged.set(key,record);
+  });
+  localRecordsCache=[...merged.values()];savePersonalRecords();renderPersonalDashboard();selectUser("mine");
+  return true;
+}
+async function importPersonalRecordsFromFile(event) {
+  const file=event.target.files&&event.target.files[0];event.target.value="";
+  if(!file||!currentUser)return;
+  try{const payload=JSON.parse(await file.text());const records=normalizeImportedRecords(payload);if(!records){alert(t("importInvalid"));return;}if(!confirm(`${records.length} ${currentLanguage==="ko"?"개 기록을 가져오고 기존 기록과 병합할까요?":"records will be imported and merged with existing records. Continue?"}`))return;mergeImportedRecords(records);alert(t("importSuccess"));}
+  catch{alert(t("importInvalid"));}
+}
+function encodeSharePayload(payload) {
+  const bytes=new TextEncoder().encode(JSON.stringify(payload));let binary="";bytes.forEach(byte=>binary+=String.fromCharCode(byte));return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+}
+function decodeSharePayload(code) {
+  const normalized=String(code||"").trim().replace(/-/g,"+").replace(/_/g,"/");if(!normalized)return null;
+  const binary=atob(normalized+"=".repeat((4-normalized.length%4)%4));const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes));
+}
+function createProfileShareCode() {
+  if(!currentUser)return;const records=loadPersonalRecords();if(!records.length){alert(t("exportEmpty"));return;}
+  const payload={app:"KRKOREA POINTER",version:1,records};const field=$("profileShareCode");field.value=encodeSharePayload(payload);field.focus();field.select();
+  try{navigator.clipboard?.writeText(field.value);}catch{}alert(t("shareCodeReady"));
+}
+function importProfileShareCode() {
+  if(!currentUser)return;try{const payload=decodeSharePayload($("profileShareCode").value);const records=normalizeImportedRecords(payload);if(!records){alert(t("importInvalid"));return;}if(!confirm(`${records.length} ${currentLanguage==="ko"?"개 기록을 가져와 기존 기록과 병합할까요?":"records will be merged with your existing records. Continue?"}`))return;mergeImportedRecords(records);alert(t("importSuccess"));}
+  catch{alert(t("importInvalid"));}
+}
 
 
 /* Theme preference and level detail modal */
@@ -2016,7 +2364,7 @@ function canonicalProfileLevelName(value) {
   let name=getBaseName(String(value||"").replace(/\s+\d{1,3}%$/,""));
   const compact=normalizeName(name).replace(/[^a-z0-9]/g,"");
   const aliases={
-    solarflare:"Solar Flare",retrocircles:"Retro Circles",yubeantrolled:"YU BEAN TROLLED",
+    solarflare:"Solar Flare",retrocircles:"Retro Circles",yubeantrolled:"YU BEAN TROLLED",tidalwavervf:"Tidal Wave",
     wildwest:"Wild West",theoryofeverythingii:"Theory of Everything 2",
     electromanadvenv2:"Electroman adven v2",amethystwave:"AMETHYST WAVE"
   };
@@ -2055,7 +2403,13 @@ function calculateProfilePoints(profile) {
 function getCurrentLocalProfile() {
   if(!currentUser)return null;
   const records=loadPersonalRecords();
-  return {name:currentUser.username,completed:[],verified:[],progressOn:[],records};
+  return {
+    name:currentUser.username,
+    completed:records.filter(record=>record.cleared).map(record=>record.level),
+    verified:[],
+    progressOn:records.filter(record=>!record.cleared&&record.progress>0).map(record=>`${record.level} · ${record.progress}%`),
+    records
+  };
 }
 function getStatsProfiles() {
   const profiles=[{key:"left",profile:USER_PROFILES.left},{key:"right",profile:USER_PROFILES.right}];
@@ -2162,27 +2516,32 @@ function renderSubmissionHistory(){
 /* KR Orb: one earn per local calendar day, shared across check-in and game PBs. */
 const ORB_STORAGE_PREFIX="krkorea-pointer-wallet-v1:";
 const SHOP_STORAGE_KEY="krkorea-pointer-snack-shop-v1";
+const MYSTERY_DRAW_COST=1100;
 const SHOP_PRODUCTS=[
-  {id:"mychew",nameKey:"shopMychew",emoji:"🍬",cost:30},
-  {id:"chupa",nameKey:"shopChupa",emoji:"🍭",cost:45},
-  {id:"vita",nameKey:"shopVita",emoji:"🧃",cost:65},
-  {id:"banana",nameKey:"shopBanana",emoji:"🥛",cost:75}
+  {id:"chupa",nameKey:"shopChupa",emoji:"🍭",cost:100},
+  {id:"saekom",nameKey:"shopSaekom",emoji:"🍬",cost:150},
+  {id:"mychew",nameKey:"shopMychew",emoji:"🍡",cost:200},
+  {id:"megacoffee",nameKey:"shopMegaCoffee",emoji:"🥤",cost:1000},
+  {id:"voucher5000",nameKey:"shopVoucher",emoji:"🎟️",cost:2000}
 ];
-let shopMemory={inventory:{mychew:10,chupa:8,vita:6,banana:6},requests:[]};
+let shopMemory={inventory:{chupa:20,saekom:15,mychew:15,megacoffee:5,voucher5000:3},requests:[]};
 function todayLocalKey(){const now=new Date();return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;}
 function walletStorageKey(){return currentUser?ORB_STORAGE_PREFIX+encodeURIComponent(currentUser.username.toLowerCase()):"";}
 function loadWallet(){if(!currentUser)return {balance:0,lastEarnDate:"",earnLog:[]};try{const raw=localStorage.getItem(walletStorageKey());if(!raw)return {balance:0,lastEarnDate:"",earnLog:[]};const data=JSON.parse(raw);return {balance:Math.max(0,Math.floor(Number(data.balance)||0)),lastEarnDate:String(data.lastEarnDate||""),earnLog:Array.isArray(data.earnLog)?data.earnLog:[]};}catch{return {balance:0,lastEarnDate:"",earnLog:[]};}}
 function saveWallet(data){if(!currentUser)return;try{localStorage.setItem(walletStorageKey(),JSON.stringify(data));}catch{}}
 function awardDailyOrb(source="daily check-in"){
-  if(!currentUser){return false;}
+  if(!currentUser)return false;
+  const allowedSources=new Set(["daily check-in","reaction personal best","pattern game clear","jump game personal best"]);
+  if(!allowedSources.has(source))return false;
   const data=loadWallet();const today=todayLocalKey();
-  if(data.lastEarnDate===today){const status=$("orbStatus");if(status)status.textContent=t("orbGameNoReward");renderWalletPanel();return false;}
+  const alreadyEarnedToday=data.lastEarnDate===today||data.earnLog.some(entry=>entry&&entry.date===today);
+  if(alreadyEarnedToday){const status=$("orbStatus");if(status)status.textContent=t("orbGameNoReward");renderWalletPanel();return false;}
   data.balance+=1;data.lastEarnDate=today;data.earnLog.unshift({date:today,source});data.earnLog=data.earnLog.slice(0,90);saveWallet(data);
   const status=$("orbStatus");if(status)status.textContent=source==="daily check-in"?t("orbClaimSuccess"):t("orbGameReward");
   renderWalletPanel();playUiSound("success");return true;
 }
 function claimDailyOrb(){if(!currentUser){openAuth();return;}awardDailyOrb("daily check-in");}
-function loadShop(){try{const raw=localStorage.getItem(SHOP_STORAGE_KEY);if(raw){const data=JSON.parse(raw);return {inventory:{...shopMemory.inventory,...(data.inventory||{})},requests:Array.isArray(data.requests)?data.requests:[]};}}catch{}return {inventory:{...shopMemory.inventory},requests:shopMemory.requests.slice()};}
+function loadShop(){try{const raw=localStorage.getItem(SHOP_STORAGE_KEY);if(raw){const data=JSON.parse(raw);const inventory={...shopMemory.inventory};Object.keys(inventory).forEach(id=>{if(Number.isFinite(Number(data.inventory?.[id])))inventory[id]=Math.max(0,Math.floor(Number(data.inventory[id])));});return {inventory,requests:Array.isArray(data.requests)?data.requests:[]};}}catch{}return {inventory:{...shopMemory.inventory},requests:shopMemory.requests.slice()};}
 function saveShop(data){shopMemory={inventory:{...data.inventory},requests:data.requests.slice()};try{localStorage.setItem(SHOP_STORAGE_KEY,JSON.stringify(shopMemory));}catch{}}
 function createRedemption(product,quantity,cost){
   if(!currentUser){openAuth();return;}
@@ -2196,7 +2555,7 @@ function createRedemption(product,quantity,cost){
 function redeemSnack(id){const product=SHOP_PRODUCTS.find(item=>item.id===id);if(!product)return;createRedemption(product,1,product.cost);}
 function drawMysterySnack(){
   if(!currentUser){openAuth();return;}
-  const cost=30,wallet=loadWallet();if(wallet.balance<cost){$("orbStatus").textContent=t("shopInsufficient");playUiSound("error");return;}
+  const cost=MYSTERY_DRAW_COST,wallet=loadWallet();if(wallet.balance<cost){$("orbStatus").textContent=t("shopInsufficient");playUiSound("error");return;}
   const shop=loadShop();const available=SHOP_PRODUCTS.filter(product=>(shop.inventory[product.id]||0)>0);
   if(!available.length){renderWalletPanel();return;}
   const product=available[Math.floor(Math.random()*available.length)];const quantity=Math.min(shop.inventory[product.id],1+Math.floor(Math.random()*2));
@@ -2221,7 +2580,7 @@ function renderWalletPanel(){
       const buy=document.createElement("button");buy.type="button";buy.className="secondary-btn";buy.disabled=stock<1||wallet.balance<product.cost;buy.textContent=stock<1?t("shopOut"):t("shopBuy");buy.onclick=()=>redeemSnack(product.id);
       card.append(emoji,title,price,count,buy);grid.appendChild(card);
     });
-    const mystery=document.createElement("article");mystery.className="shop-item featured";const emoji=document.createElement("div");emoji.className="shop-emoji";emoji.textContent="🎁";const title=document.createElement("h4");title.textContent=t("shopMystery");const copy=document.createElement("div");copy.className="shop-stock";copy.textContent=t("shopMysteryCopy");const price=document.createElement("div");price.className="shop-price";price.textContent=`30 ${t("orbUnit")}`;const draw=document.createElement("button");draw.type="button";draw.className="primary-btn";draw.disabled=!SHOP_PRODUCTS.some(item=>(shop.inventory[item.id]||0)>0)||wallet.balance<30;draw.textContent=t("shopDraw");draw.onclick=drawMysterySnack;mystery.append(emoji,title,copy,price,draw);grid.appendChild(mystery);
+    const mystery=document.createElement("article");mystery.className="shop-item featured";const emoji=document.createElement("div");emoji.className="shop-emoji";emoji.textContent="🎁";const title=document.createElement("h4");title.textContent=t("shopMystery");const copy=document.createElement("div");copy.className="shop-stock";copy.textContent=t("shopMysteryCopy");const price=document.createElement("div");price.className="shop-price";price.textContent=`${MYSTERY_DRAW_COST} ${t("orbUnit")}`;const draw=document.createElement("button");draw.type="button";draw.className="primary-btn";draw.disabled=!SHOP_PRODUCTS.some(item=>(shop.inventory[item.id]||0)>0)||wallet.balance<MYSTERY_DRAW_COST;draw.textContent=t("shopDraw");draw.onclick=drawMysterySnack;mystery.append(emoji,title,copy,price,draw);grid.appendChild(mystery);
   }
   const queue=$("shopQueue");if(queue){queue.innerHTML="";const own=shop.requests.filter(request=>request.username.toLowerCase()===currentUser.username.toLowerCase());if(!own.length){queue.textContent=t("shopQueueEmpty");}else own.forEach(request=>{const row=document.createElement("div");row.className="shop-order";const left=document.createElement("span");left.textContent=`${request.item} ×${request.quantity} · ${request.cost} ${t("orbUnit")}`;const right=document.createElement("span");right.className="order-state";right.textContent=t("shopPending");row.append(left,right);queue.appendChild(row);});}
   const organizerQueue=$("organizerQueue");if(organizerQueue){organizerQueue.innerHTML="";const pending=shop.requests.filter(request=>request.status==="Pending");if(!pending.length){organizerQueue.textContent=t("organizerQueueEmpty");}else pending.forEach(request=>{const row=document.createElement("div");row.className="shop-order";const left=document.createElement("span");left.textContent=`${request.username} · ${request.item} ×${request.quantity}`;const right=document.createElement("span");right.className="order-state";right.textContent=t("shopPending");row.append(left,right);organizerQueue.appendChild(row);});}
@@ -2250,6 +2609,161 @@ setLanguage=function(language){_oldSetLanguage(language);setActiveScopeChip(acti
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!$("submissionOverlay").hidden)closeSubmissionModal();else if(!$("authOverlay").hidden)closeAuth();}});
 
 initialize();
+
+/* =========================================================
+   SUPABASE COMMUNITY BACKEND
+   Configure the project URL and anon/publishable key below.
+   Never expose the service_role key in client-side code.
+========================================================= */
+const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+let supabaseClient = null;
+let communityWallet = { balance: 0 };
+let communityAchievements = [];
+let communityProfile = null;
+let communityBackendReady = false;
+function backendConfigured(){return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL)&&SUPABASE_ANON_KEY.length>30&&!SUPABASE_ANON_KEY.includes("YOUR_");}
+function backendMessage(message){const node=$("achievementStatus");if(node)node.textContent=message;}
+async function initializeCommunityBackend(){
+  if(!backendConfigured()){backendMessage("Supabase is not configured yet. Add your project URL and anon/publishable key in the HTML file, then run the SQL setup script.");const warning=document.querySelector("#authOverlay .auth-warning");if(warning)warning.textContent="Supabase setup required: configure the project URL and public anon/publishable key before creating an account.";return;}
+  try{
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(session)await applyCommunitySession(session);
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{if(session)await applyCommunitySession(session);else clearCommunitySession();},0);});
+    communityBackendReady=true;await loadAchievementCatalogue();if(activeView==="achievements")await renderAchievements();
+  }catch(error){backendMessage("Supabase connection failed: "+(error.message||String(error)));}
+}
+async function applyCommunitySession(session){
+  if(!session?.user)return;
+  const user=session.user;
+  const {data:profile,error}=await supabaseClient.from("profiles").select("id,username,email").eq("id",user.id).maybeSingle();
+  if(error)console.error("Profile load",error);
+  communityProfile=profile||{id:user.id,username:user.user_metadata?.username||user.email?.split("@")[0]||"Player",email:user.email};
+  currentUser={id:user.id,username:communityProfile.username,email:user.email};
+  await refreshCommunityData();updateAuthUi();loadJumpBest();renderPersonalDashboard();renderWalletPanel();renderSubmissionHistory();
+  if(activeView==="achievements")await renderAchievements();
+  if(activeView==="admin"&&communityIsAdmin)await renderAdminConsole();
+}
+function clearCommunitySession(){currentUser=null;communityProfile=null;communityIsAdmin=false;communityWallet={balance:0};localRecordsCache=[];updateAuthUi();if(activeView==="my"||activeView==="admin")showView("list");}
+async function refreshCommunityData(){
+  if(!supabaseClient||!currentUser)return;
+  const [recordsRes,walletRes,roleRes]=await Promise.all([
+    supabaseClient.from("level_records").select("level_name,attempts,progress,cleared,updated_at").eq("user_id",currentUser.id),
+    supabaseClient.from("orb_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle(),
+    supabaseClient.rpc("is_admin")
+  ]);
+  if(!recordsRes.error)localRecordsCache=(recordsRes.data||[]).map(r=>({level:r.level_name,attempts:r.attempts,progress:r.progress,cleared:r.cleared,updatedAt:r.updated_at}));
+  if(!walletRes.error)communityWallet={balance:walletRes.data?.balance||0};
+  communityIsAdmin=!!roleRes.data;
+  updateAuthUi();
+}
+function openAuth(){if(!backendConfigured()){alert("Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY first.");return;}setAuthMode("register");$("authStatus").textContent="";$("authOverlay").classList.add("community-mode");$("authOverlay").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("authEmail").focus(),30);}
+function closeAuth(){$("authOverlay").hidden=true;document.body.style.overflow="";}
+function setAuthMode(mode){authMode=mode;const register=mode==="register";$("authTitle").textContent=register?"Create community account":"Sign in to KRKOREA POINTER";$("authSubmit").textContent=register?"Create account":"Sign in";$("authUsername").parentElement.style.display=register?"grid":"none";$("authUsername").required=register;$("authEmail").required=true;$("authEmail").parentElement.style.display="grid";$("authPassword").autocomplete=register?"new-password":"current-password";$("authModeToggle").textContent=register?"Already have an account? Sign in":"New here? Create an account";$("authStatus").textContent="";}
+function toggleAuthMode(){setAuthMode(authMode==="register"?"login":"register");}
+async function submitAuth(event){
+  event.preventDefault();if(!supabaseClient){$("authStatus").textContent="Supabase is not configured.";return;}
+  const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,username=$("authUsername").value.trim();
+  if(!email||password.length<8){$("authStatus").textContent="Enter a valid email and a password with at least 8 characters.";return;}
+  const button=$("authSubmit");button.disabled=true;
+  try{
+    if(authMode==="register"){
+      if(username.length<2){$("authStatus").textContent="Username must contain at least 2 characters.";return;}
+      const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});if(error)throw error;
+      if(data.session){closeAuth();await applyCommunitySession(data.session);}else{$("authStatus").textContent="Account created. Check your email to confirm the address, then sign in.";setAuthMode("login");$("authEmail").value=email;}
+    }else{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;closeAuth();await applyCommunitySession(data.session);if(activeView!=="my")showView("my");
+    }
+  }catch(error){$("authStatus").textContent=error.message||"Authentication failed.";}finally{button.disabled=false;}
+}
+function updateAuthUi(){const navMy=$("navMy"),navAdmin=$("navAdmin"),button=$("loginButton");navMy.hidden=!currentUser;navAdmin.hidden=!(currentUser&&communityIsAdmin);button.textContent=currentUser?currentUser.username:t("signIn");button.onclick=currentUser?()=>showView("my"):openAuth;const mine=$("profileBtnMine");if(mine){mine.hidden=!currentUser;if(currentUser)mine.textContent=currentUser.username;}}
+async function logoutLocal(){if(supabaseClient)await supabaseClient.auth.signOut();clearCommunitySession();showView("list");}
+function loadPersonalRecords(){return localRecordsCache;}
+function savePersonalRecords(){}
+async function savePersonalRecord(event){
+  event.preventDefault();if(!currentUser){openAuth();return;}const level=$("personalLevel").value;if(!level)return;
+  const attempts=Math.max(0,Math.min(99999999,Math.floor(Number($("personalAttempts").value)||0))),cleared=$("personalCleared").checked,progress=cleared?100:Math.max(0,Math.min(100,Math.floor(Number($("personalProgress").value)||0)));
+  const beforeRes=await supabaseClient.from("user_achievements").select("achievement_id").eq("user_id",currentUser.id);const beforeIds=new Set((beforeRes.data||[]).map(x=>x.achievement_id));
+  const {error}=await supabaseClient.from("level_records").upsert({user_id:currentUser.id,level_name:level,attempts,progress,cleared,updated_at:new Date().toISOString()},{onConflict:"user_id,level_name"});
+  if(error){alert("Record save failed: "+error.message);return;}await refreshCommunityData();
+  const afterRes=await supabaseClient.from("user_achievements").select("achievement_id,achievements(title)").eq("user_id",currentUser.id);const newlyEarned=(afterRes.data||[]).filter(x=>!beforeIds.has(x.achievement_id));
+  $("personalRecordForm").reset();$("personalAttempts").value="0";$("personalProgress").value="0";renderPersonalDashboard();renderWalletPanel();selectUser("mine");
+  newlyEarned.forEach(item=>alert(`🏆 Achievement unlocked! ${item.achievements?.title||"Achievement"}`));
+}
+async function removePersonalRecord(level){if(!currentUser||!confirm("Delete this personal record?"))return;const {error}=await supabaseClient.from("level_records").delete().eq("user_id",currentUser.id).eq("level_name",level);if(error){alert(error.message);return;}await refreshCommunityData();renderPersonalDashboard();}
+async function mergeImportedRecords(imported){if(!currentUser||!Array.isArray(imported))return false;const rows=imported.map(r=>({user_id:currentUser.id,level_name:r.level,attempts:r.attempts,progress:r.progress,cleared:r.cleared,updated_at:r.updatedAt||new Date().toISOString()}));const {error}=await supabaseClient.from("level_records").upsert(rows,{onConflict:"user_id,level_name"});if(error){alert("Import failed: "+error.message);return false;}await refreshCommunityData();renderPersonalDashboard();return true;}
+async function importPersonalRecordsFromFile(event){const file=event.target.files&&event.target.files[0];event.target.value="";if(!file||!currentUser)return;try{const payload=JSON.parse(await file.text());const records=normalizeImportedRecords(payload);if(!records){alert(t("importInvalid"));return;}if(!confirm(`${records.length} ${currentLanguage==="ko"?"개 기록을 가져오고 기존 기록과 병합할까요?":"records will be imported and merged with existing records. Continue?"}`))return;const ok=await mergeImportedRecords(records);if(ok)alert(t("importSuccess"));}catch{alert(t("importInvalid"));}}
+function loadWallet(){return {balance:communityWallet.balance||0,lastEarnDate:"",earnLog:[]};}
+function saveWallet(){}
+async function claimDailyOrb(){if(!currentUser){openAuth();return;}const {data,error}=await supabaseClient.rpc("claim_daily_checkin");if(error){$("orbStatus").textContent=error.message;return;}await refreshCommunityData();renderWalletPanel();$("orbStatus").textContent=data?.claimed?"Daily check-in complete: +1 KR Orb.":"You have already checked in today.";if(data?.dawn_achievement)alert("🏆 Achievement unlocked! Dawn Attendee");}
+function awardDailyOrb(){return false;}
+function awardGamePersonalBest(source){if(!currentUser||!supabaseClient)return;if(source==="reaction personal best"&&reactionResultTime!==null){supabaseClient.rpc("record_auto_achievement_event",{p_event_key:"reaction_test",p_value:String(reactionResultTime)}).then(async({data,error})=>{if(!error&&data?.unlocked?.length){await refreshCommunityData();alert("🏆 Achievement unlocked! Reaction Test");}});} }
+function renderWalletPanel(){if(!currentUser)return;const balance=$("orbBalance");if(balance)balance.textContent=`${communityWallet.balance||0} ${t("orbUnit")}`;const button=$("dailyOrbButton");if(button){button.disabled=false;button.textContent=t("dailyCheckIn");}const status=$("orbStatus");if(status)status.textContent="KR Orb is stored in the shared Supabase wallet.";const grid=$("shopGrid");if(grid)grid.innerHTML='<p class="backend-notice">Shared shop checkout is not enabled yet. KR Orb balances are server-side; local prototype checkout has been disabled to prevent incorrect deductions.</p>';const my=$("shopQueue");if(my)my.textContent="Shared redemption requests are not configured yet.";const org=$("organizerQueue");if(org)org.textContent="";}
+async function loadAchievementCatalogue(){if(!supabaseClient)return;const {data,error}=await supabaseClient.from("achievements").select("id,code,title,description,icon,reward,verification_mode,event_key,active").eq("active",true).order("created_at");if(error){backendMessage("Achievement tables are not installed. Run supabase_setup.sql in Supabase SQL Editor.");return;}communityAchievements=data||[];}
+async function renderAchievements(){if(!supabaseClient){backendMessage("Connect Supabase to load achievements.");return;}await loadAchievementCatalogue();const grid=$("achievementGrid");if(!grid)return;grid.innerHTML="";let earned=new Set();if(currentUser){const {data}=await supabaseClient.from("user_achievements").select("achievement_id").eq("user_id",currentUser.id);earned=new Set((data||[]).map(x=>x.achievement_id));}const select=$("claimAchievementSelect");if(select){select.innerHTML='<option value="">Select a manual-verification achievement</option>';communityAchievements.filter(a=>a.verification_mode==="manual").forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.title;select.appendChild(o);});}
+  communityAchievements.forEach(a=>{const card=document.createElement("article");card.className="achievement-card"+(earned.has(a.id)?" earned":"");const icon=document.createElement("div");icon.className="achievement-icon";icon.textContent=a.icon||"🏆";const title=document.createElement("div");title.className="achievement-title";title.textContent=a.title;const desc=document.createElement("div");desc.className="achievement-copy";desc.textContent=a.description;const meta=document.createElement("div");meta.className="achievement-meta";meta.textContent=`${a.reward} KR Orb · ${a.verification_mode==="auto"?"Automatic":"Admin verification"}`;const state=document.createElement("div");state.className="achievement-copy";state.textContent=earned.has(a.id)?"✓ Unlocked":"Not unlocked";card.append(icon,title,desc,meta,state);grid.appendChild(card);});
+  if(currentUser){const {data:claims}=await supabaseClient.from("achievement_claims").select("id,status,created_at,admin_note,achievements(title)").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);const host=$("myAchievementClaims");if(host){host.innerHTML="<h3>My verification requests</h3>";(claims||[]).forEach(c=>{const row=document.createElement("div");row.className="submission-row";row.textContent=`${c.achievements?.title||"Achievement"} · ${c.status}${c.admin_note?" · "+c.admin_note:""}`;host.appendChild(row);});}}
+}
+async function submitAchievementClaim(event){event.preventDefault();if(!currentUser){openAuth();return;}const achievement_id=$("claimAchievementSelect").value,proof_url=$("claimProofUrl").value.trim(),note=$("claimNote").value.trim();if(!achievement_id||!proof_url)return;const {error}=await supabaseClient.from("achievement_claims").insert({user_id:currentUser.id,achievement_id,proof_url,note});if(error){alert("Submission failed: "+error.message);return;}$("achievementClaimForm").reset();await renderAchievements();alert("Your achievement proof has been submitted for admin review.");}
+async function renderAdminConsole(){if(!supabaseClient||!communityIsAdmin)return;const host=$("adminClaims");if(!host)return;host.innerHTML="Loading…";const {data,error}=await supabaseClient.from("achievement_claims").select("id,user_id,proof_url,note,created_at,achievements(title,code,reward),profiles(username)").eq("status","pending").order("created_at");if(error){host.textContent=error.message;return;}host.innerHTML="";if(!data?.length){host.textContent="No pending claims.";return;}data.forEach(c=>{const card=document.createElement("article");card.className="admin-claim";const title=document.createElement("strong");title.textContent=`${c.profiles?.username||"Player"} · ${c.achievements?.title||"Achievement"}`;const note=document.createElement("p");note.textContent=c.note||"No additional note.";const proof=document.createElement("a");proof.href=c.proof_url;proof.target="_blank";proof.rel="noopener noreferrer";proof.textContent="Open evidence ↗";const actions=document.createElement("div");actions.className="admin-actions";const approve=document.createElement("button");approve.className="primary-btn";approve.textContent="Approve";approve.onclick=()=>reviewAchievementClaim(c.id,true);const reject=document.createElement("button");reject.className="quiet-btn";reject.textContent="Reject";reject.onclick=()=>reviewAchievementClaim(c.id,false);actions.append(approve,reject);card.append(title,note,proof,actions);host.appendChild(card);});}
+async function reviewAchievementClaim(id,approve){if(!confirm(approve?"Approve this claim and grant its KR Orb reward?":"Reject this claim?"))return;const admin_note=approve?"Approved":"Evidence not sufficient";const {error}=await supabaseClient.rpc("admin_review_achievement_claim",{p_claim_id:id,p_approve:approve,p_admin_note:admin_note});if(error){alert(error.message);return;}await renderAdminConsole();}
+async function adminCreateAchievement(event){event.preventDefault();if(!communityIsAdmin)return;const payload={p_code:$("adminAchCode").value.trim().toLowerCase(),p_title:$("adminAchTitle").value.trim(),p_description:$("adminAchDescription").value.trim(),p_icon:$("adminAchIcon").value.trim()||"🏆",p_reward:Number($("adminAchReward").value),p_mode:$("adminAchMode").value,p_event_key:$("adminAchEvent").value.trim()||null};const {error}=await supabaseClient.rpc("admin_create_achievement",payload);$("adminAchievementStatus").textContent=error?error.message:"Achievement created.";if(!error){$("adminAchievementForm").reset();await loadAchievementCatalogue();await renderAdminConsole();}}
+const _unlockVaultCommunity=unlockVault;
+unlockVault=function(event){_unlockVaultCommunity(event);if(vaultUnlocked&&currentUser&&supabaseClient){supabaseClient.rpc("record_auto_achievement_event",{p_event_key:"vault_solved",p_value:"AMETHYST"}).then(async({data,error})=>{if(!error&&data?.unlocked?.length){await refreshCommunityData();alert("🏆 Achievement unlocked! Vault Hunter");}});}};
+const _showViewCommunity=showView;
+showView=function(view){if(view==="admin"&&(!currentUser||!communityIsAdmin)){alert("Admin access required.");return;}if(view==="achievements"&&!currentUser){_showViewCommunity("achievements");}else _showViewCommunity(view);if(view==="achievements")renderAchievements();if(view==="admin")renderAdminConsole();};
+// Keep initialization independent of the Supabase project being configured.
+setTimeout(initializeCommunityBackend,0);
+
+
+
+/* ===== KRKOREA POINTER · interaction safety / polish ===== */
+(function initKrkoreaUx(){
+  const host=document.createElement("div");
+  host.id="krkToastHost";
+  host.setAttribute("aria-live","polite");
+  host.setAttribute("aria-atomic","false");
+  document.body.appendChild(host);
+  window.krkoreaToast=function(message,kind="info"){
+    if(!message)return;
+    const item=document.createElement("div");
+    item.className="krk-toast";
+    item.setAttribute("role",kind==="error"?"alert":"status");
+    item.textContent=String(message);
+    host.appendChild(item);
+    while(host.children.length>3)host.firstElementChild.remove();
+    window.setTimeout(()=>{item.style.opacity="0";item.style.transform="translateY(6px)";window.setTimeout(()=>item.remove(),220);},3200);
+  };
+  const syncNavState=()=>{
+    document.querySelectorAll(".nav-btn").forEach(button=>{
+      const selected=button.classList.contains("active");
+      if(selected)button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    });
+  };
+  if(typeof showView==="function"){
+    const previousShowView=showView;
+    showView=function(view){previousShowView(view);syncNavState();};
+  }
+  syncNavState();
+  // A background tab must not keep the arcade simulation running invisibly.
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&typeof jumpRunning!=="undefined"&&jumpRunning&&typeof pauseJumpGame==="function"){
+      pauseJumpGame();
+      if(typeof krkoreaToast==="function")krkoreaToast("Game paused because this tab is inactive.");
+    }
+  });
+  // Prevent accidental page scrolling while the canvas is being controlled on touch devices.
+  const canvas=document.getElementById("jumpCanvas");
+  if(canvas){
+    canvas.setAttribute("aria-describedby","jumpStatus");
+    canvas.addEventListener("contextmenu",event=>event.preventDefault());
+  }
+  // Make hash-based direct links and browser history keep the navigation indicator accurate.
+  window.addEventListener("hashchange",syncNavState);
+})();
+
 </script>
 
 <div id="levelDetailOverlay" class="dialog-overlay" hidden onclick="if(event.target===this)closeLevelDetail()">
