@@ -816,6 +816,7 @@ body.light-theme{--ui-surface:#fff;--ui-edge:#dedede;--ui-accent:#585858}
 
 
 [hidden]{display:none!important}
+.arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr))!important}.arcade-actions{flex-wrap:wrap}#arcadeIconSelect{background:#141416;color:#fff;border:1px solid rgba(255,255,255,.08);padding:8px;border-radius:6px}@media(max-width:600px){.arcade-hud{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 :root,body.light-theme{--bg:#0A0A0B;--panel:#141416;--surface:#141416;--line:rgba(255,255,255,.08);--text:#fff;--muted:#A1A1AA;--accent:#fff;--ui-accent:#fff;--ui-surface:#141416;--ui-edge:rgba(255,255,255,.08);color-scheme:dark}
 html,body{background:#0A0A0B!important;color:#fff;font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -956,7 +957,7 @@ input,select,textarea{background:#101012!important;color:#fff!important;border-c
       <div class="panel lounge-panel">
         <div class="panel-title-row"><h2 data-i18n="miniGamesTitle">Mini Games</h2><span class="panel-kicker" data-i18n="playLocally">PLAY LOCALLY</span></div>
         <div class="games-grid">
-          <article class="arcade-card"><div class="arcade-head"><div><div class="eyebrow" data-i18n="extraUi18">KR ARCADE / RANDOM LEVEL</div><h3 data-i18n="extraUi9">Geometry Rush</h3><p data-i18n="arcadeCopy">Survive changing game modes and random portals.</p></div><span class="arcade-live" data-i18n="extraUi17">LOCAL RECORD</span></div><div class="arcade-hud"><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi10">CURRENT MODE</span><strong id="arcadeModeName">CUBE</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi11">LEVEL FLOW</span><strong id="arcadeSegment">01</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi12">CONTROL</span><strong id="arcadeControl">TAP / SPACE</strong></div></div><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="960" height="540" tabindex="0" role="application" aria-label="Geometry Rush random-mode Geometry Dash arcade. Click or press Space to play; hold to control flight and wave modes."></canvas><div class="arcade-canvas-hint" id="arcadeCanvasHint" data-i18n="extraUi19">CLICK OR PRESS SPACE TO START</div></div><div class="arcade-foot"><span id="jumpStatus" class="arcade-instructions" aria-live="polite" data-i18n="finalStatic9">Random portals · Cube / Ship / Wave / UFO / Flappy</span><div class="arcade-score"><div><span data-i18n="extraUi13">SCORE</span><strong id="jumpScore">0</strong></div><div><span data-i18n="extraUi14">BEST</span><strong id="jumpBest">0</strong></div></div></div><div class="arcade-actions"><button id="jumpButton" class="primary-btn" onclick="startJumpGame(jumpRunning)" data-i18n="extraUi16">Start level</button><button class="quiet-btn" onclick="pauseJumpGame()" data-i18n="extraUi15">Pause</button><button id="arcadeBonusButton" class="quiet-btn" type="button" onclick="toggleArcadeBonus()" hidden>2x OFF</button></div></article>
+          <article class="arcade-card"><div class="arcade-head"><div><div class="eyebrow" data-i18n="extraUi18">KR ARCADE / RANDOM LEVEL</div><h3 data-i18n="extraUi9">Geometry Rush</h3><p data-i18n="arcadeCopy">Survive changing game modes and random portals.</p></div><span class="arcade-live" data-i18n="extraUi17">LOCAL RECORD</span></div><div class="arcade-hud"><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi10">CURRENT MODE</span><strong id="arcadeModeName">CUBE</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi11">LEVEL FLOW</span><strong id="arcadeSegment">01</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi12">CONTROL</span><strong id="arcadeControl">TAP / SPACE</strong></div><div class="arcade-current"><span data-i18n="speedPortal">Speed</span><strong id="arcadeSpeed">1.0x</strong></div></div><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="960" height="540" tabindex="0" role="application" aria-label="Geometry Rush random-mode Geometry Dash arcade. Click or press Space to play; hold to control flight and wave modes."></canvas><div class="arcade-canvas-hint" id="arcadeCanvasHint" data-i18n="extraUi19">CLICK OR PRESS SPACE TO START</div></div><div class="arcade-foot"><span id="jumpStatus" class="arcade-instructions" aria-live="polite" data-i18n="finalStatic9">Random portals · Cube / Ship / Wave / UFO / Flappy</span><div class="arcade-score"><div><span data-i18n="extraUi13">SCORE</span><strong id="jumpScore">0</strong></div><div><span data-i18n="extraUi14">BEST</span><strong id="jumpBest">0</strong></div></div></div><div class="arcade-actions"><button id="jumpButton" class="primary-btn" onclick="startJumpGame(jumpRunning)" data-i18n="extraUi16">Start level</button><button class="quiet-btn" onclick="pauseJumpGame()" data-i18n="extraUi15">Pause</button><label for="arcadeIconSelect" data-i18n="iconLabel">Icon</label><select id="arcadeIconSelect" onchange="chooseArcadeIcon(this.value)"><option value="classic" data-i18n="iconClassic">Classic</option><option value="creeper" data-i18n="iconCreeper">Creeper</option><option value="star" data-i18n="iconStar">Star</option><option value="skull" data-i18n="iconSkull">Skull</option></select><button id="arcadeBonusButton" class="quiet-btn" type="button" onclick="toggleArcadeBonus()" hidden>2x OFF</button></div></article>
           <article class="game-card"><div class="game-icon">⚡</div><h3 data-i18n="reactionTitle">Reaction Test</h3><p data-i18n="reactionCopy">Wait for the panel to turn green, then click as quickly as you can.</p><div id="reactionArena" class="game-arena"><button id="reactionButton" onclick="handleReactionClick()" data-i18n="startReaction">Start reaction test</button></div><div id="reactionStatus" class="game-status" style="margin-top:8px" data-i18n="reactionIdle">Ready when you are.</div></article>
           <article class="game-card"><div class="game-icon">▦</div><h3 data-i18n="memoryTitle">Pattern Recall</h3><p data-i18n="memoryCopy">Memorize the color sequence and repeat it in the same order.</p><div class="game-arena"><div class="pad-grid"><button class="pad" data-pad="0" onclick="memoryPad(0)" aria-label="Blue pad"></button><button class="pad" data-pad="1" onclick="memoryPad(1)" aria-label="Pink pad"></button><button class="pad" data-pad="2" onclick="memoryPad(2)" aria-label="Amber pad"></button><button class="pad" data-pad="3" onclick="memoryPad(3)" aria-label="Green pad"></button></div></div><div class="game-status" id="memoryStatus" style="margin-top:8px" data-i18n="memoryIdle">Press Start to begin.</div><button id="memoryStartButton" class="quiet-btn" style="margin-top:8px;width:100%" onclick="startMemoryGame()" data-i18n="startPattern">Start pattern</button></article>
           <article class="game-card"><div class="game-icon">🎲</div><h3 data-i18n="rouletteTitle">Daily Map Roulette</h3><p data-i18n="rouletteCopy">Spin the list and let chance choose today's practice map.</p><div class="game-arena"><div id="rouletteResult" class="challenge-result" aria-live="polite" data-i18n="rouletteReady">Your daily map is waiting.</div></div><button id="rouletteButton" class="quiet-btn" style="margin-top:9px;width:100%" onclick="spinDailyRoulette()" data-i18n="spinRoulette">Spin the roulette</button></article>
@@ -1407,7 +1408,7 @@ function buildArtworkDataUrl(title, theme, rank, thumbnailUnavailable = false) {
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-const SORTED_LEVELS = [...LEVELS];
+const SORTED_LEVELS = LEVELS;
 
 function createLevelCard(item,index) {
   const rank = index+1;
@@ -1984,7 +1985,8 @@ const ARCADE_MODES={
  ship:{label:"SHIP",control:"HOLD TO RISE",color:"#6fe1ed",gap:196},
  wave:{label:"WAVE",control:"HOLD / RELEASE",color:"#c4a0ff",gap:164},
  ufo:{label:"UFO",control:"TAP TO HOP",color:"#ffd18a",gap:190},
- flappy:{label:"FLAPPY",control:"TAP TO FLAP",color:"#a5e7b7",gap:205}
+ flappy:{label:"FLAPPY",control:"TAP TO FLAP",color:"#FFFFFF",gap:205},
+ ball:{label:"BALL",control:"TAP TO FLIP",color:"#FFFFFF",gap:260}
 };
 const ARCADE_W=960,ARCADE_H=540,ARCADE_GROUND=430,ARCADE_PLAYER_X=220,ARCADE_RADIUS=14;
 const ARCADE_SAFE_TOP=34, ARCADE_SAFE_BOTTOM=ARCADE_H-34;
@@ -1993,29 +1995,39 @@ let arcadeMode="cube",arcadePointerHeld=false,arcadeSegment=1,arcadeSegmentDista
 function arcadeBestKey(){return jumpBestStorageKey()+(arcadeDoubleSpeed?":2x":"");}
 function loadJumpBest(){try{jumpHighScore=Math.max(0,Number(localStorage.getItem(arcadeBestKey()))||0);}catch{jumpHighScore=0;}const el=$("jumpBest");if(el)el.textContent=String(jumpHighScore);}
 function pickArcadeMode(previous=""){const keys=Object.keys(ARCADE_MODES).filter(k=>k!==previous);return keys[Math.floor(Math.random()*keys.length)]||"cube";}
-function setArcadeHud(){const mode=$("arcadeModeName"),segment=$("arcadeSegment"),control=$("arcadeControl");if(mode)mode.textContent=t("arcadeMode"+arcadeMode);if(segment)segment.textContent=String(arcadeSegment).padStart(2,"0");if(control)control.textContent=t("arcadeControl"+arcadeMode);}
+function setArcadeHud(){const mode=$("arcadeModeName"),segment=$("arcadeSegment"),control=$("arcadeControl");if(mode)mode.textContent=t("arcadeMode"+arcadeMode);if(segment)segment.textContent=String(arcadeSegment).padStart(2,"0");if(control)control.textContent=t("arcadeControl"+arcadeMode);const speed=$("arcadeSpeed");if(speed)speed.textContent=(arcadeSpeed*(arcadeDoubleSpeed?2:1)).toFixed(1)+"x";}
 function loadArcadeStars(){arcadeStars=Array.from({length:90},(_,i)=>({x:(i*137.51)%ARCADE_W,y:(i*71.73)%ARCADE_H,r:.5+(i%3)*.45,a:.18+(i%5)*.09}));}
-function resetJumpGame(){stopJumpLoop();arcadeTrail=[];arcadeParticles=[];arcadeTrailTime=0;arcadePortalFlash=0;cubeRotation=0;jumpElapsed=0;jumpScoreValue=0;jumpDistance=0;jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=1.9;jumpLastTime=0;jumpGameStarted=true;arcadePointerHeld=false;arcadeSegment=1;arcadeSegmentDistance=2850+Math.random()*350;arcadeDistance=0;arcadeMode="cube";jumpPlayerY=arcadeMode==="cube"?ARCADE_GROUND-ARCADE_RADIUS:ARCADE_H*.5;arcadeGrace=.55;arcadeJumpLock=0;setArcadeHud();const score=$("jumpScore");if(score)score.textContent="0";const status=$("jumpStatus");if(status)status.textContent=t("arcadeFlow");const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");const button=$("jumpButton");if(button)button.textContent=t("arcadeRestart");drawJumpGame();}
+function resetJumpGame(){stopJumpLoop();arcadeSpeed=1;speedPortalDistance=1400;ballGravity=1;arcadeTrail=[];arcadeParticles=[];arcadeTrailTime=0;arcadePortalFlash=0;cubeRotation=0;jumpElapsed=0;jumpScoreValue=0;jumpDistance=0;jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=1.9;jumpLastTime=0;jumpGameStarted=true;arcadePointerHeld=false;arcadeSegment=1;arcadeSegmentDistance=2850+Math.random()*350;arcadeDistance=0;arcadeMode="cube";jumpPlayerY=arcadeMode==="cube"?ARCADE_GROUND-ARCADE_RADIUS:ARCADE_H*.5;arcadeGrace=.55;arcadeJumpLock=0;setArcadeHud();const score=$("jumpScore");if(score)score.textContent="0";const status=$("jumpStatus");if(status)status.textContent=t("arcadeFlow");const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");const button=$("jumpButton");if(button)button.textContent=t("arcadeRestart");drawJumpGame();}
 function startJumpGame(restart=false){cancelAnimationFrame(jumpAnimationId);jumpAnimationId=0;if(document.hidden||activeView!=="lounge"){stopJumpLoop();return;}if(jumpRunning&&!restart){scheduleJumpFrame();return;}stopJumpLoop();if(restart||!jumpGameStarted)resetJumpGame();jumpRunning=true;jumpLastTime=0;const button=$("jumpButton");if(button)button.textContent=t("arcadeRestart");const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");scheduleJumpFrame();const canvas=$("jumpCanvas");if(canvas)canvas.focus({preventScroll:true});}
-function arcadeApplyInput(){if(!jumpRunning){if(!jumpGameStarted)resetJumpGame();startJumpGame();}if(arcadeMode==="cube"){if(jumpPlayerY>=ARCADE_GROUND-ARCADE_RADIUS-1&&arcadeJumpLock<=0){jumpVelocity=-565;arcadeJumpLock=.19;arcadeBurst();}}else if(arcadeMode==="ufo")jumpVelocity=-520;else if(arcadeMode==="flappy")jumpVelocity=-440;}
+function arcadeApplyInput(){if(!jumpRunning){if(!jumpGameStarted)resetJumpGame();startJumpGame();}if(arcadeMode==="ball"){ballGravity*=-1;arcadeBurst();return;}if(arcadeMode==="cube"){const orb=jumpObstacles.find(o=>o.type==="orb"&&!o.used&&Math.abs(o.x+o.width/2-ARCADE_PLAYER_X)<48&&Math.abs(o.y-jumpPlayerY)<48);if(orb&&jumpPlayerY<ARCADE_GROUND-ARCADE_RADIUS-4){orb.used=true;jumpVelocity=-565;arcadeBurst();return;}if(jumpPlayerY>=ARCADE_GROUND-ARCADE_RADIUS-1&&arcadeJumpLock<=0){jumpVelocity=-565;arcadeJumpLock=.19;arcadeBurst();}}else if(arcadeMode==="ufo")jumpVelocity=-520;else if(arcadeMode==="flappy")jumpVelocity=-440;}
 function jumpGameInput(){arcadeApplyInput();}
 function arcadeHoldStart(){arcadeApplyInput();arcadePointerHeld=jumpRunning;}
 function arcadeHoldEnd(){arcadePointerHeld=false;}
 function pauseJumpGame(){if(!jumpRunning)return;stopJumpLoop();const status=$("jumpStatus");if(status)status.textContent=t("arcadePaused");const button=$("jumpButton");if(button)button.textContent=t("arcadeResume");drawJumpGame();}
-function arcadeSwitchMode(){cubeRotation=0;const old=arcadeMode;arcadeMode=pickArcadeMode(old);arcadeSegment++;arcadeSegmentDistance=2850+Math.random()*350;jumpVelocity=0;jumpObstacles=[];if(arcadeMode==="cube")jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;else jumpPlayerY=ARCADE_H*.5;arcadeGrace=.5;arcadeJumpLock=.2;jumpSpawnIn=1.9;setArcadeHud();const status=$("jumpStatus");if(status)status.textContent=`${t("arcadePortal")} · ${t("arcadeMode"+old)} → ${t("arcadeMode"+arcadeMode)}`;arcadePortalFlash=.25;arcadeTrail=[];arcadeBurst(12);}
+function arcadeSwitchMode(){cubeRotation=0;ballGravity=1;const old=arcadeMode;arcadeMode=pickArcadeMode(old);arcadeSegment++;arcadeSegmentDistance=2850+Math.random()*350;if(Math.abs(speedPortalDistance-arcadeSegmentDistance)<650)speedPortalDistance=arcadeSegmentDistance+750;jumpVelocity=0;jumpObstacles=[];if(arcadeMode==="cube")jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;else jumpPlayerY=ARCADE_H*.5;arcadeGrace=.5;arcadeJumpLock=.2;jumpSpawnIn=1.9;setArcadeHud();const status=$("jumpStatus");if(status)status.textContent=`${t("arcadePortal")} · ${t("arcadeMode"+old)} → ${t("arcadeMode"+arcadeMode)}`;arcadePortalFlash=.25;arcadeTrail=[];arcadeBurst(12);}
 let arcadePortalFlash=0,jumpDistance=0;
+let arcadeSpeed=1, speedPortalDistance=1400, ballGravity=1;
+let arcadeIcon="classic";try{arcadeIcon=localStorage.getItem("kr-arcade-icon")||"classic";}catch{}
+function chooseArcadeIcon(value){arcadeIcon=value;try{localStorage.setItem("kr-arcade-icon",value);}catch{}drawJumpGame();}
+function portalSafe(x,width){return [arcadeSegmentDistance,speedPortalDistance].every(d=>{const px=ARCADE_PLAYER_X+d;return x+width<px-250||x>px+250;});}
+function speedPortalCross(){const speeds=[.7,1,1.4,1.8].filter(v=>v!==arcadeSpeed);arcadeSpeed=speeds[Math.floor(Math.random()*speeds.length)];speedPortalDistance=1700+Math.random()*700;while(Math.abs(speedPortalDistance-arcadeSegmentDistance)<650)speedPortalDistance+=700;jumpObstacles=jumpObstacles.filter(o=>portalSafe(o.x,o.width));arcadePortalFlash=.2;setArcadeHud();}
+
 let arcadeTrail=[],arcadeParticles=[],arcadeTrailTime=0;
 function arcadeBurst(count=8){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<count&&arcadeParticles.length<36;i++)arcadeParticles.push({x:ARCADE_PLAYER_X,y:jumpPlayerY,vx:(Math.random()-.5)*240,vy:(Math.random()-.6)*260,life:.35});}
 function updateArcadeEffects(dt){arcadeTrailTime+=dt;if(arcadeTrailTime>=.035){arcadeTrailTime=0;arcadeTrail.push({x:ARCADE_PLAYER_X,y:jumpPlayerY,rotation:cubeRotation,life:.25});if(arcadeTrail.length>9)arcadeTrail.shift();}for(const p of arcadeTrail){p.x-=280*dt;p.life-=dt;}for(const p of arcadeParticles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;p.life-=dt;}arcadeTrail=arcadeTrail.filter(p=>p.life>0);arcadeParticles=arcadeParticles.filter(p=>p.life>0);}
 function drawArcadeEffects(ctx){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;ctx.save();ctx.fillStyle='#fff';for(const p of arcadeTrail){ctx.globalAlpha=p.life*.8;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillRect(-9,-9,18,18);ctx.restore();}for(const p of arcadeParticles){ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillRect(p.x,p.y,5,5);}ctx.restore();}
 
-function arcadeSpawnObstacle(){if(arcadeMode==="cube"){
- if(Math.random()<.20){jumpObstacles.push({type:"pad",x:ARCADE_W+35,width:38,height:7,used:false});return;}
- const paired=Math.random()<.07;const count=paired?2:1;
- for(let i=0;i<count;i++)jumpObstacles.push({type:"spike",x:ARCADE_W+35+i*66,width:24,height:30+Math.random()*5});
- }else{
- const gap=ARCADE_MODES[arcadeMode].gap;const margin=78;const gapY=margin+Math.random()*(ARCADE_H-gap-margin*2);jumpObstacles.push({type:"gate",x:ARCADE_W+30,width:arcadeMode==="flappy"?58:46,gapY,gapH:gap});
- }}
+function arcadeSpawnObstacle(){
+ const x=ARCADE_W+35;if(!portalSafe(x,150))return;
+ if(arcadeMode==="cube"){
+ const roll=Math.random();
+ if(roll<.18){jumpObstacles.push({type:"pad",x,width:38,height:7,used:false});return;}
+ if(roll<.34){jumpObstacles.push({type:"orb",x,width:30,y:ARCADE_GROUND-95,used:false});return;}
+ if(roll<.48){for(let i=0;i<3;i++)jumpObstacles.push({type:"block",x:x+i*30,width:30,height:18+i*16});return;}
+ const count=roll<.65?3:roll<.82?2:1;
+ for(let i=0;i<count;i++)jumpObstacles.push({type:"spike",x:x+i*26,width:24,height:30});
+ }else{const gap=ARCADE_MODES[arcadeMode].gap;const margin=78;const gapY=margin+Math.random()*(ARCADE_H-gap-margin*2);jumpObstacles.push({type:"gate",x,width:46,gapY,gapH:gap});}
+}
 function arcadeCollision(){if(arcadeGrace>0)return false;const r=arcadeMode==="wave"?9:ARCADE_RADIUS;const px=ARCADE_PLAYER_X,py=jumpPlayerY;
  if(arcadeMode==="cube"){
   if(py>ARCADE_GROUND-r+1||py<20)return true;
@@ -2027,24 +2039,26 @@ function arcadeCollision(){if(arcadeGrace>0)return false;const r=arcadeMode==="w
  return false;
 }
 function arcadeDrawPlayer(ctx){const color="#FFFFFF";ctx.save();ctx.translate(ARCADE_PLAYER_X,jumpPlayerY);ctx.fillStyle=color;
- if(arcadeMode==="cube"){ctx.rotate(cubeRotation);ctx.fillStyle=({AMETHYST:"#D4D4D8",GOLDEN:"#E5E5E7",NEON:"#FFFFFF",FIREINTHEHOLE:"#A1A1AA"}[vaultSkin]||color);if(vaultSkin==="GOLDEN"){ctx.beginPath();ctx.roundRect(-15,-15,30,30,5);ctx.fill();}else if(vaultSkin==="NEON"){ctx.lineWidth=3;ctx.strokeStyle=ctx.fillStyle;ctx.strokeRect(-13,-13,26,26);}else{ctx.fillRect(-15,-15,30,30);}ctx.fillStyle="#222222";ctx.fillRect(2,-6,5,5);ctx.fillRect(-8,5,5,4);}
+ if(arcadeMode==="cube"){ctx.rotate(cubeRotation);ctx.fillStyle=({AMETHYST:"#D4D4D8",GOLDEN:"#E5E5E7",NEON:"#FFFFFF",FIREINTHEHOLE:"#A1A1AA"}[vaultSkin]||color);if(vaultSkin==="GOLDEN"){ctx.beginPath();ctx.roundRect(-15,-15,30,30,5);ctx.fill();}else if(vaultSkin==="NEON"){ctx.lineWidth=3;ctx.strokeStyle=ctx.fillStyle;ctx.strokeRect(-13,-13,26,26);}else{ctx.fillRect(-15,-15,30,30);}ctx.fillStyle="#222222";ctx.fillRect(2,-6,5,5);ctx.fillRect(-8,5,5,4);if(arcadeIcon!=="classic"){ctx.fillStyle="#FFFFFF";ctx.fillRect(-13,-13,26,26);ctx.fillStyle="#141416";if(arcadeIcon==="creeper"){ctx.fillRect(-9,-8,7,7);ctx.fillRect(2,-8,7,7);ctx.fillRect(-5,0,10,9);}else if(arcadeIcon==="skull"){ctx.fillRect(-9,-7,7,7);ctx.fillRect(2,-7,7,7);for(let i=-6;i<=6;i+=6)ctx.fillRect(i,5,3,6);}else{ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?5:12;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();}}}
+ else if(arcadeMode==="ball"){ctx.rotate(jumpDistance/25);ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#141416";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.stroke();}
  else if(arcadeMode==="ship"){ctx.rotate(Math.max(-.48,Math.min(.48,jumpVelocity/900)));ctx.beginPath();ctx.moveTo(21,0);ctx.lineTo(-15,-12);ctx.lineTo(-9,0);ctx.lineTo(-15,12);ctx.closePath();ctx.fill();ctx.fillStyle="#f8f8f8";ctx.fillRect(-5,-3,8,6);if(arcadePointerHeld){ctx.fillStyle="#cecece";ctx.beginPath();ctx.moveTo(-13,-5);ctx.lineTo(-30,0);ctx.lineTo(-13,5);ctx.fill();}}
  else if(arcadeMode==="wave"){ctx.rotate(arcadePointerHeld?-.78:.78);ctx.fillRect(-12,-12,24,24);ctx.fillStyle="#202020";ctx.fillRect(-4,-4,8,8);}
  else if(arcadeMode==="ufo"){ctx.beginPath();ctx.ellipse(0,2,17,10,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-7,-10,14,5);ctx.fillStyle="#383838";ctx.fillRect(5,0,4,4);}
  else{ctx.beginPath();ctx.ellipse(0,0,16,12,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#363636";ctx.beginPath();ctx.arc(7,-4,3,0,Math.PI*2);ctx.fill();ctx.fillStyle="#efefef";ctx.beginPath();ctx.moveTo(-6,8);ctx.lineTo(-17,16+Math.sin(jumpElapsed*18)*3);ctx.lineTo(1,10);ctx.fill();ctx.fillStyle="#b0b0b0";ctx.beginPath();ctx.moveTo(13,1);ctx.lineTo(23,5);ctx.lineTo(13,8);ctx.fill();}
  ctx.restore();}
 function drawJumpGame(){const canvas=$("jumpCanvas"),ctx=getJumpContext();if(!canvas||!ctx)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
- ctx.fillStyle=vaultTheme?(vaultTheme==='VOID'?'#080808':'#181818'):'#0a0a0a';ctx.fillRect(0,0,w,h);
+ ctx.fillStyle=vaultTheme?(vaultTheme==='VOID'?'#080808':'#181818'):'#0A0A0B';ctx.fillRect(0,0,w,h);
  const offset=(jumpDistance*.45)%48;ctx.strokeStyle=arcadeDoubleSpeed?'rgba(255,255,255,.15)':'rgba(255,255,255,.065)';ctx.lineWidth=1;ctx.beginPath();for(let x=-offset;x<w;x+=48){ctx.moveTo(x,0);ctx.lineTo(x,h);}for(let y=30;y<h;y+=48){ctx.moveTo(0,y);ctx.lineTo(w,y);}ctx.stroke();
  if(arcadeMode==="cube"){
   ctx.fillStyle="#191919";ctx.fillRect(0,ARCADE_GROUND,w,h-ARCADE_GROUND);ctx.fillStyle="rgba(255,255,255,.72)";ctx.fillRect(0,ARCADE_GROUND,w,3);ctx.fillStyle="rgba(255,255,255,.12)";for(let x=0;x<w;x+=48)ctx.fillRect((x-(jumpElapsed*120)%48),ARCADE_GROUND+12,1,h-ARCADE_GROUND-12);
-  jumpObstacles.forEach(o=>{if(o.type==="pad"){ctx.fillStyle=o.used?"#777":"#fff";ctx.fillRect(o.x,ARCADE_GROUND-o.height,o.width,o.height);ctx.strokeStyle="#aaa";ctx.beginPath();ctx.moveTo(o.x+9,ARCADE_GROUND-12);ctx.lineTo(o.x+19,ARCADE_GROUND-23);ctx.lineTo(o.x+29,ARCADE_GROUND-12);ctx.stroke();}else if(o.type==="spike"){ctx.fillStyle="#929292";ctx.beginPath();ctx.moveTo(o.x,ARCADE_GROUND);ctx.lineTo(o.x+o.width/2,ARCADE_GROUND-o.height);ctx.lineTo(o.x+o.width,ARCADE_GROUND);ctx.closePath();ctx.fill();}else{ctx.fillStyle="#b0b0b0";ctx.fillRect(o.x,ARCADE_GROUND-o.height,o.width,o.height);}});
+  jumpObstacles.forEach(o=>{if(o.type==="orb"){ctx.strokeStyle=o.used?"#555":"#fff";ctx.lineWidth=3;ctx.beginPath();ctx.arc(o.x+15,o.y,13,0,Math.PI*2);ctx.stroke();}else if(o.type==="pad"){ctx.fillStyle=o.used?"#777":"#fff";ctx.fillRect(o.x,ARCADE_GROUND-o.height,o.width,o.height);ctx.strokeStyle="#aaa";ctx.beginPath();ctx.moveTo(o.x+9,ARCADE_GROUND-12);ctx.lineTo(o.x+19,ARCADE_GROUND-23);ctx.lineTo(o.x+29,ARCADE_GROUND-12);ctx.stroke();}else if(o.type==="spike"){ctx.fillStyle="#929292";ctx.beginPath();ctx.moveTo(o.x,ARCADE_GROUND);ctx.lineTo(o.x+o.width/2,ARCADE_GROUND-o.height);ctx.lineTo(o.x+o.width,ARCADE_GROUND);ctx.closePath();ctx.fill();}else{ctx.fillStyle="#b0b0b0";ctx.fillRect(o.x,ARCADE_GROUND-o.height,o.width,o.height);}});
  }else{
   ctx.fillStyle="rgba(255,255,255,.18)";ctx.fillRect(0,24,w,2);ctx.fillRect(0,h-24,w,2);
   jumpObstacles.forEach(o=>{if(o.type!=="gate")return;ctx.fillStyle="#484848";ctx.fillRect(o.x,24,o.width,o.gapY-24);ctx.fillRect(o.x,o.gapY+o.gapH,o.width,h-24-(o.gapY+o.gapH));ctx.fillStyle="#FFFFFF";ctx.fillRect(o.x-2,o.gapY-3,o.width+4,3);ctx.fillRect(o.x-2,o.gapY+o.gapH,o.width+4,3);});
  }
  // The portal is visible before the next random section begins.
  const portalX=ARCADE_PLAYER_X+arcadeSegmentDistance;if(portalX<w+70){ctx.save();ctx.translate(portalX,h/2);ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(0,0,20,105,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#e7e7e7";ctx.font="900 12px system-ui";ctx.textAlign="center";ctx.fillText(t("arcadeRandom"),0,-122);ctx.restore();}
+ const sx=ARCADE_PLAYER_X+speedPortalDistance;if(sx<w+70){ctx.save();ctx.strokeStyle="#A1A1AA";ctx.lineWidth=3;ctx.strokeRect(sx-15,55,30,h-110);ctx.fillStyle="#fff";ctx.font="bold 13px system-ui";ctx.textAlign="center";ctx.fillText(t("speedPortal"),sx,45);ctx.restore();}
  drawArcadeEffects(ctx);arcadeDrawPlayer(ctx);
  ctx.fillStyle="rgba(255,255,255,.8)";ctx.font="900 12px system-ui";ctx.textAlign="right";ctx.fillText(`${t("arcadeModeLabel")} · ${t("arcadeMode"+arcadeMode)}`,w-22,30);ctx.textAlign="left";
  if(arcadePortalFlash>0&&!matchMedia("(prefers-reduced-motion: reduce)").matches){ctx.fillStyle=`rgba(255,255,255,${Math.min(.2,arcadePortalFlash*.32)})`;ctx.fillRect(0,0,w,h);}
@@ -2058,11 +2072,12 @@ function updateJumpGame(timestamp){
  const steps=Math.max(1,Math.ceil(elapsed*120)),dt=elapsed/steps;
  for(let step=0;step<steps;step++){
  jumpElapsed+=dt;arcadePortalFlash=Math.max(0,arcadePortalFlash-dt);arcadeGrace=Math.max(0,arcadeGrace-dt);arcadeJumpLock=Math.max(0,arcadeJumpLock-dt);
- const speed=265+Math.min(48,jumpScoreValue*.075);jumpDistance+=speed*dt;jumpScoreValue=jumpDistance/48;arcadeSegmentDistance-=speed*dt;
+ const speed=(265+Math.min(48,jumpScoreValue*.075))*arcadeSpeed;speedPortalDistance-=speed*dt;jumpDistance+=speed*dt;jumpScoreValue=jumpDistance/48;arcadeSegmentDistance-=speed*dt;
  if(arcadeMode==="cube"){
   const floor=ARCADE_GROUND-ARCADE_RADIUS;
   if(jumpPlayerY<floor||jumpVelocity<0){const landing=(-jumpVelocity+Math.sqrt(Math.max(0,jumpVelocity*jumpVelocity+3000*(floor-jumpPlayerY))))/1500;const step=Math.min(dt,landing);jumpPlayerY+=jumpVelocity*step+750*step*step;jumpVelocity+=1500*step;cubeRotation+=Math.PI*1500/1130*step;if(step<dt)jumpPlayerY=floor;}
-  if(jumpPlayerY>=floor&&jumpVelocity>=0){jumpPlayerY=floor;jumpVelocity=0;cubeRotation=Math.round(cubeRotation/(Math.PI/2))*(Math.PI/2)%(Math.PI*2);}
+  if(jumpPlayerY>=floor&&jumpVelocity>=0){jumpPlayerY=floor;jumpVelocity=0;cubeRotation=((Math.round(cubeRotation/(Math.PI/2))%4+4)%4)*(Math.PI/2);}
+ }else if(arcadeMode==="ball"){jumpVelocity=Math.max(-420,Math.min(420,jumpVelocity+ballGravity*950*dt));jumpPlayerY+=jumpVelocity*dt;const lo=ARCADE_SAFE_TOP+ARCADE_RADIUS,hi=ARCADE_SAFE_BOTTOM-ARCADE_RADIUS;if(jumpPlayerY<lo||jumpPlayerY>hi){jumpPlayerY=Math.max(lo,Math.min(hi,jumpPlayerY));jumpVelocity=0;}
  }else if(arcadeMode==="ship"){
   jumpVelocity+=(arcadePointerHeld?-1050:760)*dt;jumpVelocity=Math.max(-350,Math.min(350,jumpVelocity));jumpPlayerY+=jumpVelocity*dt;
  }else if(arcadeMode==="wave"){
@@ -2081,6 +2096,7 @@ function updateJumpGame(timestamp){
   const base=arcadeMode==="cube"?1.62:1.58;
   jumpSpawnIn=base+Math.random()*.42;
  }
+ if(speedPortalDistance<=0)speedPortalCross();
  if(arcadeSegmentDistance<=0)arcadeSwitchMode();
  if(arcadeCollision()){arcadeBurst(18);arcadeEndRun();return;}
  }
@@ -2835,8 +2851,11 @@ Object.assign(I18N.en,{"achievementAuto": "Automatic", "achievementManual": "Adm
 Object.assign(I18N.ko,{"achievementAuto": "자동 달성", "achievementManual": "운영자 인증", "achievementEarned": "✓ 달성 완료", "achievementLocked": "미달성", "achievementSelect": "인증할 도전과제 선택", "achievementRequests": "내 인증 요청", "statusPending": "검토 중", "statusApproved": "승인 완료", "statusRejected": "반려", "achievementConnect": "도전과제 서버 연결이 필요합니다.", "achievementSent": "도전과제 인증 요청을 제출했습니다.", "detailEyebrow": "레벨 상세 정보", "themeLabel": "테마", "vaultUnlocked": "비밀 금고가 열렸습니다!", "vaultRewardCopy": "비밀 도전이 해금되었습니다.", "vaultPick": "비밀 도전 확인", "vaultHint": "자물쇠를 두드려 보세요.", "musicTitle": "GD 음악 플레이어", "musicEmbedNote": "유튜브 플레이어", "myTitle": "내 기록", "mySubtitle": "도전 횟수, 진행도 및 클리어 기록을 관리하세요.", "playLocally": "아케이드", "mainTier": "메인 리스트", "extendedTier": "확장 리스트", "ratedPlusTier": "추천 레벨", "finalStatic0": "KRKOREA 커뮤니티", "finalStatic1": "아케이드", "finalStatic2": "레벨 라이브러리", "finalStatic3": "GD 음악", "finalStatic4": "플레이", "finalStatic5": "창작", "finalStatic6": "도전", "finalStatic7": "커뮤니티 / 01", "finalStatic8": "공식 레벨 피아노 버전 ↗", "finalStatic9": "랜덤 포털 · 큐브 / 비행선 / 웨이브 / UFO / 플래피"});
 Object.assign(I18N.ko,{"spotlightCopy": "나만의 창작물을 소개하세요.", "localPreviewOnly": "창작자 공간", "spotlightToggle": "+ 추가", "sortRank": "공식 순위", "loungeSubtitle": "플레이하고, 탐색하고, 공유하세요.", "rouletteTitle": "오늘의 데몬 룰렛", "vaultTitle": "비밀 금고", "arcadeRandom": "무작위", "arcadeModeLabel": "모드", "arcadeIntro": "다섯 가지 모드 · 하나의 도전", "navAchievements": "도전과제", "myTitle": "내 기록"});
 Object.assign(I18N.en,{"spotlightCopy": "Share your creations.", "localPreviewOnly": "Creator Hub", "spotlightToggle": "+ Add", "sortRank": "Official ranking", "loungeSubtitle": "Play, explore and share.", "rouletteTitle": "Daily Map Roulette", "arcadeRandom": "Random", "arcadeModeLabel": "Mode", "arcadeIntro": "Five modes. One run."});
+Object.assign(I18N.en,{arcadeModeball:"Ball",arcadeControlball:"Tap to reverse gravity",speedPortal:"Speed",iconLabel:"Icon",iconClassic:"Classic",iconCreeper:"Creeper",iconStar:"Star",iconSkull:"Skull",arcadeIntro:"Six modes. One run."});
+Object.assign(I18N.ko,{arcadeModeball:"볼",arcadeControlball:"클릭하여 중력 반전",speedPortal:"배속",iconLabel:"아이콘",iconClassic:"기본 큐브",iconCreeper:"크리퍼",iconStar:"별",iconSkull:"해골",arcadeIntro:"여섯 가지 모드, 하나의 도전"});
+$("arcadeIconSelect").value=arcadeIcon;
 const priorLanguageVault=setLanguage;setLanguage=function(language){priorLanguageVault(language);renderVaultRewards();renderDailyRoulette();renderArcadeBonus();setArcadeHud();$("vaultKeeper").textContent=t(vaultKeeperKey);if(jumpRunning)$("jumpButton").textContent=t("arcadeRestart");else if(jumpGameStarted)$("jumpButton").textContent=t("arcadeResume");const detail=$("levelDetailOverlay");if(detail&&!detail.hidden)openLevelDetail($("levelDetailTitle").textContent);if(typeof activeView!=="undefined"&&activeView==="achievements")renderAchievements();};
-vaultUnlocked=vaultCodes.length>0||challengeUnlocked;$("vaultReward").hidden=!vaultUnlocked;
+vaultUnlocked=vaultCodes.length>0||challengeUnlocked;$("vaultReward").hidden=!vaultUnlocked;$("sortSelect").value="rank";
 setLanguage(currentLanguage);
 window.addEventListener("pagehide",stopJumpLoop);
 </script>
