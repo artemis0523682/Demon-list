@@ -793,6 +793,27 @@ body:has(#sectionLounge.active) .topbar{backdrop-filter:none;background:var(--bg
 #vaultRewardList{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#vaultRewardList button[aria-pressed=true]{border-color:var(--accent)}
 @media(max-width:850px){#sectionLounge>.lounge-grid{grid-template-columns:1fr!important}}
 @media(max-width:480px){#sectionLounge .games-grid{grid-template-columns:1fr!important}}
+
+/* Compact ranking and lounge */
+:root{--ui-accent:#75b9ff;--ui-surface:#111c2c;--ui-edge:#293b52}
+body.light-theme{--ui-surface:#fff;--ui-edge:#d5dfeb;--ui-accent:#275fa7}
+.level-card,.panel,.game-card,.arcade-card{background:var(--ui-surface)!important;border-color:var(--ui-edge)!important;box-shadow:none!important;backdrop-filter:none!important}
+.level-card{border-radius:9px!important;grid-template-columns:64px 156px minmax(0,1fr);gap:15px;padding:12px 14px;transition:border-color .15s;transform:none!important}
+.level-card:hover{border-color:var(--ui-accent)!important;transform:none!important}
+.level-card[data-rank="1"]{border-left:3px solid #e9ba63!important}.level-card[data-rank="2"]{border-left:3px solid #aab9d0!important}.level-card[data-rank="3"]{border-left:3px solid #c98f68!important}
+.rank-number{font-variant-numeric:tabular-nums;font-size:29px!important}.rank-caption{font-size:9px!important}.level-thumb{aspect-ratio:16/9;min-height:0!important;border-radius:6px!important;align-self:center}.level-thumb img{transform:none!important;filter:none!important}.level-title{font-size:19px!important}.level-card .meta-grid{gap:8px;margin:8px 0}.level-card .meta-value{font-size:12px}.level-card .level-title-row{gap:6px}.level-card .difficulty-pill,.level-card .level-tier-pill,.level-card .level-points-pill{box-shadow:none!important;font-variant-numeric:tabular-nums}
+#sectionLounge>.lounge-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:14px;align-items:start}
+#sectionLounge>.extra-lounge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#sectionLounge .lounge-panel{border-top:2px solid var(--ui-accent)!important;border-radius:12px!important;padding:17px!important}
+#sectionLounge .library-list{grid-template-columns:1fr!important}#sectionLounge .lounge-intro{background:var(--ui-surface)!important;min-height:0!important;padding:20px!important}
+#sectionLounge *{box-shadow:none!important;backdrop-filter:none!important;text-shadow:none!important}
+#sectionLounge .game-card{border-radius:8px!important;padding:12px!important}#sectionLounge .arcade-card{border-radius:10px!important;padding:12px!important}
+.vault-lock{display:block;margin:8px auto;border:1px solid var(--ui-edge);border-radius:12px;background:transparent;color:inherit;font-size:30px;width:60px;height:60px;cursor:pointer}.vault-lock:hover{border-color:var(--ui-accent)}#vaultKeeper{text-align:center;min-height:24px}#vaultRewardList{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#vaultRewardList [aria-pressed=true],#arcadeBonusButton[aria-pressed=true]{border-color:var(--ui-accent);color:var(--ui-accent)}
+.roulette-pick{display:block;font-size:19px;font-weight:800}.roulette-target{display:block;font-size:14px;color:var(--ui-accent);margin:5px 0}.spotlight-details summary{cursor:pointer;width:fit-content;padding:8px 14px;border:1px solid var(--ui-edge);border-radius:7px;color:var(--ui-accent)}
+:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
+@media(max-width:850px){#sectionLounge>.lounge-grid,#sectionLounge>.extra-lounge-grid{grid-template-columns:1fr!important}.level-card{grid-template-columns:48px 120px minmax(0,1fr);gap:10px}}
+@media(max-width:650px){.level-card{grid-template-columns:44px minmax(0,1fr)}.level-main{grid-column:1/-1}.level-thumb{width:100%}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -915,7 +936,7 @@ body:has(#sectionLounge.active) .topbar{backdrop-filter:none;background:var(--bg
       <div class="panel lounge-panel">
         <div class="panel-title-row"><h2 data-i18n="miniGamesTitle">Mini Games</h2><span class="panel-kicker" data-i18n="playLocally">PLAY LOCALLY</span></div>
         <div class="games-grid">
-          <article class="arcade-card"><div class="arcade-head"><div><div class="eyebrow" data-i18n="extraUi18">KR ARCADE / RANDOM LEVEL</div><h3 data-i18n="extraUi9">Geometry Rush</h3><p>One continuous level. Portals switch your game mode at random — react to each new physics style and survive as long as possible.</p></div><span class="arcade-live" data-i18n="extraUi17">LOCAL RECORD</span></div><div class="arcade-hud"><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi10">CURRENT MODE</span><strong id="arcadeModeName">CUBE</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi11">LEVEL FLOW</span><strong id="arcadeSegment">01</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi12">CONTROL</span><strong id="arcadeControl">TAP / SPACE</strong></div></div><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="960" height="540" tabindex="0" role="application" aria-label="Geometry Rush random-mode Geometry Dash arcade. Click or press Space to play; hold to control flight and wave modes."></canvas><div class="arcade-canvas-hint" id="arcadeCanvasHint" data-i18n="extraUi19">CLICK OR PRESS SPACE TO START</div></div><div class="arcade-foot"><span id="jumpStatus" class="arcade-instructions" aria-live="polite">Random portals · Cube / Ship / Wave / UFO / Flappy</span><div class="arcade-score"><div><span data-i18n="extraUi13">SCORE</span><strong id="jumpScore">0</strong></div><div><span data-i18n="extraUi14">BEST</span><strong id="jumpBest">0</strong></div></div></div><div class="arcade-actions"><button id="jumpButton" class="primary-btn" onclick="startJumpGame(jumpRunning)" data-i18n="extraUi16">Start level</button><button class="quiet-btn" onclick="pauseJumpGame()" data-i18n="extraUi15">Pause</button></div></article>
+          <article class="arcade-card"><div class="arcade-head"><div><div class="eyebrow" data-i18n="extraUi18">KR ARCADE / RANDOM LEVEL</div><h3 data-i18n="extraUi9">Geometry Rush</h3><p data-i18n="arcadeCopy">Survive changing game modes and random portals.</p></div><span class="arcade-live" data-i18n="extraUi17">LOCAL RECORD</span></div><div class="arcade-hud"><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi10">CURRENT MODE</span><strong id="arcadeModeName">CUBE</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi11">LEVEL FLOW</span><strong id="arcadeSegment">01</strong></div><div class="arcade-current"><span class="arcade-hud-label" data-i18n="extraUi12">CONTROL</span><strong id="arcadeControl">TAP / SPACE</strong></div></div><div class="game-arena jump-arena"><canvas id="jumpCanvas" class="jump-canvas" width="960" height="540" tabindex="0" role="application" aria-label="Geometry Rush random-mode Geometry Dash arcade. Click or press Space to play; hold to control flight and wave modes."></canvas><div class="arcade-canvas-hint" id="arcadeCanvasHint" data-i18n="extraUi19">CLICK OR PRESS SPACE TO START</div></div><div class="arcade-foot"><span id="jumpStatus" class="arcade-instructions" aria-live="polite">Random portals · Cube / Ship / Wave / UFO / Flappy</span><div class="arcade-score"><div><span data-i18n="extraUi13">SCORE</span><strong id="jumpScore">0</strong></div><div><span data-i18n="extraUi14">BEST</span><strong id="jumpBest">0</strong></div></div></div><div class="arcade-actions"><button id="jumpButton" class="primary-btn" onclick="startJumpGame(jumpRunning)" data-i18n="extraUi16">Start level</button><button class="quiet-btn" onclick="pauseJumpGame()" data-i18n="extraUi15">Pause</button><button id="arcadeBonusButton" class="quiet-btn" type="button" onclick="toggleArcadeBonus()" hidden>2x OFF</button></div></article>
           <article class="game-card"><div class="game-icon">⚡</div><h3 data-i18n="reactionTitle">Reaction Test</h3><p data-i18n="reactionCopy">Wait for the panel to turn green, then click as quickly as you can.</p><div id="reactionArena" class="game-arena"><button id="reactionButton" onclick="handleReactionClick()" data-i18n="startReaction">Start reaction test</button></div><div id="reactionStatus" class="game-status" style="margin-top:8px" data-i18n="reactionIdle">Ready when you are.</div></article>
           <article class="game-card"><div class="game-icon">▦</div><h3 data-i18n="memoryTitle">Pattern Recall</h3><p data-i18n="memoryCopy">Memorize the color sequence and repeat it in the same order.</p><div class="game-arena"><div class="pad-grid"><button class="pad" data-pad="0" onclick="memoryPad(0)" aria-label="Blue pad"></button><button class="pad" data-pad="1" onclick="memoryPad(1)" aria-label="Pink pad"></button><button class="pad" data-pad="2" onclick="memoryPad(2)" aria-label="Amber pad"></button><button class="pad" data-pad="3" onclick="memoryPad(3)" aria-label="Green pad"></button></div></div><div class="game-status" id="memoryStatus" style="margin-top:8px" data-i18n="memoryIdle">Press Start to begin.</div><button id="memoryStartButton" class="quiet-btn" style="margin-top:8px;width:100%" onclick="startMemoryGame()" data-i18n="startPattern">Start pattern</button></article>
           <article class="game-card wide"><div class="game-icon">✦</div><h3 data-i18n="challengeTitle">Random Demon Challenge</h3><p data-i18n="challengeCopy">Let the list choose a level for your next practice session.</p><div class="game-arena"><div id="challengeResult" class="challenge-result" data-i18n="challengeDefault">Your next challenge is waiting.</div></div><button class="quiet-btn" style="margin-top:9px;width:100%" onclick="pickChallenge()" data-i18n="spinChallenge">Pick a challenge</button></article>
@@ -977,7 +998,7 @@ body:has(#sectionLounge.active) .topbar{backdrop-filter:none;background:var(--bg
       <section class="panel lounge-panel vault-panel">
         <div class="panel-title-row"><h2 data-i18n="vaultTitle">The Vault</h2><span class="panel-kicker" data-i18n="vaultEasterEgg">EASTER EGG</span></div>
         <p class="small-note" data-i18n="vaultCopy">A hidden door is waiting. Enter the secret code to reveal a bonus challenge.</p>
-        <form class="vault-form" onsubmit="unlockVault(event)"><input id="vaultCode" class="text-input" type="password" maxlength="24" autocomplete="off" placeholder="Enter secret code…" data-i18n-placeholder="vaultPlaceholder"><button class="secondary-btn" type="submit" data-i18n="unlockVault">Unlock</button></form>
+        <button id="vaultLock" type="button" class="vault-lock" onclick="tapVaultLock()" aria-label="Vault lock">🔒</button><p id="vaultKeeper" class="game-status" aria-live="polite"></p><form class="vault-form" onsubmit="unlockVault(event)"><input id="vaultCode" class="text-input" type="password" maxlength="24" autocomplete="off" placeholder="Enter secret code…" data-i18n-placeholder="vaultPlaceholder"><button class="secondary-btn" type="submit" data-i18n="unlockVault">Unlock</button></form>
         <p id="vaultStatus" class="game-status" aria-live="polite" data-i18n="vaultHint">Hint: a purple crystal.</p>
         <div id="vaultReward" class="vault-reward" hidden><div class="vault-glyph">✧</div><h3 data-i18n="vaultUnlocked">The hidden chamber is open.</h3><p data-i18n="vaultRewardCopy">Your bonus challenge has been revealed.</p><button class="primary-btn" type="button" onclick="pickVaultChallenge()" data-i18n="vaultPick">Reveal a secret challenge</button><div id="vaultChallenge" class="vault-challenge"></div></div>
         
@@ -1252,6 +1273,7 @@ let activeFilter = "all";
 let cachedCards = [];
 let currentSort = "rank";
 let activeLibraryFilter = null;
+let activeScope="all";
 let memoryTimers = [];
 let memoryGameToken = 0;
 let spotlightStorageFailed = false;
@@ -1278,7 +1300,10 @@ let rouletteTimer = null;
 let rouletteBusy = false;
 let vaultUnlocked = false;
 let jumpRunning = false;
-const VAULT_REWARDS={AMETHYST:{type:"skin",color:"#b28cff",label:"vaultAmethyst"},GOLDEN:{type:"skin",color:"#f4c96b",label:"vaultGold"},NEON:{type:"skin",color:"#53d6ee",label:"vaultNeon"},TIDAL:{type:"theme",color:"#062735",label:"vaultOcean"},VOID:{type:"theme",color:"#1c102b",label:"vaultVoid"}};
+let challengeUnlocked=false,arcadeDoubleSpeed=false,vaultLockClicks=0,vaultKeeperKey="keeperIdle",dailyDemonPick=null;
+try{challengeUnlocked=localStorage.getItem("krkorea-challenge-unlocked")==="1";arcadeDoubleSpeed=challengeUnlocked&&localStorage.getItem("krkorea-arcade-2x")==="1";}catch{}
+
+const VAULT_REWARDS={FIREINTHEHOLE:{type:"skin",color:"#72df65",label:"vaultFire"},WATERONTHEHILL:{type:"theme",color:"#082e46",label:"vaultWater"},AMETHYST:{type:"skin",color:"#b28cff",label:"vaultAmethyst"},GOLDEN:{type:"skin",color:"#f4c96b",label:"vaultGold"},NEON:{type:"skin",color:"#53d6ee",label:"vaultNeon"},TIDAL:{type:"theme",color:"#062735",label:"vaultOcean"},VOID:{type:"theme",color:"#1c102b",label:"vaultVoid"}};
 let vaultCodes=[],vaultSkin=null,vaultTheme=null;
 try{const v=JSON.parse(localStorage.getItem("krkorea-vault-v2")||"{}");vaultCodes=Array.isArray(v.codes)?v.codes.filter(c=>Object.hasOwn(VAULT_REWARDS,c)):[];vaultSkin=vaultCodes.includes(v.skin)?v.skin:null;vaultTheme=vaultCodes.includes(v.theme)?v.theme:null;}catch{}
 function equipVault(code){if(!vaultCodes.includes(code))return;if(VAULT_REWARDS[code].type==="skin")vaultSkin=code;else vaultTheme=code;try{localStorage.setItem("krkorea-vault-v2",JSON.stringify({codes:vaultCodes,skin:vaultSkin,theme:vaultTheme}));}catch{}renderVaultRewards();drawJumpGame();}
@@ -1319,6 +1344,8 @@ function getLevelMusicUrl(name) {
 }
 const YT_IMG_PREFIX = "https://i.ytimg.com/vi/";
 const $ = (id) => document.getElementById(id);
+Object.assign(I18N.en,{"rouletteTitle": "Daily Demon Roulette", "rouletteCopy": "Draw a map and a progress target.", "rouletteTarget": "Target", "spotlightToggle": "+ Add", "vaultFire": "Fire Cube", "vaultWater": "Water Background", "keeperIdle": "Who goes there?", "keeperTap1": "What do you want?", "keeperTap2": "Still here?", "keeperTap3": "Stop knocking.", "keeperTap4": "Fine...", "keeperFire": "Fire in the hole...", "keeperWater": "Water on the hill...", "keeperChallenge": "THE CHALLENGE awaits.", "keeperAmethyst": "A purple gemstone holds the key.", "bonusUnlocked": "2x mode unlocked!", "bonusOn": "2x ON", "bonusOff": "2x OFF", "arcadeCopy": "Survive changing game modes and random portals.", "arcadeRestart": "Restart level", "arcadeResume": "Resume level", "arcadeRetry": "Try again", "arcadeFlow": "Survive the random portals.", "arcadePaused": "Paused", "arcadeFailed": "Level failed", "arcadePortal": "Portal", "arcadeModecube": "Cube", "arcadeModeship": "Ship", "arcadeModewave": "Wave", "arcadeModeufo": "UFO", "arcadeModeflappy": "Flappy", "arcadeControlcube": "Tap / Space", "arcadeControlship": "Hold to rise", "arcadeControlwave": "Hold / Release", "arcadeControlufo": "Tap to hop", "arcadeControlflappy": "Tap to flap"});
+Object.assign(I18N.ko,{"rouletteTitle": "오늘의 데몬 룰렛", "rouletteCopy": "맵과 목표 달성률을 추첨하세요.", "rouletteTarget": "목표", "spotlightToggle": "+ 추가", "vaultFire": "불꽃 큐브", "vaultWater": "심해 배경", "keeperIdle": "거기 누구냐?", "keeperTap1": "무슨 일이지?", "keeperTap2": "아직도 여기 있나?", "keeperTap3": "그만 두드려.", "keeperTap4": "알았다…", "keeperFire": "구멍 속의 불이라…", "keeperWater": "언덕 위로 흐르는 물…", "keeperChallenge": "THE CHALLENGE가 기다린다.", "keeperAmethyst": "보라색 보석이 열쇠라네.", "bonusUnlocked": "2배속 모드 해금!", "bonusOn": "2배속 켜짐", "bonusOff": "2배속 꺼짐", "arcadeCopy": "변화하는 게임 모드와 무작위 포털을 돌파하세요.", "arcadeRestart": "다시 시작", "arcadeResume": "이어 하기", "arcadeRetry": "재도전", "arcadeFlow": "무작위 포털을 돌파하세요.", "arcadePaused": "일시정지", "arcadeFailed": "도전 실패", "arcadePortal": "포털", "arcadeModecube": "큐브", "arcadeModeship": "비행선", "arcadeModewave": "웨이브", "arcadeModeufo": "UFO", "arcadeModeflappy": "플래피", "arcadeControlcube": "클릭 / 스페이스", "arcadeControlship": "길게 눌러 상승", "arcadeControlwave": "누르기 / 떼기", "arcadeControlufo": "클릭하여 점프", "arcadeControlflappy": "클릭하여 비행"});
 const t = (key) => (I18N[currentLanguage] && I18N[currentLanguage][key]) || I18N.en[key] || key;
 
 function normalizeName(value) { return String(value || "").replace(/\s+/g," ").trim().toLowerCase(); }
@@ -1812,7 +1839,7 @@ function setActiveFilterChip(filter) {
   document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active",chip.dataset.filter===filter));
 }
 function jumpToLevel(name) {
-  showView("list");activeLibraryFilter=null;$("searchInput").value=name;activeFilter="all";setActiveFilterChip("all");filterCards();scrollToRanking();
+  showView("list");activeScope="all";setActiveScopeChip("all");activeLibraryFilter=null;$("searchInput").value=name;activeFilter="all";setActiveFilterChip("all");filterCards();scrollToRanking();
 }
 function openLibraryQuery(query) {
   showView("list");activeScope="all";setActiveScopeChip("all");activeLibraryFilter=null;$("searchInput").value=query;activeFilter="all";setActiveFilterChip("all");filterCards();scrollToRanking();
@@ -1890,32 +1917,17 @@ function pickChallenge() {
   lastChallengeName=getBaseName(pick[0]);
   renderChallengeResult(lastChallengeName);
 }
-function spinDailyRoulette() {
-  if (rouletteBusy) return;
-  const button=$("rouletteButton"), result=$("rouletteResult");
-  if (!button || !result) return;
-  rouletteBusy=true; button.disabled=true; result.textContent=t("rouletteSpinning");
-  const duration=2100, started=performance.now();
-  let interval=55, timer=null;
-  const step=()=>{
-    const pick=LEVELS[Math.floor(Math.random()*LEVELS.length)];
-    result.textContent=getBaseName(pick[0]);
-    const elapsed=performance.now()-started;
-    if (elapsed>=duration) {
-      clearTimeout(timer);
-      const finalPick=drawRandomLevel();
-      const score=getDifficulty(finalPick[0]);
-      const name=getBaseName(finalPick[0]);
-      result.textContent=`${t("roulettePicked")}: ${name} · ${score===null?t("unrated"):score}`;
-      lastChallengeName=name;
-      button.disabled=false;rouletteBusy=false;playUiSound("success");
-      const go=document.createElement("button");go.className="text-link roulette-open";go.type="button";go.textContent=t("open");go.onclick=()=>jumpToLevel(name);result.appendChild(document.createElement("br"));result.appendChild(go);
-      return;
-    }
-    interval=Math.min(240,55+elapsed/9);
-    timer=setTimeout(step,interval);
-  };
-  step();
+function renderDailyRoulette(){
+ const result=$("rouletteResult");if(!result||!dailyDemonPick)return;
+ const name=document.createElement("strong"),target=document.createElement("span"),go=document.createElement("button");
+ name.className="roulette-pick";name.textContent=dailyDemonPick.name;
+ target.className="roulette-target";target.textContent=`${t("rouletteTarget")} ${dailyDemonPick.target}%`;
+ go.className="text-link roulette-open";go.type="button";go.textContent=t("open");go.onclick=()=>jumpToLevel(dailyDemonPick.name);
+ result.replaceChildren(name,target,go);
+}
+function spinDailyRoulette(){
+ const pick=drawRandomLevel(),targets=[25,50,75,100];
+ dailyDemonPick={name:getBaseName(pick[0]),target:targets[Math.floor(Math.random()*targets.length)]};renderDailyRoulette();playUiSound("success");
 }
 
 /* Short original synthesized UI tones; no game audio samples are copied. */
@@ -1970,19 +1982,19 @@ const ARCADE_W=960,ARCADE_H=540,ARCADE_GROUND=430,ARCADE_PLAYER_X=220,ARCADE_RAD
 const ARCADE_SAFE_TOP=34, ARCADE_SAFE_BOTTOM=ARCADE_H-34;
 let arcadeGrace=0, arcadeJumpLock=0;
 let arcadeMode="cube",arcadePointerHeld=false,arcadeSegment=1,arcadeSegmentDistance=2600,arcadeDistance=0,arcadeStars=[];
-function arcadeBestKey(){return jumpBestStorageKey();}
+function arcadeBestKey(){return jumpBestStorageKey()+(arcadeDoubleSpeed?":2x":"");}
 function loadJumpBest(){try{jumpHighScore=Math.max(0,Number(localStorage.getItem(arcadeBestKey()))||0);}catch{jumpHighScore=0;}const el=$("jumpBest");if(el)el.textContent=String(jumpHighScore);}
 function pickArcadeMode(previous=""){const keys=Object.keys(ARCADE_MODES).filter(k=>k!==previous);return keys[Math.floor(Math.random()*keys.length)]||"cube";}
-function setArcadeHud(){const mode=$("arcadeModeName"),segment=$("arcadeSegment"),control=$("arcadeControl");if(mode)mode.textContent=ARCADE_MODES[arcadeMode].label;if(segment)segment.textContent=String(arcadeSegment).padStart(2,"0");if(control)control.textContent=ARCADE_MODES[arcadeMode].control;}
+function setArcadeHud(){const mode=$("arcadeModeName"),segment=$("arcadeSegment"),control=$("arcadeControl");if(mode)mode.textContent=t("arcadeMode"+arcadeMode);if(segment)segment.textContent=String(arcadeSegment).padStart(2,"0");if(control)control.textContent=t("arcadeControl"+arcadeMode);}
 function loadArcadeStars(){arcadeStars=Array.from({length:90},(_,i)=>({x:(i*137.51)%ARCADE_W,y:(i*71.73)%ARCADE_H,r:.5+(i%3)*.45,a:.18+(i%5)*.09}));}
-function resetJumpGame(){stopJumpLoop();cubeRotation=0;jumpElapsed=0;jumpScoreValue=0;jumpDistance=0;jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=1.9;jumpLastTime=0;jumpGameStarted=true;arcadePointerHeld=false;arcadeSegment=1;arcadeSegmentDistance=2850+Math.random()*350;arcadeDistance=0;arcadeMode=pickArcadeMode("");jumpPlayerY=arcadeMode==="cube"?ARCADE_GROUND-ARCADE_RADIUS:ARCADE_H*.5;arcadeGrace=.55;arcadeJumpLock=0;setArcadeHud();const score=$("jumpScore");if(score)score.textContent="0";const status=$("jumpStatus");if(status)status.textContent="Random level · a new mode is waiting at every portal";const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");const button=$("jumpButton");if(button)button.textContent="Restart level";drawJumpGame();}
-function startJumpGame(restart=false){if(document.hidden||activeView!=="lounge")return;if(jumpRunning&&!restart)return;stopJumpLoop();if(restart||!jumpGameStarted)resetJumpGame();jumpRunning=true;jumpLastTime=0;const button=$("jumpButton");if(button)button.textContent="Restart level";const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");scheduleJumpFrame();const canvas=$("jumpCanvas");if(canvas)canvas.focus({preventScroll:true});}
+function resetJumpGame(){stopJumpLoop();cubeRotation=0;jumpElapsed=0;jumpScoreValue=0;jumpDistance=0;jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;jumpVelocity=0;jumpObstacles=[];jumpSpawnIn=1.9;jumpLastTime=0;jumpGameStarted=true;arcadePointerHeld=false;arcadeSegment=1;arcadeSegmentDistance=2850+Math.random()*350;arcadeDistance=0;arcadeMode="cube";jumpPlayerY=arcadeMode==="cube"?ARCADE_GROUND-ARCADE_RADIUS:ARCADE_H*.5;arcadeGrace=.55;arcadeJumpLock=0;setArcadeHud();const score=$("jumpScore");if(score)score.textContent="0";const status=$("jumpStatus");if(status)status.textContent=t("arcadeFlow");const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");const button=$("jumpButton");if(button)button.textContent=t("arcadeRestart");drawJumpGame();}
+function startJumpGame(restart=false){if(document.hidden||activeView!=="lounge")return;if(jumpRunning&&!restart)return;stopJumpLoop();if(restart||!jumpGameStarted)resetJumpGame();jumpRunning=true;jumpLastTime=0;const button=$("jumpButton");if(button)button.textContent=t("arcadeRestart");const hint=$("arcadeCanvasHint");if(hint)hint.classList.add("hidden");scheduleJumpFrame();const canvas=$("jumpCanvas");if(canvas)canvas.focus({preventScroll:true});}
 function arcadeApplyInput(){if(!jumpRunning){if(!jumpGameStarted)resetJumpGame();startJumpGame();}if(arcadeMode==="cube"){if(jumpPlayerY>=ARCADE_GROUND-ARCADE_RADIUS-1&&arcadeJumpLock<=0){jumpVelocity=-565;arcadeJumpLock=.19;}}else if(arcadeMode==="ufo")jumpVelocity=-520;else if(arcadeMode==="flappy")jumpVelocity=-440;}
 function jumpGameInput(){arcadeApplyInput();}
-function arcadeHoldStart(){arcadePointerHeld=true;arcadeApplyInput();}
+function arcadeHoldStart(){arcadeApplyInput();arcadePointerHeld=jumpRunning;}
 function arcadeHoldEnd(){arcadePointerHeld=false;}
-function pauseJumpGame(){if(!jumpRunning)return;stopJumpLoop();const status=$("jumpStatus");if(status)status.textContent="Paused · press Start level or Space to continue";const button=$("jumpButton");if(button)button.textContent="Resume level";drawJumpGame();}
-function arcadeSwitchMode(){cubeRotation=0;const old=arcadeMode;arcadeMode=pickArcadeMode(old);arcadeSegment++;arcadeSegmentDistance=2850+Math.random()*350;jumpVelocity=0;jumpObstacles=[];if(arcadeMode==="cube")jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;else jumpPlayerY=ARCADE_H*.5;arcadeGrace=.5;arcadeJumpLock=.2;jumpSpawnIn=1.9;setArcadeHud();const status=$("jumpStatus");if(status)status.textContent=`PORTAL · ${ARCADE_MODES[old].label} → ${ARCADE_MODES[arcadeMode].label}`;arcadePortalFlash=.8;}
+function pauseJumpGame(){if(!jumpRunning)return;stopJumpLoop();const status=$("jumpStatus");if(status)status.textContent=t("arcadePaused");const button=$("jumpButton");if(button)button.textContent=t("arcadeResume");drawJumpGame();}
+function arcadeSwitchMode(){cubeRotation=0;const old=arcadeMode;arcadeMode=pickArcadeMode(old);arcadeSegment++;arcadeSegmentDistance=2850+Math.random()*350;jumpVelocity=0;jumpObstacles=[];if(arcadeMode==="cube")jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;else jumpPlayerY=ARCADE_H*.5;arcadeGrace=.5;arcadeJumpLock=.2;jumpSpawnIn=1.9;setArcadeHud();const status=$("jumpStatus");if(status)status.textContent=`${t("arcadePortal")} · ${t("arcadeMode"+old)} → ${t("arcadeMode"+arcadeMode)}`;arcadePortalFlash=.8;}
 let arcadePortalFlash=0,jumpDistance=0;
 function arcadeSpawnObstacle(){if(arcadeMode==="cube"){
  const paired=Math.random()<.07;const count=paired?2:1;
@@ -2025,15 +2037,18 @@ function drawJumpGame(){const canvas=$("jumpCanvas"),ctx=getJumpContext();if(!ca
  if(arcadePortalFlash>0){ctx.fillStyle=`rgba(136,190,255,${Math.min(.2,arcadePortalFlash*.32)})`;ctx.fillRect(0,0,w,h);}
  if(!jumpGameStarted){ctx.fillStyle="rgba(3,8,16,.45)";ctx.fillRect(0,0,w,h);ctx.fillStyle="#e8f2ff";ctx.textAlign="center";ctx.font="950 30px system-ui";ctx.fillText("GEOMETRY RUSH",w/2,h/2-12);ctx.fillStyle="#9fb5d4";ctx.font="700 13px system-ui";ctx.fillText("RANDOM PORTALS · FIVE GAME MODES · ONE RUN",w/2,h/2+18);ctx.textAlign="left";}
 }
-function arcadeEndRun(){stopJumpLoop();jumpGameStarted=false;jumpHighScore=Math.max(jumpHighScore,Math.floor(jumpScoreValue));try{localStorage.setItem(arcadeBestKey(),String(jumpHighScore));}catch{}const score=$("jumpScore"),best=$("jumpBest"),status=$("jumpStatus"),button=$("jumpButton"),hint=$("arcadeCanvasHint");if(score&&score.textContent!==String(Math.floor(jumpScoreValue)))score.textContent=String(Math.floor(jumpScoreValue));if(best)best.textContent=String(jumpHighScore);if(status)status.textContent=`LEVEL FAILED · ${Math.floor(jumpScoreValue)} points · Best ${jumpHighScore}`;if(button)button.textContent="Try again";if(hint){hint.textContent="LEVEL FAILED · CLICK TO RETRY";hint.classList.remove("hidden");}playUiSound("error");drawJumpGame();}
+function arcadeEndRun(){stopJumpLoop();jumpGameStarted=false;jumpHighScore=Math.max(jumpHighScore,Math.floor(jumpScoreValue));try{localStorage.setItem(arcadeBestKey(),String(jumpHighScore));}catch{}const score=$("jumpScore"),best=$("jumpBest"),status=$("jumpStatus"),button=$("jumpButton"),hint=$("arcadeCanvasHint");if(score&&score.textContent!==String(Math.floor(jumpScoreValue)))score.textContent=String(Math.floor(jumpScoreValue));if(best)best.textContent=String(jumpHighScore);if(status)status.textContent=`${t("arcadeFailed")} · ${Math.floor(jumpScoreValue)} · ${t("extraUi14")} ${jumpHighScore}`;if(button)button.textContent=t("arcadeRetry");if(hint){hint.textContent=t("arcadeRetry");hint.classList.remove("hidden");}playUiSound("error");drawJumpGame();}
 function updateJumpGame(timestamp){
  if(!jumpRunning)return;
- const dt=jumpLastTime?Math.min(.02,(timestamp-jumpLastTime)/1000):.016;
- jumpLastTime=timestamp;jumpElapsed+=dt;arcadePortalFlash=Math.max(0,arcadePortalFlash-dt);arcadeGrace=Math.max(0,arcadeGrace-dt);arcadeJumpLock=Math.max(0,arcadeJumpLock-dt);
+ const elapsed=(jumpLastTime?Math.max(0,Math.min(.05,(timestamp-jumpLastTime)/1000)):.016)*(arcadeDoubleSpeed?2:1);
+ jumpLastTime=timestamp;
+ const steps=Math.max(1,Math.ceil(elapsed*120)),dt=elapsed/steps;
+ for(let step=0;step<steps;step++){
+ jumpElapsed+=dt;arcadePortalFlash=Math.max(0,arcadePortalFlash-dt);arcadeGrace=Math.max(0,arcadeGrace-dt);arcadeJumpLock=Math.max(0,arcadeJumpLock-dt);
  const speed=265+Math.min(48,jumpScoreValue*.075);jumpDistance+=speed*dt;jumpScoreValue=jumpDistance/48;arcadeSegmentDistance-=speed*dt;
  if(arcadeMode==="cube"){
   const floor=ARCADE_GROUND-ARCADE_RADIUS;
-  if(jumpPlayerY<floor||jumpVelocity<0){jumpPlayerY+=jumpVelocity*dt+750*dt*dt;jumpVelocity+=1500*dt;cubeRotation+=Math.PI*1500/1130*dt;}
+  if(jumpPlayerY<floor||jumpVelocity<0){const landing=(-jumpVelocity+Math.sqrt(Math.max(0,jumpVelocity*jumpVelocity+3000*(floor-jumpPlayerY))))/1500;const step=Math.min(dt,landing);jumpPlayerY+=jumpVelocity*step+750*step*step;jumpVelocity+=1500*step;cubeRotation+=Math.PI*1500/1130*step;if(step<dt)jumpPlayerY=floor;}
   if(jumpPlayerY>=floor&&jumpVelocity>=0){jumpPlayerY=floor;jumpVelocity=0;cubeRotation=Math.round(cubeRotation/(Math.PI/2))*(Math.PI/2)%(Math.PI*2);}
  }else if(arcadeMode==="ship"){
   jumpVelocity+=(arcadePointerHeld?-1050:760)*dt;jumpVelocity=Math.max(-350,Math.min(350,jumpVelocity));jumpPlayerY+=jumpVelocity*dt;
@@ -2052,8 +2067,9 @@ function updateJumpGame(timestamp){
   jumpSpawnIn=base+Math.random()*.42;
  }
  if(arcadeSegmentDistance<=0)arcadeSwitchMode();
- const score=$("jumpScore");if(score&&score.textContent!==String(Math.floor(jumpScoreValue)))score.textContent=String(Math.floor(jumpScoreValue));
  if(arcadeCollision()){arcadeEndRun();return;}
+ }
+ const score=$("jumpScore");if(score&&score.textContent!==String(Math.floor(jumpScoreValue)))score.textContent=String(Math.floor(jumpScoreValue));
  drawJumpGame();scheduleJumpFrame();
 }
 loadJumpBest();loadArcadeStars();setArcadeHud();drawJumpGame();
@@ -2088,9 +2104,13 @@ function loadMusicEmbed() {
 }
 
 /* Easter egg only. This code is not intended to protect private information. */
+function tapVaultLock(){vaultLockClicks++;const hints=["keeperFire","keeperWater","keeperChallenge","keeperAmethyst"];vaultKeeperKey=vaultLockClicks%5===0?hints[(vaultLockClicks/5-1)%hints.length]:"keeperTap"+(vaultLockClicks%5);$("vaultKeeper").textContent=t(vaultKeeperKey);}
+function renderArcadeBonus(){const b=$("arcadeBonusButton");b.hidden=!challengeUnlocked;b.textContent=t(arcadeDoubleSpeed?"bonusOn":"bonusOff");b.setAttribute("aria-pressed",String(arcadeDoubleSpeed));}
+function toggleArcadeBonus(){if(!challengeUnlocked)return;stopJumpLoop();arcadeDoubleSpeed=!arcadeDoubleSpeed;try{localStorage.setItem("krkorea-arcade-2x",arcadeDoubleSpeed?"1":"0");}catch{}loadJumpBest();resetJumpGame();jumpGameStarted=false;$("jumpButton").textContent=t("jumpStart");$("jumpStatus").textContent=t("jumpReady");renderArcadeBonus();}
 function unlockVault(event) {
   event.preventDefault();
-  const code=$("vaultCode").value.trim().toUpperCase();
+  const code=$("vaultCode").value.trim().toUpperCase().replace(/\s+/g," ");
+  if(code==="THE CHALLENGE"){challengeUnlocked=true;try{localStorage.setItem("krkorea-challenge-unlocked","1");}catch{}$("vaultStatus").textContent=t("bonusUnlocked");$("vaultCode").value="";renderArcadeBonus();playUiSound("success");return code;}
   if(!Object.hasOwn(VAULT_REWARDS,code)){$("vaultStatus").textContent=t("vaultWrong");playUiSound("error");return;}
   const fresh=!vaultCodes.includes(code);if(fresh)vaultCodes.push(code);equipVault(code);vaultUnlocked=true;$("vaultReward").hidden=false;
   $("vaultStatus").textContent=t("vaultAuthNote");
@@ -2353,7 +2373,7 @@ function initialize() {
   renderSpotlights();
   populatePersonalLevelSelect();
   loadJumpBest();
-  jumpPlayerY=JUMP_GROUND-23;
+  jumpPlayerY=ARCADE_GROUND-ARCADE_RADIUS;
   updateSoundLabel();
   updateAuthUi();
   drawJumpGame();
@@ -2794,8 +2814,11 @@ setTimeout(initializeCommunityBackend,0);
 
 Object.assign(I18N.en,{"extraUi0": "Achievements", "extraUi1": "Submit an achievement for review", "extraUi2": "COMMUNITY PROGRESSION", "extraUi3": "Earn milestones, submit proof, and collect KR Orb rewards.", "extraUi4": "Select an achievement", "extraUi5": "Submit for verification", "extraUi6": "Community Admin", "extraUi7": "Pending achievement claims", "extraUi8": "Create an achievement", "extraUi9": "Geometry Rush", "extraUi10": "CURRENT MODE", "extraUi11": "LEVEL FLOW", "extraUi12": "CONTROL", "extraUi13": "SCORE", "extraUi14": "BEST", "extraUi15": "Pause", "extraUi16": "Start level", "extraUi17": "LOCAL RECORD", "extraUi18": "KR ARCADE / RANDOM LEVEL", "extraUi19": "CLICK OR PRESS SPACE TO START", "extraUi20": "Proof URL (YouTube / Google Drive / image link)", "extraUi21": "Additional explanation (optional)", "spotlightToggle": "+ Add New Card", "vaultAmethyst": "Amethyst Cube", "vaultGold": "Golden Cube", "vaultNeon": "Neon Cube", "vaultOcean": "Ocean Background", "vaultVoid": "Void Background", "musicTitle": "BGM Player", "vaultTitle": "The Vault", "spotlightTitle": "Creator Spotlight", "spotlightCopy": "Showcase your channel or community.", "localPreviewOnly": "My Cards", "vaultCopy": "Discover codes and unlock rewards.", "musicCopy": "Choose a track or enter a YouTube URL."});
 Object.assign(I18N.ko,{"extraUi0": "도전과제", "extraUi1": "도전과제 달성 인증", "extraUi2": "도전과제", "extraUi3": "도전과제를 달성하고 KR Orb를 획득하세요.", "extraUi4": "도전과제 선택", "extraUi5": "인증 요청", "extraUi6": "커뮤니티 관리", "extraUi7": "대기 중인 인증 요청", "extraUi8": "도전과제 생성", "extraUi9": "지오메트리 러시", "extraUi10": "현재 모드", "extraUi11": "구간", "extraUi12": "조작법", "extraUi13": "점수", "extraUi14": "최고 점수", "extraUi15": "일시정지", "extraUi16": "게임 시작", "extraUi17": "최고 기록", "extraUi18": "랜덤 모드 아케이드", "extraUi19": "클릭 또는 Space로 시작", "extraUi20": "인증 자료 URL", "extraUi21": "추가 설명 (선택 사항)", "spotlightToggle": "+ 새 카드 추가", "vaultAmethyst": "자수정 큐브", "vaultGold": "황금 큐브", "vaultNeon": "네온 큐브", "vaultOcean": "심해 배경", "vaultVoid": "공허 배경", "musicTitle": "BGM 플레이어", "vaultTitle": "비밀 금고", "spotlightTitle": "창작자 스포트라이트", "spotlightCopy": "채널과 커뮤니티를 소개하세요.", "localPreviewOnly": "내 카드", "vaultCopy": "비밀 코드를 찾아 특별한 보상을 해금하세요.", "musicCopy": "곡을 선택하거나 YouTube 주소를 입력하세요."});
-const priorLanguageVault=setLanguage;setLanguage=function(language){priorLanguageVault(language);renderVaultRewards();};
-renderVaultRewards();
+Object.assign(I18N.en,{"rouletteTitle": "Daily Demon Roulette", "rouletteCopy": "Draw a map and a progress target.", "rouletteTarget": "Target", "spotlightToggle": "+ Add", "vaultFire": "Fire Cube", "vaultWater": "Water Background", "keeperIdle": "Who goes there?", "keeperTap1": "What do you want?", "keeperTap2": "Still here?", "keeperTap3": "Stop knocking.", "keeperTap4": "Fine...", "keeperFire": "Fire in the hole...", "keeperWater": "Water on the hill...", "keeperChallenge": "THE CHALLENGE awaits.", "keeperAmethyst": "A purple gemstone holds the key.", "bonusUnlocked": "2x mode unlocked!", "bonusOn": "2x ON", "bonusOff": "2x OFF", "arcadeCopy": "Survive changing game modes and random portals.", "arcadeRestart": "Restart level", "arcadeResume": "Resume level", "arcadeRetry": "Try again", "arcadeFlow": "Survive the random portals.", "arcadePaused": "Paused", "arcadeFailed": "Level failed", "arcadePortal": "Portal", "arcadeModecube": "Cube", "arcadeModeship": "Ship", "arcadeModewave": "Wave", "arcadeModeufo": "UFO", "arcadeModeflappy": "Flappy", "arcadeControlcube": "Tap / Space", "arcadeControlship": "Hold to rise", "arcadeControlwave": "Hold / Release", "arcadeControlufo": "Tap to hop", "arcadeControlflappy": "Tap to flap"});
+Object.assign(I18N.ko,{"rouletteTitle": "오늘의 데몬 룰렛", "rouletteCopy": "맵과 목표 달성률을 추첨하세요.", "rouletteTarget": "목표", "spotlightToggle": "+ 추가", "vaultFire": "불꽃 큐브", "vaultWater": "심해 배경", "keeperIdle": "거기 누구냐?", "keeperTap1": "무슨 일이지?", "keeperTap2": "아직도 여기 있나?", "keeperTap3": "그만 두드려.", "keeperTap4": "알았다…", "keeperFire": "구멍 속의 불이라…", "keeperWater": "언덕 위로 흐르는 물…", "keeperChallenge": "THE CHALLENGE가 기다린다.", "keeperAmethyst": "보라색 보석이 열쇠라네.", "bonusUnlocked": "2배속 모드 해금!", "bonusOn": "2배속 켜짐", "bonusOff": "2배속 꺼짐", "arcadeCopy": "변화하는 게임 모드와 무작위 포털을 돌파하세요.", "arcadeRestart": "다시 시작", "arcadeResume": "이어 하기", "arcadeRetry": "재도전", "arcadeFlow": "무작위 포털을 돌파하세요.", "arcadePaused": "일시정지", "arcadeFailed": "도전 실패", "arcadePortal": "포털", "arcadeModecube": "큐브", "arcadeModeship": "비행선", "arcadeModewave": "웨이브", "arcadeModeufo": "UFO", "arcadeModeflappy": "플래피", "arcadeControlcube": "클릭 / 스페이스", "arcadeControlship": "길게 눌러 상승", "arcadeControlwave": "누르기 / 떼기", "arcadeControlufo": "클릭하여 점프", "arcadeControlflappy": "클릭하여 비행"});
+const priorLanguageVault=setLanguage;setLanguage=function(language){priorLanguageVault(language);renderVaultRewards();renderDailyRoulette();renderArcadeBonus();setArcadeHud();$("vaultKeeper").textContent=t(vaultKeeperKey);if(jumpRunning)$("jumpButton").textContent=t("arcadeRestart");else if(jumpGameStarted)$("jumpButton").textContent=t("arcadeResume");};
+vaultUnlocked=vaultCodes.length>0;$("vaultReward").hidden=!vaultUnlocked;
+setLanguage(currentLanguage);
 window.addEventListener("pagehide",stopJumpLoop);
 </script>
 
