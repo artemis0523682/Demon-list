@@ -990,6 +990,79 @@ body.light-theme .list-masthead{background:linear-gradient(90deg,#f8fafc 0%,#f8f
 
 </style>
 <script>window.krInitialHash=location.hash;</script>
+<style id="pointer-admin-v8-style">
+#sectionAdmin{--ops-accent:#63dff7;--ops-purple:#a997ff;--ops-muted:var(--muted,#9aacc5);--ops-line:rgba(139,170,218,.19);--ops-surface:rgba(22,36,60,.55);--ops-bg:rgba(5,12,25,.48)}
+#sectionAdmin #hubAdmin{background:none;border:0;box-shadow:none;padding:0;margin:0;max-width:100%}
+#sectionAdmin .ops-shell{display:grid;gap:16px;min-width:0}
+#sectionAdmin .ops-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:24px;border:1px solid var(--ops-line);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(104,90,233,.21),transparent 55%),linear-gradient(130deg,var(--ops-surface),var(--ops-bg));box-shadow:0 16px 45px #0002}
+#sectionAdmin .ops-header h2{margin:2px 0 5px;font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.04em}
+#sectionAdmin .ops-header p{margin:0;color:var(--ops-muted);font-size:.84rem}
+#sectionAdmin .ops-live{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;white-space:nowrap;color:#68dec0}
+#sectionAdmin .ops-live:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+#sectionAdmin .ops-live[data-error="true"]{color:#fbbf74}
+#sectionAdmin .ops-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#sectionAdmin .ops-kpi{position:relative;min-width:0;display:grid;gap:8px;padding:19px 16px;border:1px solid var(--ops-line);border-radius:16px;overflow:hidden;background:linear-gradient(145deg,var(--ops-surface),var(--ops-bg));box-shadow:0 12px 30px #0002}
+#sectionAdmin .ops-kpi:before{content:"";position:absolute;width:85px;height:85px;right:-27px;top:-36px;border-radius:50%;background:var(--tone);filter:blur(27px);opacity:.24;pointer-events:none}
+#sectionAdmin .ops-kpi:nth-child(1){--tone:#4cdcf5}#sectionAdmin .ops-kpi:nth-child(2){--tone:#f9c868}#sectionAdmin .ops-kpi:nth-child(3){--tone:#d69bff}#sectionAdmin .ops-kpi:nth-child(4){--tone:#5de9af}
+#sectionAdmin .ops-kpi-label{font-size:.82rem;color:var(--ops-muted);line-height:1.3;min-height:2.2em}
+#sectionAdmin .ops-kpi strong{font-size:clamp(1.2rem,3.1vw,2.15rem);font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere;color:var(--tone)}
+#sectionAdmin .ops-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--ops-line);border-radius:14px;background:var(--ops-bg)}
+#sectionAdmin .ops-tab{border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;padding:12px 8px;font-size:.81rem;font-weight:700;line-height:1.3;cursor:pointer;min-width:0}
+#sectionAdmin .ops-tab[aria-selected="true"]{background:linear-gradient(140deg,#2f67a64d,#7061c53b);border-color:#6da7fa69;box-shadow:inset 0 1px 0 #fff1;color:inherit}
+#sectionAdmin .ops-content{min-width:0;display:grid;gap:14px;align-content:start}
+#sectionAdmin .ops-panel{display:grid;gap:12px;background:var(--ops-surface);border:1px solid var(--ops-line);border-radius:16px;padding:18px;min-width:0;overflow:hidden}
+#sectionAdmin .ops-panel h3,#sectionAdmin .ops-panel h4{margin:0;letter-spacing:-.02em}
+#sectionAdmin .ops-row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;min-width:0}
+#sectionAdmin .ops-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#sectionAdmin .ops-actions button,#sectionAdmin .ops-actions a,#sectionAdmin .ops-header button{white-space:nowrap;flex-shrink:0;font-size:.78rem;min-height:34px;padding:7px 10px}
+#sectionAdmin .ops-good{color:#63e3b2!important;border-color:#48a98b66!important}
+#sectionAdmin .ops-warn{color:#ffab9f!important;border-color:#f07c6d66!important}
+#sectionAdmin .ops-subtle{font-size:.79rem;color:var(--ops-muted);line-height:1.55;overflow-wrap:anywhere}
+#sectionAdmin .ops-input{width:100%;min-width:0;padding:10px 11px;box-sizing:border-box;border:1px solid var(--ops-line);border-radius:9px;background:var(--ops-bg);color:inherit;font:inherit;font-size:.9rem}
+#sectionAdmin input[type=checkbox].ops-input{width:auto;accent-color:#5b9cfb}#sectionAdmin input[type=color].ops-input{min-height:40px;padding:3px}
+#sectionAdmin .ops-input:focus-visible,#sectionAdmin .ops-tab:focus-visible{outline:2px solid var(--ops-accent);outline-offset:2px}
+#sectionAdmin .ops-field{display:grid;gap:5px;align-content:start;font-size:.79rem;font-weight:600;min-width:0;overflow-wrap:anywhere}
+#sectionAdmin .ops-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sectionAdmin .ops-field-wide{grid-column:1/-1}#sectionAdmin .ops-fields textarea{min-height:82px;resize:vertical}
+#sectionAdmin .ops-list{display:grid;gap:6px;min-width:0}
+#sectionAdmin .ops-scroll-list{max-height:580px;overflow:auto;padding-right:4px;overscroll-behavior:contain}
+#sectionAdmin .ops-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--ops-line);border-radius:11px;background:var(--ops-bg);min-width:0}
+#sectionAdmin .ops-entry[data-selected="true"]{border-color:#64c9fd91;box-shadow:inset 3px 0 #5cccf9}
+#sectionAdmin .ops-entry[data-archived="true"]{opacity:.67}
+#sectionAdmin .ops-labels{display:grid;gap:4px;flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+#sectionAdmin .ops-labels strong{font-size:.92rem}
+#sectionAdmin .ops-badge{font-weight:700;font-size:.71rem;white-space:nowrap;padding:4px 8px;border:1px solid var(--ops-line);border-radius:20px;background:#7788b31c}
+#sectionAdmin .ops-badge[data-role="master"]{color:#ffda88}#sectionAdmin .ops-badge[data-role="admin"]{color:#a9c2ff}
+#sectionAdmin .ops-amount{font-variant-numeric:tabular-nums;font-weight:800;color:#f2c675;white-space:nowrap}
+#sectionAdmin .ops-split{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);align-items:start;gap:14px}
+#sectionAdmin .ops-titlebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+#sectionAdmin .ops-rank{min-width:40px;text-align:center;font-weight:800;color:var(--ops-accent);font-variant-numeric:tabular-nums}
+#sectionAdmin .ops-thumb{width:112px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--ops-line);display:block}
+#sectionAdmin .ops-thumb-small{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--ops-line)}
+#sectionAdmin .ops-queue{display:grid;gap:10px}#sectionAdmin .ops-queue .ops-entry{align-items:flex-start}
+#sectionAdmin .ops-switch-card{display:grid;gap:9px;border:1px solid var(--ops-line);border-radius:13px;padding:17px;background:var(--ops-bg)}
+#sectionAdmin .ops-switch-card strong{font-size:1.16rem}
+#sectionAdmin .ops-pulse{color:#71e9b7;font-weight:800}
+#sectionAdmin .ops-audit{padding:8px 0 8px 14px;border-left:2px solid #7499d65c;display:grid;gap:13px}
+#sectionAdmin .ops-audit-row{position:relative;display:grid;gap:5px;padding:0 0 8px 11px;overflow-wrap:anywhere}
+#sectionAdmin .ops-audit-row:before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#8aabff;border:2px solid #14233c}
+#sectionAdmin .ops-audit-row summary{font-size:.77rem;cursor:pointer;color:var(--ops-muted)}
+#sectionAdmin .ops-audit-row pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.72rem;padding:9px;background:var(--ops-bg);border-radius:8px}
+#sectionAdmin .ops-warning{font-size:.83rem;padding:12px;background:#c78b2516;border:1px solid #e3b25955;border-radius:9px;line-height:1.55;color:inherit}
+#sectionAdmin .ops-status{min-height:1.2em;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+#sectionAdmin .ops-status[data-error="true"]{color:#ffafa0}
+#sectionAdmin .ops-count{font-size:.77rem;color:var(--ops-muted);font-variant-numeric:tabular-nums}
+#sectionAdmin .ops-subtabs{display:flex;flex-wrap:wrap;gap:7px}
+#sectionAdmin .ops-subtabs button{font-size:.8rem;white-space:nowrap}
+#sectionAdmin .ops-legacy-maker{margin:0!important}
+body.light-theme #sectionAdmin,body.light #sectionAdmin,body.light-mode #sectionAdmin,[data-theme="light"] #sectionAdmin{--ops-line:#a5b6d16b;--ops-surface:rgba(255,255,255,.91);--ops-bg:rgba(236,242,250,.82);--ops-muted:#55657e;--ops-accent:#12689b;--ops-purple:#6351a8}
+body.light-theme #sectionAdmin .ops-kpi strong,body.light #sectionAdmin .ops-kpi strong,body.light-mode #sectionAdmin .ops-kpi strong,[data-theme="light"] #sectionAdmin .ops-kpi strong{color:#315b82}
+body.light-theme #sectionAdmin .ops-good,body.light #sectionAdmin .ops-good,body.light-mode #sectionAdmin .ops-good,[data-theme="light"] #sectionAdmin .ops-good{color:#137d5a!important}
+body.light-theme #sectionAdmin .ops-warn,body.light #sectionAdmin .ops-warn,body.light-mode #sectionAdmin .ops-warn,[data-theme="light"] #sectionAdmin .ops-warn{color:#a7332e!important}
+@media(max-width:850px){#sectionAdmin .ops-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#sectionAdmin .ops-split{grid-template-columns:1fr}#sectionAdmin .ops-tabs{display:flex;overflow:auto;scrollbar-width:thin}#sectionAdmin .ops-tab{flex:1 0 auto;white-space:nowrap;padding:12px}#sectionAdmin .ops-panel{padding:14px}}
+@media(max-width:480px){#sectionAdmin .ops-header{padding:15px;flex-wrap:wrap}#sectionAdmin .ops-kpi{padding:12px}#sectionAdmin .ops-fields{grid-template-columns:1fr}#sectionAdmin .ops-kpi-label{font-size:.74rem}#sectionAdmin .ops-kpi strong{font-size:1.3rem}#sectionAdmin .ops-entry{padding:10px}#sectionAdmin .ops-thumb{width:100%;height:auto;max-width:220px}}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -2761,7 +2834,7 @@ initialize();
    Configure the project URL and anon/publishable key below.
    Never expose the service_role key in client-side code.
 ========================================================= */
-const SUPABASE_URL = "https://" + "vybwybrfjemstwaqznap" + ".supabase.co";
+const SUPABASE_URL = "https://vybwybrfjemstwaqznap.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_6Gx8I4zMuB6d5Azn7l6Fsw_f1lcNjh5";
 let supabaseClient = null;
 let communityWallet = { balance: 0 };
@@ -2842,7 +2915,7 @@ async function mergeImportedRecords(imported){if(!currentUser||!Array.isArray(im
 async function importPersonalRecordsFromFile(event){const file=event.target.files&&event.target.files[0];event.target.value="";if(!file||!currentUser)return;try{const payload=JSON.parse(await file.text());const records=normalizeImportedRecords(payload);if(!records){alert(t("importInvalid"));return;}if(!confirm(`${records.length} ${currentLanguage==="ko"?"개 기록을 가져오고 기존 기록과 병합할까요?":"records will be imported and merged with existing records. Continue?"}`))return;const ok=await mergeImportedRecords(records);if(ok)alert(t("importSuccess"));}catch{alert(t("importInvalid"));}}
 function loadWallet(){return {balance:communityWallet.balance||0,lastEarnDate:"",earnLog:[]};}
 function saveWallet(){}
-async function claimDailyOrb(){if(!currentUser){openAuth();return;}const {data,error}=await supabaseClient.rpc("claim_daily_checkin");if(error){$("orbStatus").textContent=error.message;return;}await refreshCommunityData();renderWalletPanel();$("orbStatus").textContent=data?.claimed?"Daily check-in complete: +1 Orb.":"You have already checked in today.";if(data?.dawn_achievement)alert("🏆 Achievement unlocked! Dawn Attendee");}
+async function claimDailyOrb(){if(!currentUser){openAuth();return;}const {data,error}=await supabaseClient.rpc("claim_daily_checkin");if(error){$("orbStatus").textContent=error.message;return;}await refreshCommunityData();renderWalletPanel();$("orbStatus").textContent=data?.claimed?(currentLanguage==="ko"?"출석 완료: +":"Daily check-in complete: +")+Number(data.reward??1)+" Orb.":(currentLanguage==="ko"?"오늘 이미 출석했습니다.":"You have already checked in today.");if(data?.dawn_achievement)alert("🏆 Achievement unlocked! Dawn Attendee");}
 function awardDailyOrb(){return false;}
 function awardGamePersonalBest(source){if(!currentUser||!supabaseClient)return;if(source==="reaction personal best"&&reactionResultTime!==null){supabaseClient.rpc("record_auto_achievement_event",{p_event_key:"reaction_test",p_value:String(reactionResultTime)}).then(async({data,error})=>{if(!error&&data?.unlocked?.length){await refreshCommunityData();alert("🏆 Achievement unlocked! Reaction Test");}});} }
 function renderWalletPanel(){if(!currentUser)return;const balance=$("orbBalance");if(balance)balance.textContent=`${communityWallet.balance||0} ${t("orbUnit")}`;const button=$("dailyOrbButton");if(button){button.disabled=false;button.textContent=t("dailyCheckIn");}const status=$("orbStatus");if(status)status.textContent="";const grid=$("shopGrid");if(grid)grid.textContent=currentLanguage==="ko"?"상점 준비 중":"Shop coming soon";const my=$("shopQueue");if(my)my.textContent=currentLanguage==="ko"?"교환 기능 준비 중":"Redemption coming soon";const org=$("organizerQueue");if(org)org.textContent="";}
@@ -3077,7 +3150,7 @@ async function memberRefresh(){if(!currentUser||!supabaseClient)return;const id=
 async function transact(action,p={}){try{const data=await rpc(action,p);await refreshCommunityData();await memberRefresh();return data;}catch(e){toast(errorText(e),"error");throw e;}}
 function guestEarn(amount,event){guestDay();if(guest.events[event]?.claimed)return false;const grant=Math.min(amount,15-guest.earned);guest.events[event]={value:Math.max(1,guest.events[event]?.value||0),claimed:true};guest.balance+=grant;guest.earned+=grant;saveGuest();renderAll();if(grant)toast("+"+grant+" Orb");if(guest.earned>=15)toast(tr("계정 로그인 시 무제한 적립 및 클라우드 저장","Sign in for unlimited earning and cloud saves."));return !!grant;}
 async function trackEvent(event,value){guestDay();if(!currentUser){const prev=guest.events[event]||{value:0,claimed:false};guest.events[event]={...prev,value:Math.max(prev.value,value)};saveGuest();if(["daily_spin","rhythm","reaction","memory","rush_best"].includes(event)&&value>0)guestEarn(1,event);renderQuests();return;}try{await transact("event",{event,value});}catch{}}
-async function claimQuest(event){if(!currentUser){const q={roulette:3,rush:150,practice:1}[event];if((guest.events[event]?.value||0)<q||guest.events[event]?.claimed)return;guestEarn(2,event);return;}try{await transact("quest",{event});toast("+2 Orb");}catch{}}
+async function claimQuest(event){if(!currentUser){const q={roulette:3,rush:150,practice:1}[event];if((guest.events[event]?.value||0)<q||guest.events[event]?.claimed)return;guestEarn(2,event);return;}try{const award=await transact("quest",{event});toast("+"+Number(award?.reward??2)+" Orb");}catch{}}
 async function purchase(kind,item){if(isOwned(kind,item))return;confirmHub(tr("아이템 해금","Unlock item"),tr(item[1],item[2])+" · "+item[3]+" Orb",async()=>{if(!pub.catalog.some(c=>c.id===catalogKey(kind,item[0])&&c.active!==false&&Number(c.price)===item[3]))throw new Error(tr("상품 정보가 변경되었습니다.","Product changed. Reopen the shop."));if(balance()<item[3])throw new Error(tr("Orb가 부족합니다.","Not enough Orb."));if(!currentUser){if(!guest.owned.includes(catalogKey(kind,item[0]))){guest.balance-=item[3];guest.owned.push(catalogKey(kind,item[0]));saveGuest();renderAll();}}else {const remote=pub.catalog.find(c=>c.id===catalogKey(kind,item[0]));if(!remote||Number(remote.price)!==item[3])throw new Error(tr("최신 상점 SQL을 먼저 적용해 주세요.","Apply the updated shop SQL first."));await transact("buy",{id:catalogKey(kind,item[0])});}toast(tr("해금 완료","Unlocked"));});}
 async function equip(kind,item,slot="primary"){if(!isOwned(kind,item)){purchase(kind,item);return;}if(busy)return;busy=true;try{const next={...avatar(),[kind==="color"?slot:kind]:item[0]};if(skinCatalog[kind])next.profileKind=kind;if(!currentUser){guest.avatar=next;saveGuest();}else {if(kind!=="color"&&!pub.catalog.some(c=>c.id===catalogKey(kind,item[0])))throw new Error(tr("최신 스킨 SQL을 먼저 적용해 주세요.","Apply the updated skin SQL first."));await transact("equip",next);}renderAll();}catch(e){toast(errorText(e),"error");}finally{busy=false;}}
 const navRight=document.querySelector(".nav-right");
@@ -3136,7 +3209,7 @@ function syncRoulette(){if(rouletteScope!==rouletteKey()){rouletteScope=roulette
 function renderRoulette(){syncRoulette();roulettePanel.replaceChildren(el("h2","","Demon Roulette"),el("p","hub-muted",tr("실제 Geometry Dash에서 목표 진행률을 달성한 후 성공을 기록하세요. 자가 보고 게임입니다.","Play the selected map in Geometry Dash and report whether you reached the target. Self-reported challenge.")));if(!LEVELS.length){roulettePanel.append(el("p","hub-muted",tr("서버 레벨 목록 대기 중","Waiting for server levels")));return;}roulette.rank=Math.max(1,Math.min(LEVELS.length,roulette.rank||1));const row=el("div","hub-grid"),level=LEVELS[roulette.rank-1],name=getBaseName(level[0]);const left=el("div","hub-stack");left.append(el("strong","","#"+roulette.rank+" · "+name),el("strong","",roulette.finished?"100% · COMPLETE":roulette.target+"%"),el("span","hub-muted",tr("연속 성공","Win streak")+" · "+roulette.streak));const img=el("img","hub-photo");img.alt=name;img.src=level[5]?YT_IMG_PREFIX+level[5]+"/hqdefault.jpg":buildArtworkDataUrl(name,level[6],roulette.rank);img.onerror=()=>{img.onerror=null;img.src=buildArtworkDataUrl(name,level[6],roulette.rank,true);};row.append(left,img);roulettePanel.append(row);const actions=el("div","hub-row");actions.append(button(tr("레벨 정보","Level intel"),()=>openLevelDetail(name)),button(tr("목표 달성","Success"),()=>{if(roulette.finished)return;roulette.streak++;if(roulette.target===100)roulette.finished=true;else{roulette.target=Math.min(100,roulette.target+1+Math.floor(Math.random()*15));const last=roulette.rank;do{roulette.rank=1+Math.floor(Math.random()*Math.max(1,LEVELS.length));}while(LEVELS.length>1&&roulette.rank===last);}write(rouletteScope,roulette);trackEvent("roulette",roulette.streak);renderRoulette();},"primary-btn"),button(tr("실패 / 다시 시작","Fail / reset"),()=>{roulette=rouletteDefault();write(rouletteScope,roulette);renderRoulette();}));actions.children[1].disabled=roulette.finished;roulettePanel.append(actions);}
 function dailyRank(){const s=day();let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return LEVELS.length?(h>>>0)%LEVELS.length+1:0;}
 function renderPractice(){const rank=dailyRank(),l=LEVELS[rank-1];if(!l){practicePanel.replaceChildren(el("h2","","Daily Practice"),el("p","hub-muted",tr("서버 레벨 목록 대기 중","Waiting for server levels")));return;}const name=getBaseName(l[0]);practicePanel.replaceChildren(el("h2","",tr("오늘의 추천 연습 맵","Daily Practice Banner")));const row=el("div","hub-row");const img=el("img","hub-photo");img.alt=name;img.style.width="150px";img.src=l[5]?YT_IMG_PREFIX+l[5]+"/hqdefault.jpg":buildArtworkDataUrl(name,l[6],rank);img.onerror=()=>{img.onerror=null;img.src=buildArtworkDataUrl(name,l[6],rank,true);};const copy=el("div","hub-stack");copy.append(el("strong","",day()+" KST"),el("strong","","#"+rank+" · "+name),button(tr("오늘의 연습 시작","Open daily practice"),()=>{trackEvent("practice",1);openLevelDetail(name);},"primary-btn"));row.append(img,copy);practicePanel.append(row);}
-function renderQuests(){guestDay();const data=currentUser?member.events||{}:guest.events||{};questPanel.replaceChildren(el("h2","","Daily Quests"),el("p","hub-muted",day()+" KST · "+tr("매일 자정 초기화 · 게임 기록은 자가 보고","Resets at midnight · game results are self-reported")));for(const [id,ko,en,target] of [["roulette","데몬 룰렛 3연승","Demon Roulette: 3 wins",3],["rush","지오메트리 러시 150점","Geometry Rush: 150 score",150],["practice","오늘의 추천 맵 클릭","Open daily practice map",1]]){const state=data[id]||{},n=Math.min(target,+state.value||0),row=el("div","hub-entry");const left=el("div","hub-stack");left.style.flex="1";left.append(el("strong","",tr(ko,en)),gauge("",n,target));const b=button(state.claimed?tr("수령 완료","Claimed"):tr("보상 받기 +2 Orb","Claim +2 Orb"),()=>claimQuest(id),"primary-btn");b.disabled=!!state.claimed||n<target;row.append(left,b);questPanel.append(row);}if(!currentUser&&guest.earned>=15)questPanel.append(authCard(tr("계정 로그인 시 무제한 적립 및 클라우드 저장","Sign in for unlimited earning and cloud storage.")));}
+function renderQuests(){guestDay();const data=currentUser?member.events||{}:guest.events||{};questPanel.replaceChildren(el("h2","","Daily Quests"),el("p","hub-muted",day()+" KST · "+tr("매일 자정 초기화 · 게임 기록은 자가 보고","Resets at midnight · game results are self-reported")));for(const [id,ko,en,target] of [["roulette","데몬 룰렛 3연승","Demon Roulette: 3 wins",3],["rush","지오메트리 러시 150점","Geometry Rush: 150 score",150],["practice","오늘의 추천 맵 클릭","Open daily practice map",1]]){const state=data[id]||{},n=Math.min(target,+state.value||0),row=el("div","hub-entry");const left=el("div","hub-stack");left.style.flex="1";left.append(el("strong","",tr(ko,en)),gauge("",n,target));const b=button(state.claimed?tr("수령 완료","Claimed"):tr("보상 받기 +","Claim +")+(currentUser&&pub.economy?.event_boost?4:2)+" Orb",()=>claimQuest(id),"primary-btn");b.disabled=!!state.claimed||n<target;row.append(left,b);questPanel.append(row);}if(!currentUser&&guest.earned>=15)questPanel.append(authCard(tr("계정 로그인 시 무제한 적립 및 클라우드 저장","Sign in for unlimited earning and cloud storage.")));}
 let rhythmRunning=false,rhythmStart=0,rhythmIndex=0,rhythmScore=0,rhythmCombo=0,rhythmFrame=0,rhythmJudgment="—",rhythmBest=0;
 let orbitPath=[],orbitPhase=null,orbitMisses=0,orbitMaxCombo=0,orbitComboAwarded=false,orbitRunAccount="",orbitUiAccount=currentUser?.id||"guest",orbitComplete=false,orbitCameraX=0,orbitCameraY=0,orbitSeed=1;
 const ORBIT_TILE_COUNT=24,ORBIT_STEP=68,ORBIT_PERFECT_DEG=18,ORBIT_HIT_DEG=38;let orbitZoom=1,orbitRankSession=null;
@@ -3184,15 +3257,15 @@ const previousReaction=handleReactionClick;handleReactionClick=function(){previo
 const previousAward=awardGamePersonalBest;awardGamePersonalBest=function(source){previousAward(source);if(source==="pattern game clear")trackEvent("memory",1);if(source==="reaction personal best")trackEvent("reaction",1);};
 const originalOpenSubmission=openSubmissionModal;openSubmissionModal=function(){if(!currentUser){modal(authCard());return;}if(!LEVELS.length){toast(tr("서버 레벨 목록을 먼저 불러오세요.","Load the server levels first."));return;}originalOpenSubmission();};
 saveRecordSubmission=async function(e){e.preventDefault();if(!currentUser){closeSubmissionModal();modal(authCard());return;}const level=H("submissionLevel").value,rank=getLevelRank(level),progress=+H("submissionProgress").value,video=H("submissionVideo").value.trim(),raw=H("submissionRaw").value.trim();if(rank===null||!Number.isInteger(progress)||progress<60||progress>100||(rank>25&&progress!==100)||!isYouTubeUrl(video)||!isHttpUrl(raw)){H("submissionStatus").textContent=tr("진행률 또는 증빙 링크를 확인하세요.","Check progress and evidence URLs.");return;}if(busy)return;busy=true;try{await transact("submit",{level,progress,video,raw});H("submissionStatus").textContent=tr("심사 요청 완료","Submitted for review");setTimeout(closeSubmissionModal,800);}catch(e){H("submissionStatus").textContent=errorText(e);}finally{busy=false;}};
-const oldSubmissionHistory=renderSubmissionHistory;renderSubmissionHistory=function(){oldSubmissionHistory();if(!currentUser)return;const host=H("submissionHistory");if(member.submissions?.length){host.replaceChildren();for(const q of member.submissions){const row=el("div","hub-entry");row.append(el("strong","",q.level+" · "+q.progress+"%"),el("span","hub-badge",q.status));host.append(row);}}};
+const oldSubmissionHistory=renderSubmissionHistory;renderSubmissionHistory=function(){oldSubmissionHistory();if(!currentUser)return;const host=H("submissionHistory");if(member.submissions?.length){host.replaceChildren();for(const q of member.submissions){const row=el("div","hub-entry");row.append(el("strong","",q.level+" · "+q.progress+"%"),el("span","hub-badge",q.status));if(q.review_note)row.append(el("span","hub-muted",q.review_note));host.append(row);}}};
 function applyLevelOverrides(){for(const l of pub.levels||[]){if(!l.thumbnail||!urlOK(l.thumbnail))continue;const card=cachedCards.find(c=>c.rank===l.rank);const img=card?.el.querySelector("img");if(img&&img.getAttribute("src")!==l.thumbnail){img.src=l.thumbnail;}}}
 const oldRenderList=renderList;renderList=function(){oldRenderList();applyLevelOverrides();};
 const oldDetail=openLevelDetail;openLevelDetail=function(name){oldDetail(name);if(H("levelDetailOverlay").hidden)return;shownLevel=name;const rank=getLevelRank(name),l=pub.levels.find(x=>x.rank===rank)||{},meta=H("levelDetailMeta");const add=(key,value,copy=false)=>{const row=el("div","detail-meta-row");row.append(el("span","",key),el("strong","",value||"—"));if(copy&&value)row.append(button(tr("복사","Copy"),async()=>{await copyText(value);toast("Copied!");}));meta.append(row);};add("Level ID",l.level_id||tr("미등록","Not set"),!!l.level_id);add("Length",l.length||tr("미등록","Not set"));add("100% score",formatPoints(listPointsForRank(rank,100,true))+" pt");add(tr("최소 진행률 점수","Min. progress score"),(rank<=25?"60% · ":"100% · ")+formatPoints(listPointsForRank(rank,rank<=25?60:100,rank>25))+" pt");if(l.description)add(tr("설명","Description"),l.description);if(l.thumbnail&&urlOK(l.thumbnail)){const img=H("levelDetailVisual").querySelector("img");if(img)img.src=l.thumbnail;}
 const realName=levelName(rank-1),rating=pub.ratings?.[realName];let rated=H("hubCommunityRating");if(!rated){rated=el("div","hub-stack");rated.id="hubCommunityRating";H("enjoymentValue").after(rated);}const ratingTitle=el("strong","",tr("커뮤니티 평균 별점","Community rating")+" · "+(rating?rating.average+"/10 ("+rating.count+")":"—"));ratingTitle.id="hubRatingTitle";rated.replaceChildren(ratingTitle);if(!currentUser){H("enjoymentStars").hidden=true;H("enjoymentValue").hidden=true;rated.append(authCard(tr("커뮤니티 평점은 로그인 후 등록 가능합니다.","Sign in to rate this level.")));}else{H("enjoymentStars").hidden=false;H("enjoymentValue").hidden=false;const stars=H("enjoymentStars");const own=Number(member.ratings?.[realName]||0);H("enjoymentValue").textContent=own?own+"/10":"—";for(const [idx,b] of [...stars.children].entries()){b.classList.toggle("selected",idx<own);b.onclick=async()=>{if(busy)return;busy=true;try{await transact("rating",{level:realName,stars:idx+1});await publicRefresh();openLevelDetail(realName);}catch{}finally{busy=false;}};}}};
-const oldRenderWallet=renderWalletPanel;renderWalletPanel=function(){oldRenderWallet();if(!currentUser)return;H("orbBalance").textContent=balance()+" Orb";const note=H("walletHeading").parentElement.querySelector(".wallet-subnote");if(note)note.textContent=tr("서버 KST 출석 · 퀘스트와 게임 보상","Server KST check-in · quests and game rewards");let clock=H("hubCheckClock");if(!clock){clock=el("span","hub-muted");clock.id="hubCheckClock";H("dailyOrbButton").after(clock);}updateClock();const grid=H("shopGrid");grid.replaceChildren();for(const product of SHOP_PRODUCTS){const c=pub.catalog.find(x=>x.id==="snack:"+product.id);const box=el("article","shop-item");const photo=c?.photo;if(photo&&urlOK(photo)){const img=el("img","hub-photo");img.src=photo;img.alt=tr(product.name_ko,product.name_en);img.loading="lazy";img.onerror=()=>{img.replaceWith(el("div","shop-emoji",product.emoji));};const link=el("a","hub-muted",tr("사진 출처","Photo source"));link.href=c.photo_source&&urlOK(c.photo_source)?c.photo_source:photo;link.target="_blank";link.rel="noopener noreferrer";box.append(img,link);}else box.append(el("div","shop-emoji",product.emoji),el("small","hub-muted",tr("실물 사진 미등록","Product photo not configured")));box.append(el("h4","",tr(product.name_ko,product.name_en)),el("span","",""+product.cost+" Orb"),el("small","hub-muted",tr("재고","Stock")+": "+(c?.stock??"—")));const buy=button(tr("교환","Redeem"),()=>confirmHub(tr(product.name_ko,product.name_en),product.cost+" Orb · "+tr("현금결제 없음","No cash payment"),async()=>{await transact("order",{id:"snack:"+product.id});await publicRefresh();renderWalletPanel();}),"primary-btn");buy.disabled=!backendOnline||!c?.stock||balance()<product.cost;box.append(buy);grid.append(box);}const queue=H("shopQueue");queue.replaceChildren();for(const o of member.orders||[]){const p=pub.catalog.find(x=>x.id===o.item);queue.append(el("div","hub-entry",(p?tr(p.name_ko,p.name_en):o.item)+" · "+o.price+" Orb · "+o.status));}if(!member.orders?.length)queue.textContent=tr("교환 요청 없음","No redemption requests");H("organizerQueue").textContent=tr("관리자 탭에서 지급 처리","Fulfilment is available in Admin.");};
+const oldRenderWallet=renderWalletPanel;renderWalletPanel=function(){oldRenderWallet();if(!currentUser)return;H("orbBalance").textContent=balance()+" Orb";const dailyReward=(pub.economy?.event_boost?2:1)*Number(pub.economy?.checkin_multiplier||1);H("dailyOrbButton").textContent=t("dailyCheckIn")+" · +"+dailyReward+" Orb";const note=H("walletHeading").parentElement.querySelector(".wallet-subnote");if(note)note.textContent=tr("서버 KST 출석 · 퀘스트와 게임 보상","Server KST check-in · quests and game rewards");let clock=H("hubCheckClock");if(!clock){clock=el("span","hub-muted");clock.id="hubCheckClock";H("dailyOrbButton").after(clock);}updateClock();const grid=H("shopGrid");grid.replaceChildren();for(const product of SHOP_PRODUCTS){const c=pub.catalog.find(x=>x.id==="snack:"+product.id);const box=el("article","shop-item");const photo=c?.photo;if(photo&&urlOK(photo)){const img=el("img","hub-photo");img.src=photo;img.alt=tr(product.name_ko,product.name_en);img.loading="lazy";img.onerror=()=>{img.replaceWith(el("div","shop-emoji",product.emoji));};const link=el("a","hub-muted",tr("사진 출처","Photo source"));link.href=c.photo_source&&urlOK(c.photo_source)?c.photo_source:photo;link.target="_blank";link.rel="noopener noreferrer";box.append(img,link);}else box.append(el("div","shop-emoji",product.emoji),el("small","hub-muted",tr("실물 사진 미등록","Product photo not configured")));box.append(el("h4","",tr(product.name_ko,product.name_en)),el("span","",""+product.cost+" Orb"),el("small","hub-muted",tr("재고","Stock")+": "+(c?.stock??"—")));const buy=button(tr("교환","Redeem"),()=>confirmHub(tr(product.name_ko,product.name_en),product.cost+" Orb · "+tr("현금결제 없음","No cash payment"),async()=>{await transact("order",{id:"snack:"+product.id});await publicRefresh();renderWalletPanel();}),"primary-btn");if(c?.description)box.append(el("small","hub-muted",c.description));if(c?.delivery_type==="digital")box.append(el("small","hub-muted",tr("디지털 교환 상품","Digital redemption product")));buy.disabled=!backendOnline||!c?.stock||c?.sold_out||balance()<product.cost;box.append(buy);grid.append(box);}const queue=H("shopQueue");queue.replaceChildren();for(const o of member.orders||[]){const p=pub.catalog.find(x=>x.id===o.item);queue.append(el("div","hub-entry",(p?tr(p.name_ko,p.name_en):o.item)+" · "+o.price+" Orb · "+o.status+(o.review_note?" · "+o.review_note:"")));}if(!member.orders?.length)queue.textContent=tr("교환 요청 없음","No redemption requests");H("organizerQueue").textContent=tr("관리자 탭에서 지급 처리","Fulfilment is available in Admin.");};
 function updateClock(){const n=H("hubCheckClock");if(!n)return;const now=new Date(Date.now()+serverOffset),offset=9*3600000,remain=86400000-((now.getTime()+offset)%86400000);const s=Math.floor(remain/1000);n.textContent=(backendOnline?"KST ":"Local KST ")+[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")+" · "+tr("자정까지","until midnight");}
 const originalClaim=claimDailyOrb;claimDailyOrb=async function(){if(!currentUser){modal(authCard());return;}if(busy)return;busy=true;const b=H("dailyOrbButton");b.disabled=true;try{await originalClaim();}finally{busy=false;b.disabled=false;}};
-unlockVault=async function(e){e.preventDefault();if(!currentUser){modal(authCard());return;}if(busy)return;const code=H("vaultCode").value.trim();if(!code)return;busy=true;try{const data=await transact("vault",{code});H("vaultCode").value="";H("vaultStatus").textContent=data?.ok===false?tr("코드가 올바르지 않거나 사용할 수 없습니다.","Invalid or unavailable code."):tr("보상 확인 완료","Reward verified");if(data?.ok!==false){playUiSound("success");pickVaultChallenge();}else playUiSound("error");}catch(e){H("vaultStatus").textContent=errorText(e);}finally{busy=false;}};
+unlockVault=async function(e){e.preventDefault();if(!currentUser){modal(authCard());return;}if(busy)return;const code=H("vaultCode").value.trim();if(!code)return;busy=true;try{const data=await transact("vault",{code});H("vaultCode").value="";H("vaultStatus").textContent=data?.ok===false?(String(data.error||"").includes("claim limit")?tr("선착순 인원이 마감되었습니다.","Claim limit reached."):tr("코드가 올바르지 않거나 사용할 수 없습니다.","Invalid or unavailable code.")):data?.already?tr("이미 사용한 코드입니다.","Code already redeemed."):tr("보상 획득: +","Reward received: +")+Number(data?.reward||0)+" Orb";if(data?.ok!==false){playUiSound("success");pickVaultChallenge();}else playUiSound("error");}catch(e){H("vaultStatus").textContent=errorText(e);}finally{busy=false;}};
 function adminRow(user){const row=el("div","hub-entry");row.dataset.user=user.username.toLowerCase();row.append(el("strong","",user.username),el("span","hub-badge",user.role+" · "+user.balance+" Orb"+(user.banned?" · Banned":"")));const delta=el("input","hub-field");delta.type="number";delta.value="5";delta.style.width="85px";const role=el("select","hub-field");role.style.width="110px";for(const roleName of ["member","admin","master"]){const o=el("option","",roleName);o.value=roleName;role.append(o);}role.value=user.role;row.append(delta,button("Orb ±",()=>adminAction("admin_balance",{user:user.id,delta:Number(delta.value)})),role,button(tr("권한 변경","Set role"),()=>adminAction("admin_role",{user:user.id,role:role.value})),button(user.banned?"Unban":"Ban",()=>adminAction("admin_ban",{user:user.id,banned:!user.banned})));return row;}
 function adminAction(action,p){confirmHub(tr("관리 작업 확인","Confirm admin action"),action,async()=>{await transact(action,p);await publicRefresh();await renderAdminExtra();});}
 async function renderAdminExtra(){adminPanel.replaceChildren(el("h2","","Master Console"));if(!currentUser||!communityIsAdmin)return;try{adminData=await rpc("admin_list");}catch(e){adminPanel.append(el("p","hub-muted",errorText(e)));return;}const filter=el("input","hub-field");filter.type="search";filter.placeholder=tr("유저 검색","Search users");const users=el("div","hub-stack");filter.oninput=()=>{for(const row of users.children)row.hidden=!row.dataset.user.includes(filter.value.toLowerCase());};for(const u of adminData.users||[])users.append(adminRow(u));adminPanel.append(filter,users,el("h3","",tr("공식 기록 심사","Official record review")));for(const q of adminData.submissions||[]){const row=el("div","hub-entry");row.append(el("strong","",q.username+" · "+q.level+" "+q.progress+"%"));for(const [label,url] of [["Video",q.video],["Raw",q.raw]])if(isHttpUrl(url)){const a=el("a","quiet-btn",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";row.append(a);}row.append(button(tr("승인 +5 Orb (100%)","Approve +5 Orb (100%)"),()=>adminAction("admin_review",{id:q.id,approve:true}),"primary-btn"),button(tr("반려","Reject"),()=>adminAction("admin_review",{id:q.id,approve:false})));adminPanel.append(row);}adminPanel.append(el("h3","",tr("상점 주문","Snack orders")));for(const o of adminData.orders||[]){const row=el("div","hub-entry");row.append(el("strong","",o.username+" · "+o.item+" · "+o.price+" Orb"),button(tr("지급 완료","Fulfill"),()=>adminAction("admin_fulfill",{id:o.id}),"primary-btn"));adminPanel.append(row);}await renderContentAdmin();}
@@ -3568,6 +3641,314 @@ async function renderContentAdmin(){
 }
 const originalGuestTrackerV7=renderGuestTracker;
 renderGuestTracker=function(){originalGuestTrackerV7();if(!currentUser&&!LEVELS.length){const form=guestTrack.querySelector("form");if(form){for(const control of form.querySelectorAll("button,input,select"))control.disabled=true;form.after(el("p","hub-muted",tr("서버 레벨을 먼저 불러오세요.","Load server levels first.")));}}};
+
+// POINTER Admin v8. The existing content, game, auth and ranking engines remain intact.
+const ops={tab:"users",content:"levels",queue:"all",data:null,editing:null,draft:false,search:"",userPage:0,productKind:"all",contentSearch:"",vaultVisible:false,loading:false,mutating:false,backup:null,preview:null,stamp:0,account:null};
+const opsTabs=[["users","1. 유저 & 재화","1. Users & Orbs"],["content","2. 데몬 순위·콘텐츠","2. Rankings & content"],["queue","3. 승인 & 상점 큐","3. Review & orders"],["economy","4. 경제 & 이벤트 제어","4. Economy & events"],["audit","5. 감사 로그 & 백업","5. Audit & backup"]];
+const opsContentTabs=[["levels","데몬 리스트","Demon list"],["catalog","상품 관리","Shop products"],["vault","The Vault","The Vault"],["achievements","도전과제 생성","Create achievement"],["community","공지 & 피드","Announcements & feed"]];
+const opsOldClaims=H("adminClaims")?.closest(".panel"),opsAchievementMaker=H("adminAchievementForm")?.closest(".panel");
+if(opsOldClaims)opsOldClaims.hidden=true;
+if(opsAchievementMaker){opsAchievementMaker.hidden=true;opsAchievementMaker.classList.add("ops-legacy-maker");}
+const opsHeading=adminSection.querySelector(".section-heading");if(opsHeading)opsHeading.hidden=true;
+const opsFmt=n=>new Intl.NumberFormat(currentLanguage==="ko"?"ko-KR":"en-US").format(Number(n)||0);
+function opsDate(value){try{return new Intl.DateTimeFormat(currentLanguage==="ko"?"ko-KR":"en-US",{timeZone:"Asia/Seoul",dateStyle:"short",timeStyle:"short"}).format(new Date(value))+" KST";}catch{return "—";}}
+function opsText(ko,en){return tr(ko,en);}
+function opsBtn(label,fn,{danger=false,good=false,primary=false,disabled=false}={}){const b=button(label,fn,primary?"primary-btn":"quiet-btn");if(danger)b.classList.add("ops-warn");if(good)b.classList.add("ops-good");b.disabled=!!disabled;return b;}
+function opsInput(type="text",value="",placeholder=""){const n=el("input","ops-input");n.type=type;n.value=value??"";n.placeholder=placeholder;return n;}
+function opsPanel(title,copy=""){const box=el("section","ops-panel");if(title)box.append(el("h3","",title));if(copy)box.append(el("p","ops-subtle",copy));return box;}
+function opsEntry(title,sub,meta=""){const row=el("article","ops-entry"),labels=el("div","ops-labels");labels.append(el("strong","",String(title||"—")));if(sub)labels.append(el("span","ops-subtle",String(sub)));if(meta)labels.append(el("span","ops-subtle",String(meta)));row.append(labels);return {row,labels};}
+function opsBadge(label,role=""){const n=el("span","ops-badge",label);if(role)n.dataset.role=role;return n;}
+function opsActions(...items){const box=el("div","ops-actions");box.append(...items);return box;}
+function opsSetStatus(message="",failed=false){const n=H("opsStatus");if(n){n.textContent=message;n.dataset.error=String(failed);}}
+function opsEmpty(message){return el("p","ops-subtle",message||tr("등록된 항목이 없습니다.","No entries."));}
+function opsSafeLink(url,label){if(!urlOK(url))return null;const a=el("a","quiet-btn",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;}
+function opsThumb(url,alt,cls="ops-thumb-small"){if(!urlOK(url))return null;const im=el("img",cls);im.src=url;im.alt=alt;im.loading="lazy";im.onerror=()=>im.remove();return im;}
+function opsChangeTab(tab){if(ops.draft&&!confirm(tr("저장하지 않은 변경사항을 버릴까요?","Discard unsaved changes?")))return;ops.tab=tab;ops.draft=false;ops.editing=null;ops.backup=null;ops.preview=null;opsDrawBody();opsUpdateTabs();}
+function opsUpdateTabs(){const bar=H("opsTabs");if(!bar)return;for(const b of bar.children)b.setAttribute("aria-selected",String(b.dataset.tab===ops.tab));}
+function opsBuildShell(){
+ adminPanel.replaceChildren();const shell=el("div","ops-shell"),header=el("header","ops-header"),head=el("div","hub-stack"),tag=el("span","ops-live",tr("서버 연결 대기","Connecting to server"));tag.id="opsLive";
+ head.append(tag,el("h2","",tr("마스터 관리실","Master console")),el("p","",tr("POINTER · 운영진 전용","POINTER · restricted back office")));
+ const right=el("div","hub-stack"),refresh=opsBtn(tr("↻ 새로고침","↻ Refresh"),()=>opsFetch(true));right.append(refresh);header.append(head,right);
+ const kpis=el("div","ops-kpis");kpis.id="opsKpis";
+ for(const [key,ko,en] of [["users","총 가입 유저 수","Registered users"],["orbs","전체 유통 중인 Orb","Orbs in circulation"],["pending","대기 중인 기록·도전과제","Pending evidence"],["levels","등록된 데몬 레벨","Published demon levels"]]){
+  const box=el("div","ops-kpi"),value=el("strong","","—");value.id="opsKpi-"+key;box.append(el("span","ops-kpi-label",tr(ko,en)),value);kpis.append(box);
+ }
+ const tabs=el("div","ops-tabs");tabs.id="opsTabs";tabs.setAttribute("role","tablist");
+ for(const [id,ko,en] of opsTabs){const b=el("button","ops-tab",tr(ko,en));b.type="button";b.dataset.tab=id;b.setAttribute("role","tab");b.onclick=()=>opsChangeTab(id);tabs.append(b);}
+ const status=el("div","ops-status");status.id="opsStatus";status.setAttribute("aria-live","polite");
+ const body=el("div","ops-content");body.id="opsBody";body.setAttribute("role","tabpanel");
+ shell.append(header,kpis,tabs,status,body);adminPanel.append(shell);opsUpdateTabs();
+}
+function opsUpdateKpis(){
+ if(!ops.data)return;for(const [key,val] of Object.entries(ops.data.kpis||{})){const n=H("opsKpi-"+key);if(n)n.textContent=opsFmt(val)+(key==="orbs"?" Orb":"");}
+ const live=H("opsLive");if(live){live.textContent=tr("동기화됨 · ","Synced · ")+opsDate(ops.data.server_time);live.dataset.error="false";}
+}
+let opsChannel=null,opsRevisionTimer=null;
+function opsStopRealtime(){if(opsRevisionTimer)clearTimeout(opsRevisionTimer);opsRevisionTimer=null;if(opsChannel){try{supabaseClient?.removeChannel?.(opsChannel);}catch{}opsChannel=null;}}
+function opsStartRealtime(){if(opsChannel||!supabaseClient||!opsIsAuthorized())return;try{opsChannel=supabaseClient.channel("pointer-ops-"+currentUser.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"kr_hub_ops_revision"},()=>{if(opsRevisionTimer)clearTimeout(opsRevisionTimer);opsRevisionTimer=setTimeout(()=>{opsRevisionTimer=null;if(!ops.mutating)opsFetch();},250);}).subscribe();}catch(e){console.warn("Back-office polling fallback",e);}}
+function opsIsAuthorized(){return !!(currentUser&&communityIsAdmin&&activeView==="admin");}
+async function opsFetch(force=false){
+ if(!opsIsAuthorized()||ops.loading)return;
+ const account=currentUser.id,ticket=++ops.stamp;ops.loading=true;
+ try{
+  const data=await rpc("admin_dashboard");
+  if(!opsIsAuthorized()||currentUser.id!==account||ticket!==ops.stamp)return;
+  if(data?.admin_version!==8)throw new Error(tr("관리실 업데이트 SQL을 먼저 실행하세요.","Run the admin migration SQL first."));
+  const first=!ops.data,changed=JSON.stringify({...data,server_time:null})!==JSON.stringify({...ops.data,server_time:null});ops.data=data;opsUpdateKpis();
+  // Never destroy a user's in-progress form or the restore confirmation.
+  const focused=H("opsBody")?.contains(document.activeElement)&&document.activeElement.matches?.("input,textarea,select");
+  if(first||((changed||force)&&!ops.draft&&!ops.backup&&!focused&&!ops.mutating))opsDrawBody();
+ }catch(e){
+  if(!opsIsAuthorized()||currentUser.id!==account)return;
+  const live=H("opsLive");if(live){live.textContent=tr("연결 확인 필요","Connection needs attention");live.dataset.error="true";}
+  if(!ops.data){const body=H("opsBody");body?.replaceChildren(opsPanel(tr("관리실 연결 실패","Admin connection failed"),tr("Supabase SQL Editor에서 POINTER-admin-migration.sql 전체를 실행한 후 다시 시도하세요.","Run POINTER-admin-migration.sql in Supabase SQL Editor, then retry.")),opsBtn(tr("다시 연결","Retry"),()=>opsFetch(true)));}opsSetStatus(errorText(e),true);
+ }finally{ops.loading=false;}
+}
+async function opsMutate(action,p={},message=tr("변경사항이 저장되었습니다.","Changes saved.")){
+ if(ops.mutating||!opsIsAuthorized())return false;
+ const account=currentUser.id;ops.stamp++;ops.mutating=true;opsSetStatus(tr("서버 처리 중…","Saving to server…"));
+ try{
+  const response=await rpc(action,p);
+  if(!opsIsAuthorized()||currentUser.id!==account)return false;
+  // Read the server's actual state; do not invent local balances or ranks.
+  if(action!=="admin_restore_preview"){
+   try{await refreshCommunityData();await memberRefresh();await publicRefresh();}catch(e){console.warn("Refresh:",e);}
+   if(!opsIsAuthorized()||currentUser.id!==account)return false;ops.draft=false;if(action==="admin_restore"){ops.backup=null;ops.preview=null;}
+   ops.data=await rpc("admin_dashboard");opsUpdateKpis();opsDrawBody();opsSetStatus(message);toast(message);
+  }
+  return response||true;
+ }catch(e){if(opsIsAuthorized()){opsSetStatus(errorText(e),true);toast(errorText(e),"error");}return false;}
+ finally{ops.mutating=false;}
+}
+function opsDrawBody(){
+ const body=H("opsBody");if(!body||!ops.data)return;
+ body.replaceChildren();
+ if(ops.tab==="users")opsDrawUsers(body);
+ else if(ops.tab==="content")opsDrawContent(body);
+ else if(ops.tab==="queue")opsDrawQueue(body);
+ else if(ops.tab==="economy")opsDrawEconomy(body);
+ else if(ops.tab==="audit")opsDrawAudit(body);
+}
+function opsDrawUsers(host){
+ const data=ops.data,all=data.users||[],master=data.master;
+ const box=opsPanel(tr("유저 & 재화","Users & currency"),tr("닉네임 또는 이메일로 검색하고 서버 지갑을 직접 관리하세요.","Search by nickname or email and manage server wallets."));
+ const toolbar=el("div","ops-row"),search=opsInput("search",ops.search,tr("닉네임 또는 이메일 검색","Search username or email"));search.style.flex="1 1 220px";const count=el("span","ops-count");toolbar.append(search,count);
+ const list=el("div","ops-list"),pager=el("div","ops-row");
+ function update(){
+  const q=ops.search.trim().toLowerCase(),found=all.filter(x=>((x.username||"")+" "+(x.email||"")).toLowerCase().includes(q)),pageSize=24,pages=Math.max(1,Math.ceil(found.length/pageSize));ops.userPage=Math.max(0,Math.min(pages-1,ops.userPage));
+  count.textContent=opsFmt(found.length)+" / "+opsFmt(all.length);list.replaceChildren();
+  for(const u of found.slice(ops.userPage*pageSize,(ops.userPage+1)*pageSize)){
+   const own=u.id===currentUser?.id,protectedRole=u.role==="master",canControl=master&&!own&&!protectedRole,canBalance=!protectedRole||own;
+   const {row,labels}=opsEntry(u.username,u.email||"—",opsDate(u.created_at));const mark=el("div","ops-actions");mark.append(opsBadge(u.role.toUpperCase(),u.role));if(u.banned)mark.append(opsBadge("BANNED"));if(u.reset_ready)mark.append(opsBadge(tr("출석 재활성","Check-in enabled")));labels.append(mark);
+   const amount=el("strong","ops-amount",opsFmt(u.balance)+" Orb");row.append(amount);
+   const actions=opsActions(
+    opsBtn("+10 Orb",()=>opsMutate("admin_balance",{user:u.id,delta:10}),{good:true,disabled:!canBalance}),
+    opsBtn("+100 Orb",()=>opsMutate("admin_balance",{user:u.id,delta:100}),{good:true,disabled:!canBalance}),
+    opsBtn("−50 Orb",()=>opsMutate("admin_balance",{user:u.id,delta:-50}),{danger:true,disabled:!canBalance}),
+    opsBtn(u.role==="admin"?tr("Admin 해제","Remove Admin"):tr("Admin 임명","Appoint Admin"),()=>opsMutate("admin_role",{user:u.id,role:u.role==="admin"?"member":"admin"}),{disabled:!canControl}),
+    opsBtn(u.banned?tr("정지 해제","Unban"):tr("계정 정지","Ban"),()=>opsMutate("admin_ban",{user:u.id,banned:!u.banned}),{danger:!u.banned,disabled:!canControl}),
+    opsBtn(tr("오늘 출석 초기화","Reset today's check-in"),()=>opsMutate("admin_checkin_reset",{user:u.id}),{disabled:!master||u.reset_ready}));
+   row.append(actions);list.append(row);
+  }
+  if(!found.length)list.append(opsEmpty(tr("검색 결과가 없습니다.","No matching users.")));
+  pager.replaceChildren(opsBtn("‹",()=>{ops.userPage--;update();},{disabled:ops.userPage===0}),el("span","ops-count",String(ops.userPage+1)+" / "+pages),opsBtn("›",()=>{ops.userPage++;update();},{disabled:ops.userPage>=pages-1}));
+ }
+ search.oninput=()=>{ops.search=search.value;ops.userPage=0;update();};box.append(toolbar,list,pager);host.append(box);
+ if(!master)box.append(el("div","ops-warning",tr("권한 변경·정지·출석 초기화는 마스터 전용입니다.","Role changes, bans and check-in resets require Master access.")));update();
+}
+function opsDrawContent(host){
+ const tabs=el("div","ops-subtabs");for(const [id,ko,en] of opsContentTabs)tabs.append(opsBtn(tr(ko,en),()=>{if(ops.draft&&!confirm(tr("저장하지 않은 변경사항을 버릴까요?","Discard unsaved changes?")))return;ops.content=id;ops.editing=null;ops.draft=false;ops.contentSearch="";opsDrawBody();},{primary:ops.content===id}));
+ host.append(tabs);
+ if(ops.content==="levels")opsDrawLevels(host);
+ else if(ops.content==="catalog")opsDrawCatalog(host);
+ else if(ops.content==="vault")opsDrawVault(host);
+ else if(ops.content==="achievements"){
+  if(opsAchievementMaker){opsAchievementMaker.hidden=false;host.append(opsAchievementMaker);const f=H("adminAchievementForm");if(f){f.oninput=()=>{ops.draft=true;};for(const b of f.querySelectorAll("button[type=submit]"))b.disabled=!ops.data.master;}}
+ }else opsDrawCommunity(host);
+}
+function opsFields(form){
+ const wrap=el("div","ops-fields");form.append(wrap);const map=Object.create(null);
+ function field(key,label,type="text",value="",opts={}){
+  const labelNode=el("label","ops-field",label);if(opts.wide)labelNode.classList.add("ops-field-wide");
+  let input;if(type==="select"){input=el("select","ops-input");for(const opt of opts.options||[]){const [v,txt]=Array.isArray(opt)?opt:[opt,opt],o=el("option","",String(txt));o.value=v;input.append(o);}input.value=value??"";}
+  else if(type==="textarea"){input=el("textarea","ops-input");input.value=value??"";}
+  else{input=opsInput(type,value,opts.placeholder||"");if(type==="checkbox")input.checked=!!value;}
+  if(opts.required)input.required=true;if(opts.min!==undefined)input.min=String(opts.min);if(opts.max!==undefined)input.max=String(opts.max);if(opts.step!==undefined)input.step=String(opts.step);if(opts.maxLength)input.maxLength=opts.maxLength;if(opts.readOnly)input.readOnly=true;if(opts.disabled)input.disabled=true;
+  labelNode.append(input);wrap.append(labelNode);map[key]=input;return input;
+ }
+ form.addEventListener("input",()=>{ops.draft=true;});
+ return {field,map,wrap,values(){return Object.fromEntries(Object.entries(map).map(([k,i])=>[k,i.type==="checkbox"?i.checked:i.value]));}};
+}
+function opsEditor(title,subtitle){const box=opsPanel(title,subtitle),form=el("form","hub-stack");box.append(form);const fields=opsFields(form);return {box,form,...fields};}
+function opsSubmit(form,label,fn){
+ const b=el("button","primary-btn",label);b.type="submit";form.append(b);form.onsubmit=async e=>{e.preventDefault();if(ops.mutating)return;b.disabled=true;try{await fn();}finally{if(b.isConnected)b.disabled=false;}};return b;
+}
+function opsEdit(id){if(ops.draft&&!confirm(tr("저장하지 않은 변경사항을 버릴까요?","Discard unsaved changes?")))return;ops.editing=id;ops.draft=false;opsDrawBody();}
+function opsDrawLevels(host){
+ const rows=ops.data.levels||[],active=rows.filter(r=>r.active!==false),selected=rows.find(r=>String(r.rank)===String(ops.editing))||null,split=el("div","ops-split"),left=opsPanel(tr("데몬 순위 목록","Demon ranking"),tr("▲ / ▼ 버튼은 고유 ID를 유지하며 표시 순위와 포인트를 즉시 갱신합니다.","Move levels without changing their stable IDs; rank and points recalculate."));
+ const search=opsInput("search",ops.contentSearch,tr("레벨 검색","Find level")),list=el("div","ops-list ops-scroll-list");left.append(opsActions(opsBtn(tr("+ 새 데몬 추가","+ Add demon"),()=>opsEdit(null),{primary:true}),el("span","ops-count",opsFmt(active.length)+" "+tr("활성","active"))),search,list);
+ function drawList(){
+  list.replaceChildren();const q=ops.contentSearch.toLowerCase();
+  for(const r of rows.filter(x=>(x.name||"").toLowerCase().includes(q))){
+   const rank=r.list_rank,{row,labels}=opsEntry(r.name,r.publisher||"—",r.difficulty==null?"—":tr("난이도 ","Difficulty ")+r.difficulty);
+   const badge=el("span","ops-rank",r.active===false?"—":"#"+rank);row.prepend(badge);if(rank)labels.append(el("span","ops-subtle",formatPoints(listPointsForRank(rank,100,true))+" pt"));
+   row.dataset.selected=String(String(ops.editing)===String(r.rank));row.dataset.archived=String(r.active===false);
+   row.append(opsActions(opsBtn("▲",()=>opsMutate("admin_level_move",{id:r.rank,direction:-1}),{disabled:r.active===false||rank<=1}),opsBtn("▼",()=>opsMutate("admin_level_move",{id:r.rank,direction:1}),{disabled:r.active===false||rank>=active.length}),opsBtn(tr("편집","Edit"),()=>opsEdit(r.rank)),opsBtn(r.active===false?tr("복구","Restore"):tr("보관","Archive"),()=>opsMutate(r.active===false?"admin_level_restore":"admin_level_archive",{id:r.rank}),{danger:r.active!==false})));
+   list.append(row);
+  }if(!list.children.length)list.append(opsEmpty());
+ }
+ search.oninput=()=>{ops.contentSearch=search.value;drawList();};drawList();
+ const e=opsEditor(selected?tr("레벨 정보 수정","Edit demon"):tr("새 데몬 등록","New demon"),selected?selected.name:tr("순위를 지정하면 해당 위치에 삽입됩니다.","Choose the exact insertion position."));
+ const {field,form}=e;
+ field("name",tr("레벨명","Name"),"text",selected?.name||"",{required:true,maxLength:120});
+ field("sort_order",tr("표시 순위","List rank"),"number",selected?.list_rank??selected?.sort_order??active.length+1,{required:true,min:1,max:Math.max(1,active.length+(selected?.active!==false&&selected?0:1)),step:1});
+ field("difficulty",tr("난이도 수치","Difficulty"),"number",selected?.difficulty??"",{min:0,max:100,step:"0.001"});
+ field("publisher",tr("제작자","Creator"),"text",selected?.publisher||"");field("verifier",tr("검증자","Verifier"),"text",selected?.verifier||"");
+ field("level_id","Level ID","text",selected?.level_id||"");field("youtube_url",tr("유튜브 링크 또는 영상 ID","YouTube link or video ID"),"text",selected?.youtube_id?"https://www.youtube.com/watch?v="+selected.youtube_id:"");
+ field("tag","Tag","text",selected?.tag||"");field("first_victor","First victor","text",selected?.first_victor||"");field("length","Length","text",selected?.length||"");field("theme","Artwork theme","select",selected?.theme||"crystal",{options:[...new Set(["crystal","amethyst","water","fire","space","quartz","troll","dark","neon","wave","red","green","purple","blue","gold","ice","default",selected?.theme||"crystal"])]});
+ field("thumbnail",tr("썸네일 URL","Thumbnail URL"),"url",selected?.thumbnail||"",{wide:true});field("music_url","BGM URL","url",selected?.music_url||"",{wide:true});
+ field("description",tr("설명","Description"),"textarea",selected?.description||"",{wide:true});field("practice",tr("추천 연습 구간","Practice segment"),"textarea",selected?.practice||"",{wide:true});
+ field("skills","Skills (Wave, Ship, Timing, Speed, Memory)","text",(selected?.skills||[]).join(", "),{wide:true});field("rated_plus","Rated+","checkbox",selected?.rated_plus||false);
+ opsSubmit(form,selected?tr("수정 저장","Save level"):tr("데몬 등록","Add demon"),async()=>{const p=e.values();const raw=p.youtube_url.trim(),id=raw?(/^[A-Za-z0-9_-]{11}$/.test(raw)?raw:extractYouTubeId(raw)):"";if(raw&&!id){opsSetStatus(tr("유효한 유튜브 링크를 입력하세요.","Enter a valid YouTube link."),true);return;}delete p.youtube_url;p.youtube_id=id;p.id=selected?.rank??null;p.sort_order=Number(p.sort_order);p.difficulty=p.difficulty===""?null:Number(p.difficulty);p.skills=p.skills.split(",").map(x=>x.trim()).filter(x=>["Wave","Ship","Timing","Speed","Memory"].includes(x));if(await opsMutate("admin_level_upsert",p)){ops.editing=null;opsDrawBody();}});
+ split.append(left,e.box);host.append(split);
+}
+function opsDrawCatalog(host){
+ const rows=ops.data.catalog||[],kinds=["snack","icon","ship","wave","ball","ufo","character","color","effect","aura"],selected=rows.find(x=>x.id===ops.editing)||null,split=el("div","ops-split");
+ const left=opsPanel(tr("상점 상품","Shop products"),tr("실물·디지털 교환품과 기존 외형/컬러 상품을 관리합니다.","Manage physical and digital redemption products plus existing cosmetics."));
+ const filter=el("select","ops-input");for(const k of ["all",...kinds]){const o=el("option","",k==="all"?tr("모든 상품","All products"):k==="snack"?tr("교환 상품 (실물/디지털)","Redeemable goods"):k);o.value=k;filter.append(o);}filter.value=ops.productKind;filter.onchange=()=>{ops.productKind=filter.value;drawList();};
+ const search=opsInput("search",ops.contentSearch,tr("상품 검색","Find product")),list=el("div","ops-list ops-scroll-list");left.append(opsActions(opsBtn(tr("+ 새 상품","+ Add product"),()=>opsEdit(null),{primary:true})),filter,search,list);
+ function drawList(){list.replaceChildren();const q=ops.contentSearch.toLowerCase();for(const c of rows.filter(x=>(ops.productKind==="all"||x.kind===ops.productKind)&&((x.name_ko||"")+" "+(x.name_en||"")+" "+x.id).toLowerCase().includes(q))){
+  const {row,labels}=opsEntry(currentLanguage==="ko"?c.name_ko||c.id:c.name_en||c.id,c.id,c.kind==="snack"?tr("재고 ","Stock ")+opsFmt(c.stock)+" · "+(c.delivery_type==="digital"?tr("디지털","Digital"):tr("실물","Physical")):c.kind);
+  const thumb=opsThumb(c.photo,c.name_en||c.id);if(thumb)row.prepend(thumb);row.dataset.selected=String(c.id===ops.editing);row.dataset.archived=String(c.active===false);
+  labels.append(el("strong","ops-amount",opsFmt(c.price)+" Orb"));if(c.sold_out||c.kind==="snack"&&!c.stock)labels.append(opsBadge(tr("품절","Sold out")));
+  const actions=opsActions(opsBtn(tr("편집","Edit"),()=>opsEdit(c.id)));
+  if(c.kind==="snack")actions.append(opsBtn(c.sold_out?tr("판매 재개","Resume sales"):tr("품절 처리","Mark sold out"),()=>opsMutate("admin_catalog_sold_out",{id:c.id,sold_out:!c.sold_out}),{danger:!c.sold_out}));
+  actions.append(opsBtn(c.active===false?tr("복구","Restore"):tr("보관","Archive"),()=>opsMutate(c.active===false?"admin_catalog_restore":"admin_catalog_archive",{id:c.id}),{danger:c.active!==false,disabled:["icon:classic","ship:dart","wave:pulse","ball:orbit","ufo:saucer","effect:burst","color:cyan","color:purple"].includes(c.id)}));
+  row.append(actions);list.append(row);
+ }if(!list.children.length)list.append(opsEmpty());}
+ search.oninput=()=>{ops.contentSearch=search.value;drawList();};drawList();
+ const e=opsEditor(selected?tr("상품 정보 수정","Edit product"):tr("새 상품 등록","New product"),tr("실물 및 디지털 교환품은 snack 분류에 등록합니다.","Use the redeemable goods category for both physical and digital products."));const {field,form}=e;
+ const kind=field("kind",tr("분류","Category"),"select",selected?.kind||"snack",{options:kinds.map(k=>[k,k==="snack"?tr("교환 상품 (snack)","Redeemable goods (snack)"):k]),disabled:!!selected});
+ const id=field("id",tr("상품 ID (영문)","Product ID (slug)"),"text",selected?.id||"",{required:true,readOnly:!!selected,placeholder:"snack:new-item"});
+ field("name_ko",tr("상품명 (한국어)","Product name (Korean)"),"text",selected?.name_ko||"",{required:true,maxLength:100});field("name_en",tr("상품명 (영문)","Product name (English)"),"text",selected?.name_en||"",{required:true,maxLength:100});
+ field("price","Orb","number",selected?.price??0,{required:true,min:0,max:1000000,step:1});const stock=field("stock",tr("재고","Stock"),"number",selected?.stock??0,{min:0,max:1000000,step:1});
+ const delivery=field("delivery_type",tr("교환 방식","Delivery"),"select",selected?.delivery_type||"physical",{options:[["physical",tr("실물","Physical")],["digital",tr("디지털","Digital")]]});
+ field("emoji","Emoji","text",selected?.emoji||"🎁",{maxLength:20});field("photo",tr("이미지 URL","Image URL"),"url",selected?.photo||"",{wide:true});field("photo_source",tr("이미지 출처 URL","Image source URL"),"url",selected?.photo_source||"",{wide:true});field("description",tr("상품 설명","Description"),"textarea",selected?.description||"",{wide:true,maxLength:2000});
+ const color=field("color_hex",tr("컬러 HEX","Color HEX"),"color",selected?.color_hex||"#59b9ff");
+ const art=field("asset_key",tr("기존 외형 원본","Artwork asset"),"select",selected?.asset_key||"",{options:[]});
+ function changeKind(){const k=kind.value;stock.disabled=k!=="snack";delivery.disabled=k!=="snack";color.disabled=k!=="color";art.disabled=!["icon","ship","wave","ball","ufo","character","effect","aura"].includes(k);let keys=k==="effect"?["burst","shards","rings","pixel","comet","nova"]:k==="aura"?["rgb"]:Object.keys(artworkCatalog[k]||{});art.replaceChildren();for(const v of ["",...keys]){const op=el("option","",v||tr("기본 외형","Default artwork"));op.value=v;art.append(op);}art.value=selected?.asset_key||"";id.placeholder=k+":new-item";}
+ kind.onchange=changeKind;changeKind();
+ opsSubmit(form,selected?tr("상품 저장","Save product"):tr("상품 등록","Add product"),async()=>{const p=e.values();p.id=p.id.toLowerCase().trim();if(!p.id.includes(":"))p.id=p.kind+":"+p.id;p.price=Number(p.price);p.stock=p.kind==="snack"?Number(p.stock):null;if(p.kind!=="color")p.color_hex=null;if(p.kind!=="snack")p.delivery_type=selected?.delivery_type||"physical";if(await opsMutate("admin_catalog_upsert",p)){ops.editing=null;opsDrawBody();}});
+ split.append(left,e.box);host.append(split);
+}
+function opsDrawVault(host){
+ const rows=ops.data.vault||[],selected=rows.find(x=>x.id===ops.editing)||null,split=el("div","ops-split"),left=opsPanel(tr("활성 Vault 코드","Vault codes"),tr("정답은 관리자에게만 제공됩니다. 선착순 인원은 서버에서 원자적으로 검사됩니다.","Codes are private to admins. Claim limits are enforced atomically."));
+ const list=el("div","ops-list ops-scroll-list");
+ left.append(opsActions(opsBtn(tr("+ 새 코드","+ New code"),()=>opsEdit(null),{primary:true}),opsBtn(ops.vaultVisible?tr("코드 숨기기","Hide codes"):tr("코드 표시","Show codes"),()=>{ops.vaultVisible=!ops.vaultVisible;drawList();})),list);
+ function drawList(){list.replaceChildren();for(const v of rows){const count=Number(v.claimed_count||0),limit=v.max_claims==null?"∞":opsFmt(v.max_claims),{row,labels}=opsEntry(ops.vaultVisible?v.code:"••••••••",tr(v.label_ko||"",v.label_en||"")+" · "+opsFmt(v.reward)+" Orb",tr("사용 ","Claims ")+opsFmt(count)+" / "+limit);row.dataset.archived=String(v.active===false);row.dataset.selected=String(v.id===ops.editing);labels.append(opsBadge(v.active===false?tr("보관됨","Archived"):v.max_claims!==null&&count>=v.max_claims?tr("마감","Exhausted"):tr("활성","Active")));
+ const actions=opsActions(opsBtn(tr("편집","Edit"),()=>opsEdit(v.id)),opsBtn(v.active===false?tr("복구","Restore"):tr("삭제(보관)","Delete (archive)"),()=>opsMutate(v.active===false?"admin_vault_restore":"admin_vault_archive",{id:v.id}),{danger:v.active!==false}));if(ops.vaultVisible)actions.prepend(opsBtn(tr("복사","Copy"),async()=>{await copyText(v.code);toast("Copied!");}));row.append(actions);list.append(row);}if(!rows.length)list.append(opsEmpty());}drawList();
+ const e=opsEditor(selected?tr("Vault 코드 수정","Edit Vault code"):tr("Vault 코드 발급","Issue Vault code"),tr("코드명, 지급 Orb와 선착순 인원을 지정하세요. 빈 인원 제한은 무제한입니다.","Set code, Orb reward and maximum claimants. Leave the limit blank for unlimited claims."));
+ const {field,form}=e,code=field("code",tr("비밀 코드명","Secret code"),"password",selected?.code||"",{required:true,maxLength:80,wide:true});code.autocomplete="off";
+ e.wrap.append(opsActions(opsBtn(tr("랜덤 코드 생성","Generate random code"),()=>{const bytes=new Uint8Array(9);crypto.getRandomValues(bytes);const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";code.value="P-"+Array.from(bytes,b=>chars[b%chars.length]).join("");code.type="text";ops.draft=true;}),opsBtn(tr("표시/숨기기","Show / hide"),()=>{code.type=code.type==="password"?"text":"password";})));
+ field("reward","Orb","number",selected?.reward??5,{required:true,min:0,max:5000,step:1});field("max_claims",tr("최대 선착순 인원 (빈칸=무제한)","Maximum claims (blank=unlimited)"),"number",selected?.max_claims??"",{min:1,max:1000000,step:1});
+ field("reward_type",tr("보상 유형","Reward type"),"select",selected?.reward_type||"orb",{options:["orb","skin","theme","challenge"]});
+ field("color",tr("테마/스킨 색상","Theme / skin color"),"color",selected?.color||"#FFFFFF");field("label_ko",tr("보상 한국어 이름","Korean reward label"),"text",selected?.label_ko||"Vault 보상",{required:true,maxLength:100});field("label_en",tr("보상 영어 이름","English reward label"),"text",selected?.label_en||"Vault reward",{required:true,maxLength:100});
+ opsSubmit(form,selected?tr("코드 저장","Save code"):tr("코드 발급","Issue code"),async()=>{const p=e.values();p.id=selected?.id??null;p.reward=Number(p.reward);p.max_claims=p.max_claims===""?null:Number(p.max_claims);if(await opsMutate("admin_vault_upsert",p)){ops.editing=null;opsDrawBody();}});
+ split.append(left,e.box);host.append(split);
+}
+function opsDrawCommunity(host){
+ const announcement=opsPanel(tr("서버 공지","Announcement"));const form=el("form","hub-stack"),note=el("textarea","ops-input");note.maxLength=1000;note.rows=4;note.value=pub.announcement||"";note.oninput=()=>{ops.draft=true;};form.append(note);opsSubmit(form,tr("공지 저장","Save announcement"),()=>opsMutate("admin_announcement",{body:note.value}));announcement.append(form);host.append(announcement);
+ const feed=opsPanel(tr("실시간 피드 관리","Live feed moderation"));for(const f of (pub.feed||[]).slice(0,50)){const {row}=opsEntry(f.username,f.body,opsDate(f.created_at));row.append(opsBtn(tr("삭제","Delete"),()=>opsMutate("admin_feed_delete",{id:f.id}),{danger:true}));feed.append(row);}if(!(pub.feed||[]).length)feed.append(opsEmpty());host.append(feed);
+}
+function opsReject(action,id,title){
+ const box=el("div","hub-stack");box.append(el("h3","",tr("반려 사유 입력","Rejection reason")),el("p","hub-muted",title));
+ const reason=el("textarea","hub-field");reason.placeholder=tr("반려 사유 (필수)","Reason required");reason.maxLength=500;reason.rows=4;box.append(reason);
+ const reject=opsBtn(tr("반려 확정","Reject request"),async()=>{const text=reason.value.trim();if(!text){reason.focus();return;}reject.disabled=true;try{if(await opsMutate(action,{id,approve:false,reason:text},tr("요청을 반려했습니다.","Request rejected.")))closeHubModal();}finally{reject.disabled=false;}},{danger:true});
+ box.append(opsActions(reject,opsBtn(tr("취소","Cancel"),closeHubModal)));modal(box);reason.focus();
+}
+function opsEvidence(row,url,raw){
+ const id=extractYouTubeId(url||"");
+ if(id){const a=opsSafeLink("https://www.youtube.com/watch?v="+id,tr("YouTube 영상 보기 ↗","Watch YouTube ↗")),thumb=opsThumb("https://i.ytimg.com/vi/"+id+"/hqdefault.jpg","YouTube evidence","ops-thumb");if(a&&thumb){a.replaceChildren(thumb);a.title=tr("YouTube 영상 미리보기","YouTube preview link");a.style.padding="0";row.prepend(a);}}
+ const links=opsActions();const proof=opsSafeLink(url,tr("영상 / 증빙 링크 ↗","Evidence ↗")),rawLink=opsSafeLink(raw,tr("원본 영상 ↗","Raw evidence ↗"));if(proof)links.append(proof);if(rawLink)links.append(rawLink);if(links.children.length)row.append(links);
+}
+function opsDrawQueue(host){
+ const groups=[["records",tr("클리어 기록","Clear records"),ops.data.submissions||[]],["achievements",tr("도전과제 인증","Achievement verification"),ops.data.achievements||[]],["orders",tr("상점 주문","Shop orders"),ops.data.orders||[]]];
+ const tabs=el("div","ops-subtabs");for(const [id,label,list] of [["all",tr("전체","All"),groups.flatMap(g=>g[2])],...groups])tabs.append(opsBtn(label+" · "+opsFmt(list.length),()=>{ops.queue=id;opsDrawBody();},{primary:ops.queue===id}));host.append(tabs);
+ for(const [kind,title,rows] of groups){if(ops.queue!=="all"&&ops.queue!==kind)continue;const box=opsPanel(title+" · "+opsFmt(rows.length));if(!rows.length)box.append(opsEmpty(tr("대기 요청이 없습니다.","No pending requests.")));
+  for(const q of rows){
+   const name=q.username||"Player",description=kind==="records"?q.level+" · "+q.progress+"%":kind==="achievements"?q.title:q.product||q.item,rowInfo=opsEntry(name,description,opsDate(q.created_at)),row=rowInfo.row,labels=rowInfo.labels;
+   if(kind==="records"){opsEvidence(row,q.video,q.raw);labels.append(opsBadge(q.progress===100?"+5 Orb · "+tr("첫 공식 클리어","First official clear"):tr("진행 기록","Progress record")));}
+   else if(kind==="achievements"){opsEvidence(row,q.proof_url,null);if(q.note)labels.append(el("p","ops-subtle",q.note));labels.append(opsBadge("+"+opsFmt(q.reward)+" Orb"));}
+   else{labels.append(opsBadge((q.delivery_type==="digital"?tr("디지털","Digital"):tr("실물","Physical"))+" · "+opsFmt(q.price)+" Orb"));labels.append(el("span","ops-subtle",tr("반려 시 결제 Orb와 재고 자동 복구","Rejection refunds Orbs and restores stock.")));}
+   const action=kind==="records"?"admin_review":kind==="achievements"?"admin_achievement_review":"admin_order_review";
+   const approve=opsBtn(kind==="orders"?tr("지급 완료","Fulfill"):tr("승인 (+Orb)","Approve (+Orb)"),()=>opsMutate(action,{id:q.id,approve:true,reason:""},kind==="orders"?tr("주문 지급 완료","Order fulfilled"):tr("승인 완료 · 서버 보상 처리됨","Approved · server reward processed")),{primary:true});
+   row.append(opsActions(approve,opsBtn(tr("반려","Reject"),()=>opsReject(action,q.id,name+" · "+description),{danger:true})));box.append(row);
+  }host.append(box);
+ }
+}
+function opsDrawEconomy(host){
+ const e=ops.data.economy||{event_boost:false,checkin_multiplier:1},master=ops.data.master,box=opsPanel(tr("글로벌 경제 & 이벤트","Global economy & events"),tr("저장 즉시 신규 서버 보상에 적용됩니다. 이미 받은 보상은 재지급되지 않습니다.","Changes apply to new server rewards immediately. Previously claimed rewards are not reissued."));
+ const grid=el("div","ops-split"),boost=el("div","ops-switch-card"),daily=el("div","ops-switch-card");
+ boost.append(el("strong","",tr("🔥 주말 / 이벤트 Orb 부스터","🔥 Weekend / event Orb booster")),el("span",e.event_boost?"ops-pulse":"ops-subtle",e.event_boost?"ON · 2×":"OFF · 1×"),el("p","ops-subtle",tr("일일 출석, 미니게임 일일 보상 및 퀘스트에 2배 적용됩니다.","Doubles daily check-ins, daily mini-game rewards and quests.")),opsBtn(e.event_boost?tr("부스터 끄기","Turn booster OFF"):tr("부스터 켜기","Turn booster ON"),()=>opsMutate("admin_economy",{event_boost:!e.event_boost,checkin_multiplier:e.checkin_multiplier}),{primary:!e.event_boost,danger:e.event_boost,disabled:!master}));
+ daily.append(el("strong","",tr("🎲 일일 출석 배율","🎲 Daily check-in multiplier")),el("span","ops-pulse",String(e.checkin_multiplier)+"×"));const buttons=opsActions();for(const m of [1,2,5])buttons.append(opsBtn(m+"×",()=>opsMutate("admin_economy",{event_boost:e.event_boost,checkin_multiplier:m}),{primary:e.checkin_multiplier===m,disabled:!master||e.checkin_multiplier===m}));daily.append(buttons,el("p","ops-subtle",tr("이벤트 부스터와 출석 배율은 곱해서 적용합니다.","Event boost and check-in multiplier compound.")));grid.append(boost,daily);box.append(grid);
+ const actual=el("div","ops-kpis");actual.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";for(const [label,n] of [[tr("현재 출석 보상","Current check-in"),e.checkin_multiplier*(e.event_boost?2:1)],[tr("미니게임 기본 보상 배율","Mini-game reward multiplier"),e.event_boost?2:1]]){const card=el("div","ops-kpi");card.append(el("span","ops-kpi-label",label),el("strong","",String(n)+(label===tr("현재 출석 보상","Current check-in")?" Orb":"×")));actual.append(card);}box.append(actual);
+ if(!master)box.append(el("div","ops-warning",tr("경제 설정 변경은 마스터 전용입니다.","Only masters may change economy settings.")));host.append(box);
+}
+function opsAuditDescription(a){
+ const p=a.payload||{};
+ if(a.action==="admin_balance")return (Number(p.actual_delta??p.delta)>=0?"+":"")+opsFmt(p.actual_delta??p.delta)+" Orb · "+opsFmt(p.before)+" → "+opsFmt(p.after);
+ if(a.action==="admin_level_move")return (p.name||"#"+p.id)+" · #"+p.from_rank+" → #"+p.to_rank;
+ if(a.action==="admin_level_upsert")return (p.name||"")+" · #"+(p.display_rank??p.sort_order??"—");
+ if(a.action==="admin_economy")return (p.event_boost?"ON · 2×":"OFF · 1×")+" · "+tr("출석 ","Check-in ")+p.checkin_multiplier+"×";
+ if(a.action==="admin_review"||a.action==="admin_achievement_review")return (p.approve?tr("승인","Approved"):tr("반려","Rejected"))+" · "+(p.level||"")+" · "+(p.reason||"")+" · "+opsFmt(p.reward)+" Orb";
+ if(a.action==="admin_order_review")return (p.approve?tr("지급 완료","Fulfilled"):tr("반려","Rejected"))+" · "+(p.product||"")+" · "+(p.reason||"")+" · "+tr("환불 ","Refund ")+opsFmt(p.refunded)+" Orb";
+ if(a.action==="admin_role")return String(p.role||"");
+ if(a.action==="admin_ban")return p.banned?"BAN":"UNBAN";
+ if(a.action==="admin_restore")return tr("병합 복원 ","Merge restore ")+opsFmt(p.rows)+tr("개 행"," rows");
+ if(a.action==="admin_checkin_reset")return String(p.day||"");
+ if(a.action==="admin_vault_upsert")return tr("Vault 코드/보상 설정 수정","Vault definition changed")+" · "+opsFmt(p.reward)+" Orb";
+ return String(p.name||p.id||"");
+}
+function opsDrawAudit(host){
+ const box=opsPanel(tr("Admin Audit Log · 최근 30건","Admin Audit Log · last 30"),tr("관리 작업은 서버에서 기록합니다. Vault 정답과 백업 본문은 로그에 저장되지 않습니다.","Server-side administrative actions are logged. Secret codes and backup payloads are excluded."));
+ const timeline=el("div","ops-audit"),labels={admin_balance:tr("Orb 지급/회수","Orb adjustment"),admin_role:tr("권한 변경","Role change"),admin_ban:tr("계정 상태 변경","Account status"),admin_checkin_reset:tr("출석 초기화","Check-in reset"),admin_level_move:tr("순위 변경","Rank movement"),admin_level_upsert:tr("레벨 저장","Level saved"),admin_catalog_upsert:tr("상품 저장","Product saved"),admin_catalog_sold_out:tr("품절 변경","Stock state"),admin_vault_upsert:tr("Vault 저장","Vault saved"),admin_economy:tr("경제 설정","Economy settings"),admin_review:tr("기록 심사","Record review"),admin_achievement_review:tr("도전과제 심사","Achievement review"),admin_order_review:tr("상점 주문 처리","Order review"),admin_backup:tr("백업 생성","Backup created"),admin_restore:tr("데이터 복원","Data restored")};
+ for(const a of ops.data.audit||[]){const item=el("article","ops-audit-row");item.append(el("strong","",(labels[a.action]||a.action)+" · "+a.actor_name+(a.subject_name?" → "+a.subject_name:"")),el("span","ops-subtle",opsDate(a.created_at)),el("span","",opsAuditDescription(a)));const detail=el("details"),summary=el("summary","",tr("상세 로그","Details")),pre=el("pre","",JSON.stringify(a.payload||{},null,2));detail.append(summary,pre);item.append(detail);timeline.append(item);}if(!(ops.data.audit||[]).length)timeline.append(opsEmpty());box.append(timeline);host.append(box);
+ const backup=opsPanel(tr("JSON 백업 및 복원","JSON backup & restore"),tr("POINTER 운영 데이터 전체를 내보내고 같은 프로젝트에서 병합 복원합니다.","Export all POINTER application tables and merge-restore into the same installation."));
+ backup.append(el("div","ops-warning",tr("백업에는 개인 기록·지갑·Vault 코드가 포함됩니다. 외부에 공유하지 마세요. 복원은 기존 데이터를 덮어쓰지만 백업 이후 생성된 행은 삭제하지 않습니다. Auth 계정, 관리자 권한, 정지 상태와 감사 로그는 복원 대상이 아닙니다.","Backups contain private records, wallets and Vault codes. Keep them private. Restore overwrites matching rows but does not delete newer rows. Auth accounts, admin privileges, bans and audit logs are not restored.")));
+ const download=opsBtn(tr("전체 JSON 백업 다운로드","Download full JSON backup"),async()=>{if(ops.mutating)return;ops.mutating=true;download.disabled=true;try{const result=await rpc("admin_backup");if(result?.format!=="pointer-admin-v8")throw new Error(tr("잘못된 백업 응답","Invalid backup response"));downloadPointerFile("POINTER-backup-"+day()+".json",JSON.stringify(result,null,2),"application/json");opsSetStatus(tr("백업 다운로드 완료","Backup downloaded"));}catch(e){opsSetStatus(errorText(e),true);}finally{ops.mutating=false;download.disabled=false;opsFetch(true);}},{primary:true,disabled:!ops.data.master});backup.append(download);
+ const file=opsInput("file");file.accept=".json,application/json";file.disabled=!ops.data.master;backup.append(file);
+ const details=el("div","hub-stack");backup.append(details);
+ function previewUI(){
+  details.replaceChildren();if(!ops.backup||!ops.preview)return;
+  details.append(el("strong","",tr("복원 미리보기","Restore preview")+" · "+opsFmt(ops.preview.rows)+tr("개 행"," rows")),el("span","ops-subtle",tr("백업 생성 시각: ","Exported at: ")+opsDate(ops.backup.exported_at)));
+  const count=el("details"),summary=el("summary","",tr("테이블별 행 수","Rows by table"));count.append(summary);for(const [k,v] of Object.entries(ops.preview.counts||{}))count.append(el("p","ops-subtle",k+" · "+opsFmt(v)));details.append(count);
+  const confirmInput=opsInput("text","",tr("RESTORE 입력","Type RESTORE")),restore=opsBtn(tr("병합 복원 실행","Execute merge restore"),async()=>{if(confirmInput.value!=="RESTORE")return;await opsMutate("admin_restore",{backup:ops.backup,confirm:"RESTORE"},tr("복원 완료","Restore completed"));},{danger:true,disabled:true});confirmInput.oninput=()=>{restore.disabled=confirmInput.value!=="RESTORE";};details.append(confirmInput,opsActions(restore,opsBtn(tr("취소","Cancel"),()=>{ops.backup=null;ops.preview=null;file.value="";previewUI();})));
+ }
+ file.onchange=async()=>{const f=file.files?.[0];ops.backup=null;ops.preview=null;previewUI();if(!f)return;if(f.size>30000000){opsSetStatus(tr("30 MB 이하 파일만 지원합니다.","Maximum file size is 30 MB."),true);return;}try{const parsed=JSON.parse(await f.text());if(parsed?.format!=="pointer-admin-v8")throw new Error(tr("v8 백업 JSON을 선택하세요.","Select a v8 backup JSON."));ops.backup=parsed;ops.preview=await rpc("admin_restore_preview",{backup:parsed});previewUI();opsSetStatus(tr("서버 검증 완료. 내용을 확인하세요.","Server preview validated. Review before restoring."));}catch(e){ops.backup=null;ops.preview=null;opsSetStatus(errorText(e),true);previewUI();}};
+ previewUI();host.append(backup);
+}
+// Replace only the Admin renderer. The original functions remain available in source.
+renderAdminExtra=async function(){
+ if(!opsIsAuthorized()){if(adminPanel)adminPanel.replaceChildren();return;}
+ if(ops.account!==currentUser.id){ops.account=currentUser.id;ops.data=null;ops.editing=null;ops.draft=false;ops.backup=null;ops.preview=null;ops.search="";ops.userPage=0;}
+ if(!H("opsBody"))opsBuildShell();opsStartRealtime();
+ if(ops.data){opsUpdateKpis();opsDrawBody();}
+ await opsFetch(true);
+};
+renderAdminConsole=renderAdminExtra;
+// The pre-existing view handler calls renderAdminExtra; poll only while an authorized operator is in Admin.
+setInterval(()=>{if(opsIsAuthorized())opsFetch();else if(ops.backup||ops.data||opsChannel){opsStopRealtime();ops.backup=null;ops.preview=null;ops.data=null;ops.draft=false;ops.account=null;adminPanel.replaceChildren();}},5000);
+const opsLangBefore=setLanguage;
+setLanguage=function(language){opsLangBefore(language);if(opsIsAuthorized()){opsBuildShell();opsUpdateKpis();opsDrawBody();if(!ops.data)opsFetch();}};
+
+const opsClearBefore=clearCommunitySession;
+clearCommunitySession=function(){opsStopRealtime();opsClearBefore();ops.stamp++;ops.data=null;ops.backup=null;ops.preview=null;ops.draft=false;ops.account=null;adminPanel.replaceChildren();};
+const opsCreateAchievementLegacy=adminCreateAchievement;
+adminCreateAchievement=async function(e){
+ e.preventDefault();if(!opsIsAuthorized()||!ops.data?.master)return;
+ const p={code:H("adminAchCode").value.trim(),title:H("adminAchTitle").value.trim(),description:H("adminAchDescription").value.trim(),icon:H("adminAchIcon").value.trim()||"🏆",reward:Number(H("adminAchReward").value),mode:H("adminAchMode").value,event_key:H("adminAchEvent").value.trim()};
+ if(await opsMutate("admin_achievement_create",p,tr("도전과제 생성 완료","Achievement created"))){H("adminAchievementForm").reset();ops.draft=false;await loadAchievementCatalogue();}
+};
 
 guestDay();renderList();renderAll();renderSimulator();jumpPlayerY=rushFloor();setArcadeHud();drawJumpGame();
 const initial=(window.krInitialHash||location.hash).slice(1);if(initial==="admin"){pendingRoute="admin";showView("list");}else if(VIEWS.includes(initial))showView(initial);
